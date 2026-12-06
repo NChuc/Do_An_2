@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Dịch vụ - AutoGara</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/admin_css/dashboard.css">
+    <link rel="stylesheet" href="../css/NAV/header_adm.css">
+    <link rel="stylesheet" href="../css/admin_css/QL_DichVu.css">
+</head>
+<body>
+    <div class="admin-layout" id="adminLayoutRoot">
+        <!-- NẠP SIDEBAR + TOPBAR TỪ includes/header_adm.html -->
+        <div id="header"></div>
+
+        <!-- NỘI DUNG CHÍNH -->
+        <div class="admin-main" id="adminMain">
+            <main class="admin-content">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Quản lý dịch vụ</h1>
+                        <p class="page-subtitle">Quản lý danh mục dịch vụ nội ngoại thất, bảng giá niêm yết và vật tư đi kèm</p>
+                    </div>
+                    <div class="header-actions">
+                        <a href="../DichVu.html" class="btn-outline-pill" target="_blank" rel="noopener">
+                            <i class="fas fa-arrow-up-right-from-square"></i>
+                            <span>Xem trang dịch vụ</span>
+                        </a>
+                        <button type="button" class="btn-admin-primary" id="openAddServiceBtn">
+                            <i class="fas fa-plus"></i>
+                            <span>Thêm dịch vụ mới</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4 THẺ KPI -->
+                <section class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-wrench"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Tổng dịch vụ</span>
+                            <strong class="kpi-value" id="kpiTotalServices">0</strong>
+                            <span class="kpi-note">Gói dịch vụ trong danh mục</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-circle-check"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Đang cung cấp</span>
+                            <strong class="kpi-value" id="kpiActiveServices">0</strong>
+                            <span class="kpi-note">Sẵn sàng tiếp nhận khách</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-tags"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Đơn giá trung bình</span>
+                            <strong class="kpi-value" id="kpiAvgPrice">0 đ</strong>
+                            <span class="kpi-note">Mức giá bình quân / dịch vụ</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Gói nâng cấp (&gt; 5 triệu)</span>
+                            <strong class="kpi-value" id="kpiPremiumServices">0</strong>
+                            <span class="kpi-note">Dịch vụ chuyên sâu cao cấp</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- BẢNG DANH SÁCH DỊCH VỤ -->
+                <section class="panel-card">
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="panel-title">Danh mục dịch vụ AutoGara</h2>
+                            <p class="panel-desc">Tra cứu theo mã dịch vụ, tên gói, mô tả, vật tư hoặc lọc theo khoảng giá</p>
+                        </div>
+                        <div class="filter-pills" id="serviceFilterGroup">
+                            <button type="button" class="filter-pill active" data-filter="all">Tất cả</button>
+                            <button type="button" class="filter-pill" data-filter="under-1m">Dưới 1 triệu</button>
+                            <button type="button" class="filter-pill" data-filter="1m-5m">1 - 5 triệu</button>
+                            <button type="button" class="filter-pill" data-filter="5m-10m">5 - 10 triệu</button>
+                            <button type="button" class="filter-pill" data-filter="over-10m">Trên 10 triệu</button>
+                            <button type="button" class="filter-pill" data-filter="paused">Tạm ngưng</button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Mã DV</th>
+                                    <th>Dịch vụ</th>
+                                    <th>Vật tư đi kèm</th>
+                                    <th>Đơn giá</th>
+                                    <th>Trạng thái</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="servicesTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- MODAL THÊM / SỬA DỊCH VỤ -->
+    <div class="modal-backdrop" id="serviceModal">
+        <div class="modal-box modal-box-lg">
+            <div class="modal-header">
+                <h3 id="serviceModalTitle">Thêm dịch vụ mới</h3>
+                <button type="button" class="modal-close" id="closeServiceModal" title="Đóng">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="serviceForm" class="modal-form">
+                <input type="hidden" id="editingMaDV">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="dvMaDV">Mã dịch vụ *</label>
+                        <input type="text" id="dvMaDV" required placeholder="VD: DV16">
+                    </div>
+                    <div class="form-group">
+                        <label for="dvGia">Đơn giá (VNĐ) *</label>
+                        <input type="number" id="dvGia" min="0" step="50000" required placeholder="VD: 1500000">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="dvTenDV">Tên dịch vụ *</label>
+                    <input type="text" id="dvTenDV" required placeholder="VD: Phủ Ceramic Pro 9H">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="dvHinhAnh">Đường dẫn hình ảnh</label>
+                        <input type="text" id="dvHinhAnh" list="imageSuggestions" placeholder="VD: images/banner.jpg">
+                        <datalist id="imageSuggestions">
+                            <option value="images/do-xe-Vinfast-VF3.jpg"></option>
+                            <option value="images/Do-den-tran-sao-cho-xe-o-to.jpg"></option>
+                            <option value="images/doi-mau-noi-that-do-noi-that-xe-oto.jpg"></option>
+                            <option value="images/IMG_20211004_224337.jpg"></option>
+                            <option value="images/Tim-hieu-ve-Do-can-so-xe-o-to-va-Boc-da-can-so.jpg"></option>
+                            <option value="images/do-nang-ha-gam-o-to-1.jpg"></option>
+                            <option value="images/gara-sua-chua-oto.jpg"></option>
+                            <option value="images/banner.jpg"></option>
+                        </datalist>
+                    </div>
+                    <div class="form-group">
+                        <label for="dvTrangThai">Trạng thái</label>
+                        <select id="dvTrangThai">
+                            <option value="Đang cung cấp">Đang cung cấp</option>
+                            <option value="Tạm ngưng">Tạm ngưng</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="dvMoTa">Mô tả ngắn *</label>
+                    <input type="text" id="dvMoTa" required placeholder="Tóm tắt lợi ích nổi bật của dịch vụ...">
+                </div>
+
+                <div class="form-group">
+                    <label for="dvVatTu">Vật tư đi kèm (ngăn cách bằng dấu phẩy)</label>
+                    <input type="text" id="dvVatTu" placeholder="VD: Dung dịch Sonax, Khăn Microfiber, Cọ mềm chuyên dụng">
+                </div>
+
+                <div class="form-group">
+                    <label for="dvChiTietMoTa">Mô tả chi tiết quy trình thi công</label>
+                    <textarea id="dvChiTietMoTa" rows="3" placeholder="Mô tả các bước thực hiện, vật liệu và cam kết kỹ thuật..."></textarea>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-outline-pill" id="cancelServiceModal">Hủy</button>
+                    <button type="submit" class="btn-admin-primary">Lưu dịch vụ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL XEM CHI TIẾT DỊCH VỤ -->
+    <div class="modal-backdrop" id="serviceDetailModal">
+        <div class="modal-box modal-box-lg">
+            <div class="modal-header">
+                <h3 id="serviceDetailTitle">Chi tiết dịch vụ</h3>
+                <button type="button" class="modal-close" id="closeServiceDetailModal" title="Đóng">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="serviceDetailBody" class="detail-body"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn-outline-pill" id="closeServiceDetailFooter">Đóng</button>
+                <button type="button" class="btn-admin-primary" id="editFromDetailBtn">
+                    <i class="fas fa-pen"></i>
+                    <span>Chỉnh sửa dịch vụ</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/admin_js/QL_DichVu.js"></script>
+</body>
+</html>

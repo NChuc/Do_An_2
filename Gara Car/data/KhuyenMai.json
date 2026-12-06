@@ -1,0 +1,42 @@
+[
+    {
+        "MaKM": "KM-HE2026",
+        "TenKM": "Chào hè rực rỡ - Làm sạch không gian xe",
+        "PhanTramGiam": 15.0,
+        "NgayBatDau": "2026-05-01T08:00:00",
+        "NgayKetThuc": "2026-06-30T23:59:59",
+        "TrangThai": "Đã kết thúc"
+    },
+    {
+        "MaKM": "KM-T11",
+        "TenKM": "Chăm sóc xế yêu tháng 11",
+        "PhanTramGiam": 10.0,
+        "NgayBatDau": "2026-11-01T08:00:00",
+        "NgayKetThuc": "2026-11-30T23:59:59",
+        "TrangThai": "Đang diễn ra"
+    },
+    {
+        "MaKM": "KM-NEWBIE",
+        "TenKM": "Ưu đãi khách hàng lần đầu sử dụng dịch vụ",
+        "PhanTramGiam": 5.0,
+        "NgayBatDau": "2026-01-01T00:00:00",
+        "NgayKetThuc": "2026-12-31T23:59:59",
+        "TrangThai": "Đang diễn ra"
+    },
+    {
+        "MaKM": "KM-BLACKFRIDAY",
+        "TenKM": "Black Friday - Giảm sốc Phủ Ceramic",
+        "PhanTramGiam": 25.5,
+        "NgayBatDau": "2026-11-20T00:00:00",
+        "NgayKetThuc": "2026-11-30T23:59:59",
+        "TrangThai": "Đang diễn ra"
+    },
+    {
+        "MaKM": "KM-TET2027",
+        "TenKM": "Tân trang xế cưng - Đón Tết Đinh Mùi",
+        "PhanTramGiam": 20.0,
+        "NgayBatDau": "2026-12-15T08:00:00",
+        "NgayKetThuc": "2027-01-25T23:59:59",
+        "TrangThai": "Sắp diễn ra"
+    }
+]

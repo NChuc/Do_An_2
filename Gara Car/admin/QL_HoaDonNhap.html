@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hóa đơn nhập - AutoGara</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/admin_css/dashboard.css">
+    <link rel="stylesheet" href="../css/NAV/header_adm.css">
+    <link rel="stylesheet" href="../css/admin_css/QL_HoaDonNhap.css">
+</head>
+<body>
+    <div class="admin-layout" id="adminLayoutRoot">
+        <!-- NẠP SIDEBAR + TOPBAR TỪ includes/header_adm.html -->
+        <div id="header"></div>
+
+        <!-- NỘI DUNG CHÍNH -->
+        <div class="admin-main" id="adminMain">
+            <main class="admin-content">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Quản lý hóa đơn nhập</h1>
+                        <p class="page-subtitle">Theo dõi phiếu nhập vật tư, phụ tùng từ nhà phân phối và kiểm soát chi phí nhập kho</p>
+                    </div>
+                    <div class="header-actions">
+                        <a href="QL_VatTu.html" class="btn-outline-pill">
+                            <i class="fas fa-boxes-stacked"></i>
+                            <span>Vật tư &amp; NPP</span>
+                        </a>
+                        <button type="button" class="btn-admin-primary" id="openAddPurchaseBtn">
+                            <i class="fas fa-file-circle-plus"></i>
+                            <span>Tạo phiếu nhập mới</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4 THẺ KPI -->
+                <section class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-receipt"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Tổng phiếu nhập</span>
+                            <strong class="kpi-value" id="kpiTotalPurchaseInvoices">0</strong>
+                            <span class="kpi-note">Hóa đơn nhập đã tạo</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-boxes-stacked"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Đã nhập kho</span>
+                            <strong class="kpi-value" id="kpiCompletedPurchases">0</strong>
+                            <span class="kpi-note">Hoàn tất kiểm nhận</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Chờ duyệt</span>
+                            <strong class="kpi-value" id="kpiPendingPurchases">0</strong>
+                            <span class="kpi-note">Đang chờ xác nhận nhập</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Tổng chi phí nhập</span>
+                            <strong class="kpi-value" id="kpiTotalPurchaseCost">0 đ</strong>
+                            <span class="kpi-note">Tính trên phiếu đã nhập kho</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- BẢNG DANH SÁCH HÓA ĐƠN NHẬP -->
+                <section class="panel-card">
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="panel-title">Danh sách hóa đơn nhập hàng</h2>
+                            <p class="panel-desc">Tra cứu theo mã phiếu nhập, nhà phân phối, vật tư hoặc lọc theo trạng thái</p>
+                        </div>
+                        <div class="filter-pills" id="purchaseStatusFilter">
+                            <button type="button" class="filter-pill active" data-status="all">Tất cả</button>
+                            <button type="button" class="filter-pill" data-status="Đã nhập kho">Đã nhập kho</button>
+                            <button type="button" class="filter-pill" data-status="Chờ duyệt">Chờ duyệt</button>
+                            <button type="button" class="filter-pill" data-status="Đã hủy">Đã hủy</button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Mã HDN</th>
+                                    <th>Nhà phân phối</th>
+                                    <th>Vật tư nhập</th>
+                                    <th>Ngày nhập &amp; Người lập</th>
+                                    <th>Tổng tiền</th>
+                                    <th>Trạng thái</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="purchaseInvoicesTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- MODAL TẠO / SỬA HÓA ĐƠN NHẬP -->
+    <div class="modal-backdrop" id="purchaseModal">
+        <div class="modal-box modal-box-lg">
+            <div class="modal-header">
+                <h3 id="purchaseModalTitle">Tạo phiếu nhập mới</h3>
+                <button type="button" class="modal-close" id="closePurchaseModal" title="Đóng">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="purchaseForm" class="modal-form">
+                <input type="hidden" id="editingMaHDN">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="hdnMaHDN">Mã hóa đơn nhập *</label>
+                        <input type="text" id="hdnMaHDN" required placeholder="VD: HDN005">
+                    </div>
+                    <div class="form-group">
+                        <label for="hdnNgayNhap">Ngày nhập *</label>
+                        <input type="date" id="hdnNgayNhap" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="hdnNhaCungCap">Nhà phân phối *</label>
+                        <input type="text" id="hdnNhaCungCap" list="supplierSuggestions" required placeholder="VD: 3M Việt Nam Auto">
+                        <datalist id="supplierSuggestions">
+                            <option value="3M Việt Nam Auto"></option>
+                            <option value="Sonax Chính Hãng"></option>
+                            <option value="Zestech &amp; Vietmap Distribution"></option>
+                            <option value="Wurth Auto Care"></option>
+                            <option value="Phụ tùng Ô tô Thiên Minh"></option>
+                        </datalist>
+                    </div>
+                    <div class="form-group">
+                        <label for="hdnSdtNCC">SĐT nhà phân phối</label>
+                        <input type="text" id="hdnSdtNCC" maxlength="11" inputmode="numeric" placeholder="09xxxxxxxx">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="hdnNguoiLap">Người lập phiếu</label>
+                        <input type="text" id="hdnNguoiLap" placeholder="admin">
+                    </div>
+                    <div class="form-group">
+                        <label for="hdnPhuongThuc">Hình thức thanh toán</label>
+                        <select id="hdnPhuongThuc">
+                            <option value="Chuyển khoản">Chuyển khoản</option>
+                            <option value="Tiền mặt">Tiền mặt</option>
+                            <option value="Công nợ NCC">Công nợ NCC</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- CHỌN VẬT TƯ NHẬP KHO -->
+                <div class="form-group">
+                    <label for="supplyPickerSelect">Thêm vật tư / phụ tùng nhập kho *</label>
+                    <div class="supply-picker-row">
+                        <select id="supplyPickerSelect"></select>
+                        <button type="button" class="btn-outline-pill" id="addSupplyItemBtn">
+                            <i class="fas fa-plus"></i>
+                            <span>Thêm vật tư</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="line-items-wrapper">
+                    <table class="line-items-table">
+                        <thead>
+                            <tr>
+                                <th>Tên vật tư / phụ tùng</th>
+                                <th style="width: 82px;">ĐVT</th>
+                                <th style="width: 82px;">SL</th>
+                                <th style="width: 145px;">Đơn giá nhập (đ)</th>
+                                <th style="width: 135px;">Thành tiền</th>
+                                <th style="width: 48px;"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="purchaseItemsBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="form-group">
+                    <label for="hdnTrangThai">Trạng thái phiếu nhập</label>
+                    <select id="hdnTrangThai">
+                        <option value="Chờ duyệt">Chờ duyệt</option>
+                        <option value="Đã nhập kho">Đã nhập kho</option>
+                        <option value="Đã hủy">Đã hủy</option>
+                    </select>
+                </div>
+
+                <div class="purchase-summary-box">
+                    <div class="summary-line">
+                        <span>Tổng số lượng mặt hàng:</span>
+                        <strong id="summaryTotalItems">0</strong>
+                    </div>
+                    <div class="summary-line total">
+                        <span>Tổng tiền phiếu nhập:</span>
+                        <strong id="summaryPurchaseTotal">0 đ</strong>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="hdnGhiChu">Ghi chú phiếu nhập</label>
+                    <textarea id="hdnGhiChu" rows="2" placeholder="VD: Hàng nguyên seal, đã kiểm đếm đủ số lượng..."></textarea>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-outline-pill" id="cancelPurchaseModal">Hủy</button>
+                    <button type="submit" class="btn-admin-primary">Lưu phiếu nhập</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL XEM CHI TIẾT & IN PHIẾU NHẬP -->
+    <div class="modal-backdrop" id="purchaseDetailModal">
+        <div class="modal-box modal-box-lg">
+            <div class="modal-header">
+                <h3 id="purchaseDetailTitle">Chi tiết hóa đơn nhập</h3>
+                <button type="button" class="modal-close" id="closePurchaseDetailModal" title="Đóng">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="purchaseDetailBody" class="detail-body"></div>
+            <div class="modal-footer no-print">
+                <button type="button" class="btn-outline-pill" id="closePurchaseDetailFooter">Đóng</button>
+                <button type="button" class="btn-outline-pill" id="approveFromDetailBtn" style="display: none;">
+                    <i class="fas fa-check"></i>
+                    <span>Duyệt nhập kho</span>
+                </button>
+                <button type="button" class="btn-admin-primary" id="printPurchaseBtn">
+                    <i class="fas fa-print"></i>
+                    <span>In phiếu nhập</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/admin_js/QL_HoaDonNhap.js"></script>
+</body>
+</html>

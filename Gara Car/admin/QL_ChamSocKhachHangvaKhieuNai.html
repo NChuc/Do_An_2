@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSKH &amp; Khiếu nại - AutoGara</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/admin_css/dashboard.css">
+    <link rel="stylesheet" href="../css/NAV/header_adm.css">
+    <link rel="stylesheet" href="../css/admin_css/QL_ChamSocKhachHangvaKhieuNai.css">
+</head>
+<body>
+    <div class="admin-layout" id="adminLayoutRoot">
+        <!-- NẠP SIDEBAR + TOPBAR TỪ includes/header_adm.html -->
+        <div id="header"></div>
+
+        <!-- NỘI DUNG CHÍNH -->
+        <div class="admin-main" id="adminMain">
+            <main class="admin-content">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Chăm sóc khách hàng &amp; Khiếu nại</h1>
+                        <p class="page-subtitle">Quản lý phiếu bảo hành, chăm sóc sau dịch vụ và tiếp nhận giải quyết khiếu nại</p>
+                    </div>
+                    <div class="header-actions">
+                        <button type="button" class="btn-outline-pill" id="openAddWarrantyBtn">
+                            <i class="fas fa-shield-halved"></i>
+                            <span>Cấp phiếu bảo hành</span>
+                        </button>
+                        <button type="button" class="btn-admin-primary" id="openAddComplaintBtn">
+                            <i class="fas fa-headset"></i>
+                            <span>Tiếp nhận khiếu nại</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4 THẺ KPI -->
+                <section class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-shield-halved"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Bảo hành hiệu lực</span>
+                            <strong class="kpi-value" id="kpiActiveWarranties">0</strong>
+                            <span class="kpi-note">Phiếu đang được bảo hộ</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-screwdriver-wrench"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Lượt đã bảo hành</span>
+                            <strong class="kpi-value" id="kpiWarrantyUsageCount">0</strong>
+                            <span class="kpi-note">Lần tiếp nhận xử lý lỗi</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-triangle-exclamation"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Khiếu nại chờ / đang xử lý</span>
+                            <strong class="kpi-value" id="kpiPendingComplaints">0</strong>
+                            <span class="kpi-note">Cần phản hồi khách hàng</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-circle-check"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Khiếu nại đã giải quyết</span>
+                            <strong class="kpi-value" id="kpiResolvedComplaints">0</strong>
+                            <span class="kpi-note">Đã xử lý &amp; chăm sóc xong</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- BẢNG 1: CHĂM SÓC & QUẢN LÝ BẢO HÀNH -->
+                <section class="panel-card">
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="panel-title">Chăm sóc khách hàng &amp; Phiếu bảo hành</h2>
+                            <p class="panel-desc">Theo dõi thời hạn bảo hành, lịch sử sử dụng và ghi nhận lượt bảo hành mới</p>
+                        </div>
+                        <div class="filter-pills" id="warrantyStatusFilter">
+                            <button type="button" class="filter-pill active" data-status="all">Tất cả</button>
+                            <button type="button" class="filter-pill" data-status="Đang hiệu lực">Đang hiệu lực</button>
+                            <button type="button" class="filter-pill" data-status="Hết hạn">Hết hạn</button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Mã BH</th>
+                                    <th>Khách hàng / SĐT</th>
+                                    <th>Mã HĐ gốc</th>
+                                    <th>Gói bảo hành</th>
+                                    <th>Thời hạn</th>
+                                    <th>Đã dùng</th>
+                                    <th>Trạng thái</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="warrantiesTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- BẢNG 2: KHIẾU NẠI KHÁCH HÀNG -->
+                <section class="panel-card">
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="panel-title">Danh sách khiếu nại khách hàng</h2>
+                            <p class="panel-desc">Tiếp nhận phản ánh về chất lượng dịch vụ, bảo hành và cập nhật phương án xử lý</p>
+                        </div>
+                        <div class="filter-pills" id="complaintStatusFilter">
+                            <button type="button" class="filter-pill active" data-status="all">Tất cả</button>
+                            <button type="button" class="filter-pill" data-status="Chờ xử lý">Chờ xử lý</button>
+                            <button type="button" class="filter-pill" data-status="Đang xử lý">Đang xử lý</button>
+                            <button type="button" class="filter-pill" data-status="Đã giải quyết">Đã giải quyết</button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Mã KN</th>
+                                    <th>Khách hàng</th>
+                                    <th>Mã BH / Biển số</th>
+                                    <th>Nội dung khiếu nại</th>
+                                    <th>Mức độ</th>
+                                    <th>Ngày tiếp nhận</th>
+                                    <th>Trạng thái</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="complaintsTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- MODAL THÊM / SỬA PHIẾU BẢO HÀNH -->
+    <div class="modal-backdrop" id="warrantyModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="warrantyModalTitle">Cấp phiếu bảo hành mới</h3>
+                <button type="button" class="modal-close" id="closeWarrantyModal" title="Đóng">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="warrantyForm" class="modal-form">
+                <input type="hidden" id="editingMaBH">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bhMaBH">Mã bảo hành *</label>
+                        <input type="text" id="bhMaBH" required placeholder="VD: BH-3M-9022">
+                    </div>
+                    <div class="form-group">
+                        <label for="bhMaHD">Mã hóa đơn gốc *</label>
+                        <input type="text" id="bhMaHD" required placeholder="VD: HD095">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bhTenKH">Tên khách hàng</label>
+                        <input type="text" id="bhTenKH" placeholder="VD: Trần Thu Hà">
+                    </div>
+                    <div class="form-group">
+                        <label for="bhSdt">Số điện thoại *</label>
+                        <input type="text" id="bhSdt" maxlength="11" inputmode="numeric" required placeholder="09xxxxxxxx">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="bhLoaiBH">Gói bảo hành *</label>
+                    <input type="text" id="bhLoaiBH" required placeholder="VD: Điện tử 10 năm / Bảo dưỡng định kỳ 2 năm">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bhNgayKichHoat">Ngày kích hoạt *</label>
+                        <input type="date" id="bhNgayKichHoat" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bhNgayHetHan">Ngày hết hạn *</label>
+                        <input type="date" id="bhNgayHetHan" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="bhTrangThai">Trạng thái phiếu</label>
+                    <select id="bhTrangThai">
+                        <option value="Đang hiệu lực">Đang hiệu lực</option>
+                        <option value="Hết hạn">Hết hạn</option>
+                    </select>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-outline-pill" id="cancelWarrantyModal">Hủy</button>
+                    <button type="submit" class="btn-admin-primary">Lưu phiếu bảo hành</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL GHI NHẬN LƯỢT BẢO HÀNH -->
+    <div class="modal-backdrop" id="warrantyLogModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="warrantyLogModalTitle">Ghi nhận lượt bảo hành</h3>
+                <button type="button" class="modal-close" id="closeWarrantyLogModal" title="Đóng">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="warrantyLogForm" class="modal-form">
+                <input type="hidden" id="logTargetMaBH">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="logMaBHDisplay">Mã phiếu bảo hành</label>
+                        <input type="text" id="logMaBHDisplay" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="logNgaySuDung">Ngày xử lý *</label>
+                        <input type="date" id="logNgaySuDung" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="logMaCTDV">Dịch vụ liên quan *</label>
+                    <select id="logMaCTDV" required></select>
+                </div>
+
+                <div class="form-group">
+                    <label for="logChiTietLoi">Chi tiết lỗi &amp; hướng khắc phục *</label>
+                    <textarea id="logChiTietLoi" rows="3" required placeholder="VD: Bong mép phim cửa phụ, đã tiến hành dán bảo hành lại cho khách..."></textarea>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-outline-pill" id="cancelWarrantyLogModal">Hủy</button>
+                    <button type="submit" class="btn-admin-primary">Lưu lượt bảo hành</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL XEM CHI TIẾT & LỊCH SỬ BẢO HÀNH -->
+    <div class="modal-backdrop" id="warrantyDetailModal">
+        <div class="modal-box modal-box-lg">
+            <div class="modal-header">
+                <h3 id="warrantyDetailTitle">Chi tiết phiếu bảo hành</h3>
+                <button type="button" class="modal-close" id="closeWarrantyDetailModal" title="Đóng">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="warrantyDetailBody" class="detail-body"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn-outline-pill" id="closeWarrantyDetailFooter">Đóng</button>
+                <button type="button" class="btn-admin-primary" id="addLogFromDetailBtn">
+                    <i class="fas fa-plus"></i>
+                    <span>Ghi nhận lượt bảo hành</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL TIẾP NHẬN / SỬA KHIẾU NẠI -->
+    <div class="modal-backdrop" id="complaintModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="complaintModalTitle">Tiếp nhận khiếu nại</h3>
+                <button type="button" class="modal-close" id="closeComplaintModal" title="Đóng">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="complaintForm" class="modal-form">
+                <input type="hidden" id="editingMaKN">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="knHoTen">Họ và tên khách hàng *</label>
+                        <input type="text" id="knHoTen" required placeholder="VD: Nguyễn Minh Tuấn">
+                    </div>
+                    <div class="form-group">
+                        <label for="knSdt">Số điện thoại *</label>
+                        <input type="text" id="knSdt" maxlength="11" inputmode="numeric" required placeholder="09xxxxxxxx">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="knMaBH">Mã bảo hành liên quan</label>
+                        <input type="text" id="knMaBH" placeholder="VD: BH-3M-9021 (nếu có)">
+                    </div>
+                    <div class="form-group">
+                        <label for="knBienSo">Biển số xe</label>
+                        <input type="text" id="knBienSo" placeholder="VD: 30H-482.19">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="knTieuDe">Tiêu đề khiếu nại *</label>
+                    <input type="text" id="knTieuDe" required placeholder="VD: Bọt khí ở mép phim kính lái sau 1 tuần">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="knMucDo">Mức độ ưu tiên</label>
+                        <select id="knMucDo">
+                            <option value="Trung bình">Trung bình</option>
+                            <option value="Cao">Cao</option>
+                            <option value="Thấp">Thấp</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="knTrangThai">Trạng thái xử lý</label>
+                        <select id="knTrangThai">
+                            <option value="Chờ xử lý">Chờ xử lý</option>
+                            <option value="Đang xử lý">Đang xử lý</option>
+                            <option value="Đã giải quyết">Đã giải quyết</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="knNoiDung">Nội dung phản ánh chi tiết *</label>
+                    <textarea id="knNoiDung" rows="3" required placeholder="Mô tả vấn đề khách hàng gặp phải..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="knHuongXuLy">Phương án xử lý / Phản hồi CSKH</label>
+                    <textarea id="knHuongXuLy" rows="2" placeholder="VD: Hẹn khách mang xe qua kiểm tra &amp; dán lại miễn phí theo bảo hành..."></textarea>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-outline-pill" id="cancelComplaintModal">Hủy</button>
+                    <button type="submit" class="btn-admin-primary">Lưu khiếu nại</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL XEM CHI TIẾT & XỬ LÝ KHIẾU NẠI -->
+    <div class="modal-backdrop" id="complaintDetailModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="complaintDetailTitle">Chi tiết khiếu nại</h3>
+                <button type="button" class="modal-close" id="closeComplaintDetailModal" title="Đóng">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="complaintDetailBody" class="detail-body"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn-outline-pill" id="closeComplaintDetailFooter">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/admin_js/QL_ChamSocKhachHang_Khieunai.js"></script>
+</body>
+</html>

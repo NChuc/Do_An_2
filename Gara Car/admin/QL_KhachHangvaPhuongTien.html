@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khách hàng & Phương tiện - AutoGara</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/admin_css/dashboard.css">
+    <link rel="stylesheet" href="../css/NAV/header_adm.css">
+    <link rel="stylesheet" href="../css/admin_css/QL_KhachHangvaPhuongTien.css">
+</head>
+<body>
+    <div class="admin-layout" id="adminLayoutRoot">
+        <!-- NẠP SIDEBAR + TOPBAR TỪ includes/header_adm.html -->
+        <div id="header"></div>
+
+        <!-- NỘI DUNG CHÍNH -->
+        <div class="admin-main" id="adminMain">
+            <main class="admin-content">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Khách hàng & Phương tiện</h1>
+                        <p class="page-subtitle">Quản lý hồ sơ khách hàng (KHACHHANG) và danh sách xe (PHUONGTIEN)</p>
+                    </div>
+                    <div class="header-actions">
+                        <button type="button" class="btn-outline-pill" id="openAddVehicleBtn">
+                            <i class="fas fa-car-side"></i>
+                            <span>Thêm xe</span>
+                        </button>
+                        <button type="button" class="btn-admin-primary" id="openAddCustomerBtn">
+                            <i class="fas fa-user-plus"></i>
+                            <span>Thêm khách hàng</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4 THẺ TỔNG QUAN -->
+                <section class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Tổng khách hàng</span>
+                            <strong class="kpi-value" id="totalCustomersCount">0</strong>
+                            <span class="kpi-note">Hồ sơ đang lưu trữ</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Tổng phương tiện</span>
+                            <strong class="kpi-value" id="totalVehiclesCount">0</strong>
+                            <span class="kpi-note">Xe đã đăng ký gara</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Khách VIP / Thân thiết</span>
+                            <strong class="kpi-value" id="vipCustomersCount">0</strong>
+                            <span class="kpi-note">Sử dụng nhiều dịch vụ</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-screwdriver-wrench"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Xe đang bảo dưỡng</span>
+                            <strong class="kpi-value" id="activeVehiclesCount">0</strong>
+                            <span class="kpi-note">Đang làm dịch vụ tại xưởng</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- BẢNG KHÁCH HÀNG -->
+                <section class="panel-card">
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="panel-title">Danh sách khách hàng</h2>
+                            <p class="panel-desc">Tra cứu theo mã KH, họ tên, số điện thoại hoặc lọc theo hạng khách</p>
+                        </div>
+                        <div class="filter-pills" id="customerTierFilter">
+                            <button type="button" class="filter-pill active" data-tier="all">Tất cả</button>
+                            <button type="button" class="filter-pill" data-tier="VIP">VIP</button>
+                            <button type="button" class="filter-pill" data-tier="Thân thiết">Thân thiết</button>
+                            <button type="button" class="filter-pill" data-tier="Mới">Mới</button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Mã KH</th>
+                                    <th>Họ và tên</th>
+                                    <th>Số điện thoại</th>
+                                    <th>Email</th>
+                                    <th>Hạng</th>
+                                    <th>Số xe</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customersTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- BẢNG PHƯƠNG TIỆN -->
+                <section class="panel-card">
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="panel-title">Danh sách phương tiện</h2>
+                            <p class="panel-desc">Quản lý biển số, hãng xe, dòng xe, màu sơn và chủ sở hữu</p>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Mã xe</th>
+                                    <th>Biển số</th>
+                                    <th>Hãng & Dòng xe</th>
+                                    <th>Màu / Năm SX</th>
+                                    <th>Chủ xe</th>
+                                    <th>Trạng thái</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="vehiclesTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- MODAL THÊM / SỬA KHÁCH HÀNG -->
+    <div class="modal-backdrop" id="customerModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="customerModalTitle">Thêm khách hàng</h3>
+                <button type="button" class="modal-close" id="closeCustomerModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="customerForm" class="modal-form">
+                <input type="hidden" id="editingCustomerMaKH">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="khHoTen">Họ và tên *</label>
+                        <input type="text" id="khHoTen" required placeholder="VD: Nguyễn Minh Tuấn">
+                    </div>
+                    <div class="form-group">
+                        <label for="khSdt">Số điện thoại *</label>
+                        <input type="text" id="khSdt" maxlength="11" inputmode="numeric" required placeholder="09xxxxxxxx">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="khEmail">Email</label>
+                        <input type="email" id="khEmail" placeholder="khachhang@gmail.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="khHang">Hạng khách hàng</label>
+                        <select id="khHang">
+                            <option value="Mới">Mới</option>
+                            <option value="Thân thiết">Thân thiết</option>
+                            <option value="VIP">VIP</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="khDiaChi">Địa chỉ</label>
+                    <input type="text" id="khDiaChi" placeholder="Số nhà, đường, quận/huyện, tỉnh/thành">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-outline-pill" id="cancelCustomerModal">Hủy</button>
+                    <button type="submit" class="btn-admin-primary">Lưu khách hàng</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL THÊM / SỬA PHƯƠNG TIỆN -->
+    <div class="modal-backdrop" id="vehicleModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="vehicleModalTitle">Thêm phương tiện</h3>
+                <button type="button" class="modal-close" id="closeVehicleModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="vehicleForm" class="modal-form">
+                <input type="hidden" id="editingVehicleMaXe">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="xeBienSo">Biển số xe *</label>
+                        <input type="text" id="xeBienSo" required placeholder="VD: 30H-482.19">
+                    </div>
+                    <div class="form-group">
+                        <label for="xeMaKH">Chủ xe *</label>
+                        <select id="xeMaKH" required></select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="xeHangXe">Hãng xe *</label>
+                        <input type="text" id="xeHangXe" required placeholder="VD: Toyota, Mazda, VinFast...">
+                    </div>
+                    <div class="form-group">
+                        <label for="xeDongXe">Dòng xe *</label>
+                        <input type="text" id="xeDongXe" required placeholder="VD: Camry 2.5Q, CX-5...">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="xeMauSon">Màu sơn</label>
+                        <input type="text" id="xeMauSon" placeholder="VD: Đen ánh kim, Trắng ngọc trai...">
+                    </div>
+                    <div class="form-group">
+                        <label for="xeNamSX">Năm sản xuất</label>
+                        <input type="number" id="xeNamSX" min="1990" max="2026" value="2024">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="xeTrangThai">Trạng thái</label>
+                    <select id="xeTrangThai">
+                        <option value="Sẵn sàng">Sẵn sàng</option>
+                        <option value="Đang bảo dưỡng">Đang bảo dưỡng</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-outline-pill" id="cancelVehicleModal">Hủy</button>
+                    <button type="submit" class="btn-admin-primary">Lưu phương tiện</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/admin_js/QL_KhachHang_PhuongTien.js"></script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hóa đơn dịch vụ - AutoGara</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/admin_css/dashboard.css">
+    <link rel="stylesheet" href="../css/NAV/header_adm.css">
+    <link rel="stylesheet" href="../css/admin_css/QL_HoaDonThanhToan.css">
+</head>
+<body>
+    <div class="admin-layout" id="adminLayoutRoot">
+        <!-- NẠP SIDEBAR + TOPBAR TỪ includes/header_adm.html -->
+        <div id="header"></div>
+
+        <!-- NỘI DUNG CHÍNH -->
+        <div class="admin-main" id="adminMain">
+            <main class="admin-content">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Quản lý hóa đơn dịch vụ</h1>
+                        <p class="page-subtitle">Lập hóa đơn thanh toán dịch vụ, áp dụng ưu đãi khuyến mãi và theo dõi doanh thu</p>
+                    </div>
+                    <div class="header-actions">
+                        <button type="button" class="btn-admin-primary" id="openAddInvoiceBtn">
+                            <i class="fas fa-file-circle-plus"></i>
+                            <span>Lập hóa đơn mới</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4 THẺ KPI -->
+                <section class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Tổng hóa đơn</span>
+                            <strong class="kpi-value" id="kpiTotalInvoices">0</strong>
+                            <span class="kpi-note">Phiếu dịch vụ đã lập</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-circle-check"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Đã thanh toán</span>
+                            <strong class="kpi-value" id="kpiPaidInvoices">0</strong>
+                            <span class="kpi-note">Hoàn tất thu tiền</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Chờ thanh toán</span>
+                            <strong class="kpi-value" id="kpiUnpaidInvoices">0</strong>
+                            <span class="kpi-note">Cần thu khi bàn giao xe</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Doanh thu đã thu</span>
+                            <strong class="kpi-value" id="kpiTotalRevenue">0 đ</strong>
+                            <span class="kpi-note">Tính trên hóa đơn đã thanh toán</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- BẢNG DANH SÁCH HÓA ĐƠN -->
+                <section class="panel-card">
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="panel-title">Danh sách hóa đơn dịch vụ</h2>
+                            <p class="panel-desc">Tra cứu theo mã hóa đơn, khách hàng, SĐT, biển số xe hoặc lọc theo trạng thái</p>
+                        </div>
+                        <div class="filter-pills" id="invoiceStatusFilter">
+                            <button type="button" class="filter-pill active" data-status="all">Tất cả</button>
+                            <button type="button" class="filter-pill" data-status="Đã thanh toán">Đã thanh toán</button>
+                            <button type="button" class="filter-pill" data-status="Chờ thanh toán">Chờ thanh toán</button>
+                            <button type="button" class="filter-pill" data-status="Đã hủy">Đã hủy</button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Mã HĐ</th>
+                                    <th>Khách hàng</th>
+                                    <th>Biển số xe</th>
+                                    <th>Dịch vụ sử dụng</th>
+                                    <th>Ngày lập &amp; PTTT</th>
+                                    <th>Tổng tiền</th>
+                                    <th>Trạng thái</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="invoicesTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- MODAL LẬP / SỬA HÓA ĐƠN DỊCH VỤ -->
+    <div class="modal-backdrop" id="invoiceModal">
+        <div class="modal-box modal-box-lg">
+            <div class="modal-header">
+                <h3 id="invoiceModalTitle">Lập hóa đơn dịch vụ mới</h3>
+                <button type="button" class="modal-close" id="closeInvoiceModal" title="Đóng">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="invoiceForm" class="modal-form">
+                <input type="hidden" id="editingMaHD">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="hdMaHD">Mã hóa đơn *</label>
+                        <input type="text" id="hdMaHD" required placeholder="VD: HD092">
+                    </div>
+                    <div class="form-group">
+                        <label for="hdNgayLap">Ngày lập *</label>
+                        <input type="date" id="hdNgayLap" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="hdTenKH">Tên khách hàng *</label>
+                        <input type="text" id="hdTenKH" required placeholder="VD: Nguyễn Minh Tuấn">
+                    </div>
+                    <div class="form-group">
+                        <label for="hdSdt">Số điện thoại *</label>
+                        <input type="text" id="hdSdt" maxlength="11" inputmode="numeric" required placeholder="09xxxxxxxx">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="hdBienSo">Biển số xe *</label>
+                        <input type="text" id="hdBienSo" required placeholder="VD: 30H-482.19">
+                    </div>
+                    <div class="form-group">
+                        <label for="hdPhuongThuc">Phương thức thanh toán</label>
+                        <select id="hdPhuongThuc">
+                            <option value="Chuyển khoản">Chuyển khoản</option>
+                            <option value="Tiền mặt">Tiền mặt</option>
+                            <option value="Thẻ / POS">Thẻ / POS</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- CHỌN DỊCH VỤ VÀO HÓA ĐƠN -->
+                <div class="form-group">
+                    <label for="servicePickerSelect">Thêm dịch vụ vào hóa đơn *</label>
+                    <div class="service-picker-row">
+                        <select id="servicePickerSelect"></select>
+                        <button type="button" class="btn-outline-pill" id="addServiceItemBtn">
+                            <i class="fas fa-plus"></i>
+                            <span>Thêm dịch vụ</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="line-items-wrapper">
+                    <table class="line-items-table">
+                        <thead>
+                            <tr>
+                                <th>Dịch vụ</th>
+                                <th style="width: 84px;">SL</th>
+                                <th style="width: 150px;">Đơn giá (đ)</th>
+                                <th style="width: 140px;">Thành tiền</th>
+                                <th style="width: 48px;"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="invoiceItemsBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="hdMaKM">Mã khuyến mãi áp dụng</label>
+                        <select id="hdMaKM">
+                            <option value="">-- Không áp dụng --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="hdTrangThai">Trạng thái thanh toán</label>
+                        <select id="hdTrangThai">
+                            <option value="Chờ thanh toán">Chờ thanh toán</option>
+                            <option value="Đã thanh toán">Đã thanh toán</option>
+                            <option value="Đã hủy">Đã hủy</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- TÓM TẮT TIỀN -->
+                <div class="invoice-summary-box">
+                    <div class="summary-line">
+                        <span>Tạm tính:</span>
+                        <strong id="summarySubtotal">0 đ</strong>
+                    </div>
+                    <div class="summary-line">
+                        <span>Giảm giá (<span id="summaryDiscountPercent">0</span>%):</span>
+                        <strong id="summaryDiscountAmount">- 0 đ</strong>
+                    </div>
+                    <div class="summary-line total">
+                        <span>Tổng thanh toán:</span>
+                        <strong id="summaryGrandTotal">0 đ</strong>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="hdGhiChu">Ghi chú hóa đơn</label>
+                    <textarea id="hdGhiChu" rows="2" placeholder="VD: Đã cấp phiếu bảo hành điện tử kèm hóa đơn..."></textarea>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-outline-pill" id="cancelInvoiceModal">Hủy</button>
+                    <button type="submit" class="btn-admin-primary">Lưu hóa đơn</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL XEM CHI TIẾT & IN HÓA ĐƠN -->
+    <div class="modal-backdrop" id="invoiceDetailModal">
+        <div class="modal-box modal-box-lg">
+            <div class="modal-header">
+                <h3 id="invoiceDetailTitle">Chi tiết hóa đơn</h3>
+                <button type="button" class="modal-close" id="closeInvoiceDetailModal" title="Đóng">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="invoiceDetailBody" class="detail-body"></div>
+            <div class="modal-footer no-print">
+                <button type="button" class="btn-outline-pill" id="closeInvoiceDetailFooter">Đóng</button>
+                <button type="button" class="btn-outline-pill" id="markPaidFromDetailBtn" style="display: none;">
+                    <i class="fas fa-check"></i>
+                    <span>Xác nhận đã thanh toán</span>
+                </button>
+                <button type="button" class="btn-admin-primary" id="printInvoiceBtn">
+                    <i class="fas fa-print"></i>
+                    <span>In hóa đơn</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/admin_js/QL_HoaDonThanhToan.js"></script>
+</body>
+</html>

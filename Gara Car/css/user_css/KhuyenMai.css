@@ -1,0 +1,154 @@
+
+.promo-banner {
+
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0,0,0,0.8)), url('../../images/banner.jpg') center/cover;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    color: #fff;
+    margin-bottom: 50px;
+}
+
+.promo-banner h1 {
+    color: #fff;
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.promo-banner p {
+    color: #fff;
+    font-size: 18px;
+}
+
+/* Lưới hiển thị */
+.promo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+
+.promo-card {
+    background: #fff;
+    border-radius: 50px; 
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    display: flex;
+    flex-direction: column;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.promo-card:hover {
+    transform: translateY(-5px);
+}
+
+
+.promo-badge {
+    align-self: flex-start;
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 20px;
+}
+.badge-ongoing { background-color: #A31C1B; } 
+.badge-upcoming { background-color: #e67e22; } 
+
+.promo-title {
+    font-size: 20px;
+    color: #333;
+    line-height: 1.4;
+    margin-bottom: 15px;
+    flex-grow: 1;
+}
+
+.promo-discount {
+    font-size: 26px;
+    font-weight: 900;
+    
+    color: #A31C1B;
+    margin-bottom: 20px;
+}
+
+.promo-date {
+    font-size: 14px;
+    color: #666;
+    border-top: 1px dashed #ddd;
+    padding-top: 15px;
+    margin-bottom: 25px;
+}
+
+
+.btn-promo {
+    text-align: center;
+    padding: 12px;
+    background-color: #A31C1B;
+    color: #fff;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.btn-promo:hover {
+    background-color: #821515;
+}
+
+/* iPad / Tablet */
+@media (max-width: 1024px) {
+    .promo-banner {
+        height: 250px;
+        margin-bottom: 30px;
+    }
+
+    .promo-banner h1 {
+        font-size: 30px;
+    }
+
+    .promo-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
+
+/* Điện thoại */
+@media (max-width: 768px) {
+    .promo-banner {
+        height: 210px;
+        margin-bottom: 20px;
+    }
+
+    .promo-banner h1 {
+        font-size: 24px;
+    }
+
+    .promo-banner p {
+        font-size: 15px;
+    }
+
+    .promo-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin-bottom: 36px;
+    }
+
+    .promo-card {
+        border-radius: 28px;
+        padding: 22px;
+    }
+
+    .promo-title {
+        font-size: 18px;
+    }
+
+    .promo-discount {
+        font-size: 22px;
+        margin-bottom: 15px;
+    }
+}

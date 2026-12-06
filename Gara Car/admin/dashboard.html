@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tổng quan Quản trị - AutoGara</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/admin_css/dashboard.css">
+    <link rel="stylesheet" href="../css/NAV/header_adm.css">
+</head>
+<body>
+    <div class="admin-layout" id="adminLayoutRoot">
+        <div id="header"></div>
+
+        <!-- NỘI DUNG CHÍNH -->
+        <div class="admin-main" id="adminMain">
+            <main class="admin-content">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Tổng quan hệ thống</h1>
+                        <p class="page-subtitle">Theo dõi nhanh lịch hẹn, tiếp nhận xe và hoạt động dịch vụ trong ngày</p>
+                    </div>
+                    <a href="../DatLichHen.html" class="btn-admin-primary">
+                        <i class="fas fa-calendar-plus"></i>
+                        <span>Tạo lịch hẹn mới</span>
+                    </a>
+                </div>
+
+                <!-- 4 THẺ KPI -->
+                <section class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Lịch hẹn hôm nay</span>
+                            <strong class="kpi-value" id="kpiBookings">12</strong>
+                            <span class="kpi-note">4 xe đang chờ tiếp nhận</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-car-side"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Xe đang thi công</span>
+                            <strong class="kpi-value" id="kpiInProgress">7</strong>
+                            <span class="kpi-note">Nội ngoại thất & nâng cấp</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Doanh thu tạm tính</span>
+                            <strong class="kpi-value" id="kpiRevenue">28.500.000 đ</strong>
+                            <span class="kpi-note">Tính trên hóa đơn dịch vụ</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-triangle-exclamation"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Khiếu nại / Bảo hành</span>
+                            <strong class="kpi-value" id="kpiComplaints">2</strong>
+                            <span class="kpi-note">Cần phản hồi trong hôm nay</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- BẢNG LỊCH HẸN & TIẾP NHẬN GẦN ĐÂY -->
+                <section class="panel-card">
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="panel-title">Lịch hẹn & phiếu tiếp nhận gần đây</h2>
+                            <p class="panel-desc">Danh sách cập nhật trạng thái xử lý dịch vụ tại gara</p>
+                        </div>
+                        <div class="filter-pills" id="statusFilterGroup">
+                            <button type="button" class="filter-pill active" data-status="all">Tất cả</button>
+                            <button type="button" class="filter-pill" data-status="Chờ xác nhận">Chờ xác nhận</button>
+                            <button type="button" class="filter-pill" data-status="Đang thực hiện">Đang thực hiện</button>
+                            <button type="button" class="filter-pill" data-status="Hoàn tất">Hoàn tất</button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Mã lịch</th>
+                                    <th>Khách hàng</th>
+                                    <th>Biển số xe</th>
+                                    <th>Dịch vụ chính</th>
+                                    <th>Thời gian</th>
+                                    <th>Trạng thái</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentBookingsBody">
+                                <!-- JS đổ dữ liệu vào đây -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="../js/admin_js/dashboard.js"></script>
+</body>
+</html>

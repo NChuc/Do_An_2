@@ -1,0 +1,26 @@
+[
+    {
+        "MaCoSo": "CS-HY01",
+        "TenCoSo": "AutoGara Hưng Yên (Trụ sở chính)",
+        "DiaChi": "Khu vực Quảng trường, TP. Hưng Yên",
+        "DienThoai": "0981.234.567",
+        "Email": "hungyen@autogara.vn",
+        "BanDo": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3729.742308803456!2d106.0504783!3d20.651586!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135c721062c3e1b%3A0xc3b836ab7c10b7db!2zUXXhuqNuZyB0csaw4budbmcgSMawbmcgWcOqbg!5e0!3m2!1svi!2s"
+    },
+    {
+        "MaCoSo": "CS-HN02",
+        "TenCoSo": "AutoGara Hồ Tây",
+        "DiaChi": "Đường Thanh Niên, ven Hồ Tây, Tây Hồ, Hà Nội",
+        "DienThoai": "0982.345.678",
+        "Email": "hotay@autogara.vn",
+        "BanDo": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3723.655845579222!2d105.832262!3d21.0464522!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135aba15ec15d17%3A0x620e85c2cfe14f42!2zSOG7kyBUw6J5!5e0!3m2!1svi!2s"
+    },
+    {
+        "MaCoSo": "CS-QN03",
+        "TenCoSo": "AutoGara Bãi Cháy",
+        "DiaChi": "Khu du lịch Bãi Cháy, TP. Hạ Long, Quảng Ninh",
+        "DienThoai": "0983.456.789",
+        "Email": "baichay@autogara.vn",
+        "BanDo": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3725.688846399997!2d107.037165!3d20.964993!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x314a58402bd0b93b%3A0x264cb5493b82df23!2zQsOjaSBDaMOheQ!5e0!3m2!1svi!2s"
+    }
+]

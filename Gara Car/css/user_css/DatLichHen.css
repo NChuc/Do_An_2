@@ -1,0 +1,180 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+body {
+    background-color: #f9f9f9;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+.booking-container {
+    display: flex;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+.booking-image {
+    flex: 1;
+    padding: 20px;
+}
+
+.rounded-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50px; 
+}
+
+.booking-form-box {
+    flex: 1.2;
+    padding: 50px;
+}
+
+.form-title {
+    font-size: 28px;
+    color: #A31C1B; 
+    margin-bottom: 10px;
+    font-weight: 800;
+}
+
+.form-subtitle {
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 15px;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.full-width {
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+input, select, textarea {
+    width: 100%; 
+    box-sizing: border-box; 
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.3s;
+    background-color: #ffffff;
+    color: #333;
+}
+textarea {
+    resize: none; 
+    height: 100px; 
+    overflow-y: auto; 
+}
+input:focus, select:focus, textarea:focus {
+    border-color: #A31C1B;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 15px;
+    background-color: #A31C1B; 
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px; 
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-submit:hover {
+    background-color: #821515;
+}
+
+.required-star {
+    color: #A31C1B;
+    font-weight: bold;
+}
+
+/* iPad / Tablet */
+@media (max-width: 1024px) {
+    .booking-container {
+        flex-direction: column;
+    }
+
+    .booking-image {
+        padding: 20px 20px 0 20px;
+    }
+
+    .rounded-img {
+        max-height: 320px;
+        border-radius: 30px;
+    }
+
+    .booking-form-box {
+        padding: 36px 32px;
+    }
+}
+
+/* Điện thoại */
+@media (max-width: 768px) {
+    .booking-section.container {
+        padding: 28px 16px;
+    }
+
+    .booking-image {
+        padding: 16px 16px 0 16px;
+    }
+
+    .rounded-img {
+        max-height: 220px;
+        border-radius: 22px;
+    }
+
+    .booking-form-box {
+        padding: 24px 18px;
+    }
+
+    .form-title {
+        font-size: 22px;
+    }
+
+    .form-subtitle {
+        font-size: 14px;
+        margin-bottom: 22px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+        margin-bottom: 0;
+    }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+}

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nhân sự &amp; Lương - AutoGara</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/admin_css/dashboard.css">
+    <link rel="stylesheet" href="../css/NAV/header_adm.css">
+    <link rel="stylesheet" href="../css/admin_css/QL_NhanVien.css">
+</head>
+<body>
+    <div class="admin-layout" id="adminLayoutRoot">
+        <!-- NẠP SIDEBAR + TOPBAR TỪ includes/header_adm.html -->
+        <div id="header"></div>
+
+        <!-- NỘI DUNG CHÍNH -->
+        <div class="admin-main" id="adminMain">
+            <main class="admin-content">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Nhân sự &amp; Lương</h1>
+                        <p class="page-subtitle">Quản lý hồ sơ nhân viên, phân công bộ phận, chấm công và tính lương hàng tháng</p>
+                    </div>
+                    <div class="header-actions">
+                        <button type="button" class="btn-outline-pill" id="openPayrollBtn">
+                            <i class="fas fa-calculator"></i>
+                            <span>Chấm công &amp; Tính lương</span>
+                        </button>
+                        <button type="button" class="btn-admin-primary" id="openAddStaffBtn">
+                            <i class="fas fa-user-plus"></i>
+                            <span>Thêm nhân viên</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4 THẺ KPI -->
+                <section class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-users-gear"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Tổng nhân sự</span>
+                            <strong class="kpi-value" id="kpiTotalStaff">0</strong>
+                            <span class="kpi-note">Hồ sơ đang lưu trữ</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Đang làm việc</span>
+                            <strong class="kpi-value" id="kpiActiveStaff">0</strong>
+                            <span class="kpi-note">Nhân sự hoạt động</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-screwdriver-wrench"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Kỹ thuật viên</span>
+                            <strong class="kpi-value" id="kpiTechStaff">0</strong>
+                            <span class="kpi-note">Trực tiếp thi công xưởng</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-money-check-dollar"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Quỹ lương tháng</span>
+                            <strong class="kpi-value" id="kpiTotalPayroll">0 đ</strong>
+                            <span class="kpi-note" id="kpiPayrollMonthNote">Thực lĩnh tháng đang chọn</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- BẢNG 1: DANH SÁCH NHÂN SỰ -->
+                <section class="panel-card">
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="panel-title">Danh sách nhân viên</h2>
+                            <p class="panel-desc">Tra cứu theo mã NV, họ tên, số điện thoại, chuyên môn hoặc lọc theo chức vụ</p>
+                        </div>
+                        <div class="filter-pills" id="staffRoleFilter">
+                            <button type="button" class="filter-pill active" data-role="all">Tất cả</button>
+                            <button type="button" class="filter-pill" data-role="Quản lý">Quản lý</button>
+                            <button type="button" class="filter-pill" data-role="Kỹ thuật viên">Kỹ thuật viên</button>
+                            <button type="button" class="filter-pill" data-role="Tư vấn &amp; CSKH">Tư vấn &amp; CSKH</button>
+                            <button type="button" class="filter-pill" data-role="Nghỉ việc">Nghỉ việc</button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Mã NV</th>
+                                    <th>Họ tên &amp; Liên hệ</th>
+                                    <th>Chức vụ &amp; Chuyên môn</th>
+                                    <th>Ngày vào làm</th>
+                                    <th>Lương cơ bản</th>
+                                    <th>Trạng thái</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="staffTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- BẢNG 2: BẢNG LƯƠNG HÀNG THÁNG -->
+                <section class="panel-card">
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="panel-title">Bảng chấm công &amp; Lương tháng</h2>
+                            <p class="panel-desc">Công thức thực lĩnh = Lương cơ bản × (Ngày công / 26) + Phụ cấp + Thưởng − Khấu trừ</p>
+                        </div>
+                        <div class="payroll-controls">
+                            <input type="month" id="payrollMonthFilter" class="month-pill-input" title="Chọn tháng lương">
+                            <div class="filter-pills" id="payrollStatusFilter">
+                                <button type="button" class="filter-pill active" data-status="all">Tất cả</button>
+                                <button type="button" class="filter-pill" data-status="Đã chi trả">Đã chi trả</button>
+                                <button type="button" class="filter-pill" data-status="Chờ chi trả">Chờ chi trả</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Mã phiếu</th>
+                                    <th>Nhân viên</th>
+                                    <th>Ngày công</th>
+                                    <th>Phụ cấp &amp; Thưởng</th>
+                                    <th>Khấu trừ</th>
+                                    <th>Thực lĩnh</th>
+                                    <th>Trạng thái</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="payrollTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- MODAL THÊM / SỬA NHÂN VIÊN -->
+    <div class="modal-backdrop" id="staffModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="staffModalTitle">Thêm nhân viên mới</h3>
+                <button type="button" class="modal-close" id="closeStaffModal" title="Đóng">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="staffForm" class="modal-form">
+                <input type="hidden" id="editingMaNV">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nvMaNV">Mã nhân viên *</label>
+                        <input type="text" id="nvMaNV" required placeholder="VD: NV06">
+                    </div>
+                    <div class="form-group">
+                        <label for="nvTrangThai">Trạng thái làm việc</label>
+                        <select id="nvTrangThai">
+                            <option value="Đang làm việc">Đang làm việc</option>
+                            <option value="Tạm nghỉ">Tạm nghỉ</option>
+                            <option value="Nghỉ việc">Nghỉ việc</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nvHoTen">Họ và tên *</label>
+                        <input type="text" id="nvHoTen" required placeholder="VD: Nguyễn Văn An">
+                    </div>
+                    <div class="form-group">
+                        <label for="nvSdt">Số điện thoại *</label>
+                        <input type="text" id="nvSdt" maxlength="11" inputmode="numeric" required placeholder="09xxxxxxxx">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nvChucVu">Chức vụ *</label>
+                        <select id="nvChucVu">
+                            <option value="Kỹ thuật viên">Kỹ thuật viên</option>
+                            <option value="Tư vấn &amp; CSKH">Tư vấn &amp; CSKH</option>
+                            <option value="Quản lý">Quản lý</option>
+                            <option value="Kế toán / Thu ngân">Kế toán / Thu ngân</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="nvChuyenMon">Chuyên môn / Bộ phận</label>
+                        <input type="text" id="nvChuyenMon" placeholder="VD: Dán phim &amp; Phủ Ceramic">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nvEmail">Email</label>
+                        <input type="email" id="nvEmail" placeholder="nhanvien@autogara.vn">
+                    </div>
+                    <div class="form-group">
+                        <label for="nvNgayVaoLam">Ngày vào làm *</label>
+                        <input type="date" id="nvNgayVaoLam" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nvLuongCoBan">Lương cơ bản (VNĐ) *</label>
+                        <input type="number" id="nvLuongCoBan" min="0" step="100000" required placeholder="VD: 10000000">
+                    </div>
+                    <div class="form-group">
+                        <label for="nvPhuCap">Phụ cấp mặc định (VNĐ)</label>
+                        <input type="number" id="nvPhuCap" min="0" step="50000" value="800000">
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-outline-pill" id="cancelStaffModal">Hủy</button>
+                    <button type="submit" class="btn-admin-primary">Lưu nhân viên</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL CHẤM CÔNG & TÍNH LƯƠNG -->
+    <div class="modal-backdrop" id="payrollModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="payrollModalTitle">Chấm công &amp; Tính lương</h3>
+                <button type="button" class="modal-close" id="closePayrollModal" title="Đóng">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="payrollForm" class="modal-form">
+                <input type="hidden" id="editingMaBL">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="blMaBL">Mã phiếu lương *</label>
+                        <input type="text" id="blMaBL" required placeholder="VD: BL006">
+                    </div>
+                    <div class="form-group">
+                        <label for="blThang">Tháng lương *</label>
+                        <input type="month" id="blThang" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="blMaNV">Nhân viên *</label>
+                    <select id="blMaNV" required></select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="blNgayCong">Số ngày công (chuẩn 26) *</label>
+                        <input type="number" id="blNgayCong" min="0" max="31" step="0.5" required value="26">
+                    </div>
+                    <div class="form-group">
+                        <label for="blLuongCoBan">Lương cơ bản (VNĐ) *</label>
+                        <input type="number" id="blLuongCoBan" min="0" step="100000" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="blPhuCap">Phụ cấp (VNĐ)</label>
+                        <input type="number" id="blPhuCap" min="0" step="50000" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="blThuong">Thưởng KPI / Doanh số (VNĐ)</label>
+                        <input type="number" id="blThuong" min="0" step="50000" value="0">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="blKhauTru">Khấu trừ / Tạm ứng (VNĐ)</label>
+                        <input type="number" id="blKhauTru" min="0" step="50000" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="blTrangThai">Trạng thái chi trả</label>
+                        <select id="blTrangThai">
+                            <option value="Chờ chi trả">Chờ chi trả</option>
+                            <option value="Đã chi trả">Đã chi trả</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="payroll-summary-box">
+                    <div class="summary-line">
+                        <span>Lương theo ngày công:</span>
+                        <strong id="summaryWorkSalary">0 đ</strong>
+                    </div>
+                    <div class="summary-line">
+                        <span>Phụ cấp + Thưởng − Khấu trừ:</span>
+                        <strong id="summaryAdjustments">0 đ</strong>
+                    </div>
+                    <div class="summary-line total">
+                        <span>Tổng thực lĩnh:</span>
+                        <strong id="summaryNetSalary">0 đ</strong>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-outline-pill" id="cancelPayrollModal">Hủy</button>
+                    <button type="submit" class="btn-admin-primary">Lưu phiếu lương</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/admin_js/QL_NhanVien.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh mục dịch vụ - AutoGara</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/user_css/TrangChu.css"> 
+    <link rel="stylesheet" href="css/user_css/DichVu.css">
+</head>
+<body>
+
+    <div id="header"></div>
+
+    <main>
+        <section class="page-banner">
+            <div class="banner-content">
+                <h1>DỊCH VỤ CHĂM SÓC XE TOÀN DIỆN</h1>
+                <p>Khám phá các giải pháp nâng cấp và làm đẹp xế yêu của bạn</p>
+            </div>
+        </section>
+
+        <!-- lọc dịch vụ -->
+        <section class="container filter-section">
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label for="filterName"><i class="fas fa-search"></i> Tên dịch vụ</label>
+                    <input type="text" id="filterName" placeholder="Nhập tên dịch vụ (VD: kính, cửa hít...)">
+                </div>
+
+                <div class="filter-group">
+                    <label for="filterPrice"><i class="fas fa-tag"></i> Khoảng giá</label>
+                    <select id="filterPrice">
+                        <option value="all">-- Tất cả mức giá --</option>
+                        <option value="under-1m">Dưới 1.000.000 đ</option>
+                        <option value="1m-5m">1.000.000 đ - 5.000.000 đ</option>
+                        <option value="5m-10m">5.000.000 đ - 10.000.000 đ</option>
+                        <option value="over-10m">Trên 10.000.000 đ</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filterMaterial"><i class="fas fa-tools"></i> Vật tư đi kèm</label>
+                    <select id="filterMaterial">
+                        <option value="all">-- Tất cả vật tư --</option>
+                        <!-- JS tự động lấy danh sách duy nhất từ vatTuDiKem -->
+                    </select>
+                </div>
+
+                <button type="button" id="resetFilterBtn" class="btn-reset-filter" title="Xóa bộ lọc">
+                    <i class="fas fa-rotate-left"></i> Đặt lại
+                </button>
+            </div>
+        </section>
+
+        <section class="container">
+            <div class="service-grid all-grid" id="service-list">
+                <!-- render dich vu hien thi -->
+            </div>
+        </section>
+
+        <!-- khung popup -->
+        <div id="serviceModal" class="modal-overlay">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeModal()">&times;</span>
+                
+                <div class="modal-body">
+                    <img id="modal-img" src="" alt="Hình ảnh dịch vụ" class="modal-img-rounded">
+                    <h2 id="modal-title" class="modal-title"></h2>
+                    <p id="modal-short-desc" class="modal-short-desc"></p>
+                    
+                    <div class="modal-details">
+                        <h4><i class="fas fa-info-circle"></i> Chi tiết dịch vụ:</h4>
+                        <p id="modal-long-desc"></p>
+                        
+                        <h4><i class="fas fa-tools"></i> Vật tư đi kèm:</h4>
+                        <ul id="modal-materials" class="modal-materials-list"></ul>
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <div class="modal-price" id="modal-price"></div>
+                    <div class="modal-actions">
+                        <a href="tel:0987654321" class="btn-call" title="Gọi tư vấn">
+                            <i class="fas fa-phone-volume"></i>
+                        </a>
+                        <button type="button" id="modal-book-btn" class="btn-primary" onclick="bookFromModal()">
+                            Đặt lịch ngay
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="js/user_js/DichVu.js"></script>
+</body>
+</html>

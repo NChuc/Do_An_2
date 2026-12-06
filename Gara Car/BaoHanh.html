@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tra cứu bảo hành - AutoGara</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/user_css/TrangChu.css"> 
+    <link rel="stylesheet" href="css/user_css/BaoHanh.css">
+</head>
+<body>
+
+    <div id="header"></div>
+
+    <main class="warranty-page container">
+        <div class="warranty-search-box">
+            <h2 style="text-align: center;">TRA CỨU BẢO HÀNH</h2>
+            <p style="text-align: center;">Nhập số điện thoại (Ví dụ: 0987654321) để kiểm tra thời hạn và lịch sử.</p>
+
+            <div class="search-form">
+                <input type="text" id="searchInput" placeholder="Nhập số điện thoại..." class="search-input">
+                <button id="btnSearch" class="btn-primary search-btn"><i class="fas fa-search"></i> Tra cứu</button>
+            </div>
+        </div>
+
+        <div id="warrantyResult" class="warranty-result" style="display: none;">
+            <!-- render tra cuu bao hanh -->
+        </div>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="js/user_js/BaoHanh.js"></script>
+</body>
+</html>

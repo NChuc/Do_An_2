@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập Quản trị - AutoGara</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/admin_css/DangNhap.css">
+</head>
+<body>
+
+    <div class="login-wrapper">
+        <div class="login-card">
+            <div class="login-logo">
+                <span class="logo-auto">Auto</span>
+                <span class="logo-gara">Gara</span>
+            </div>
+
+            <h2 class="login-title">ĐĂNG NHẬP QUẢN TRỊ</h2>
+            <p class="login-subtitle">Vui lòng nhập tài khoản hệ thống để tiếp tục</p>
+
+            <div id="errorMessage" class="error-message">
+                <i class="fas fa-exclamation-circle"></i>
+                <span>Tên đăng nhập hoặc mật khẩu không chính xác!</span>
+            </div>
+
+            <form id="loginForm">
+                <div class="input-group">
+                    <i class="fas fa-user input-icon"></i>
+                    <input type="text" id="username" placeholder="Tên đăng nhập" required autocomplete="off">
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-lock input-icon"></i>
+                    <input type="password" id="password" placeholder="Mật khẩu" required>
+                    <i class="fas fa-eye toggle-password" id="togglePassword" title="Hiện/Ẩn mật khẩu"></i>
+                </div>
+
+                <button type="submit" class="btn-login">
+                    ĐĂNG NHẬP <i class="fas fa-sign-in-alt"></i>
+                </button>
+            </form>
+
+            <a href="../index.html" class="back-home">
+                <i class="fas fa-arrow-left"></i> Quay lại trang chủ
+            </a>
+        </div>
+    </div>
+
+    <script src="../js/admin_js/DangNhap.js"></script>
+</body>
+</html>

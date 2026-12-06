@@ -1,0 +1,262 @@
+
+:root {
+    --primary-color: #A31C1B;
+    --hover-color: #821515;
+    --text-dark: #333;
+    --bg-light: #f9f9f9;
+}
+
+
+#header-placeholder {
+    display: contents;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+.section-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+.center { text-align: center; }
+
+
+.rounded-img {
+    width: 100%;
+    object-fit: cover;
+    padding: 10px;
+    border-radius: 50px;
+    display: block;
+}
+
+
+.banner-section {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../../images/do-nang-ha-gam-o-to-1.jpg') center/cover;
+    height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    padding: 20px;
+}
+.banner-content h1 { font-size: 40px; margin-bottom: 15px; }
+.banner-content p { font-size: 18px; margin-bottom: 30px; }
+
+
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+.about-text p { font-size: 16px; color: #555; text-align: justify; }
+
+
+.standards-section {
+    background-color: #fff;
+    padding: 60px 20px;
+}
+
+.standards-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.standards-title-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #7a1212, var(--primary-color));
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 15px 40px;
+    border-radius: 50px;
+    box-shadow: 0 10px 25px rgba(163, 28, 27, 0.4);
+    text-transform: uppercase;
+}
+.standards-title-badge i {
+    color: #ffcccc;
+    margin-right: 10px;
+}
+
+.standards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.std-item {
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    border: 1px solid #f0f0f0;
+    border-radius: 12px;
+    padding: 20px 25px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.std-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.std-num {
+    color: var(--primary-color);
+    font-size: 22px;
+    font-weight: 800;
+    min-width: 50px;
+}
+
+.std-text {
+    font-size: 16px;
+    color: #333;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+
+.user-login-icon {
+    font-size: 32px;
+    color: #333;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.user-login-icon:hover {
+    color: #A31C1B;
+}
+
+
+/* iPad / Tablet */
+@media (max-width: 1024px) {
+    .container {
+        padding: 44px 20px;
+    }
+
+    .banner-section {
+        height: 400px;
+    }
+
+    .banner-content h1 {
+        font-size: 32px;
+    }
+
+    .banner-content p {
+        font-size: 16px;
+    }
+
+    .section-title {
+        font-size: 28px;
+        margin-bottom: 24px;
+    }
+
+    .about-grid {
+        gap: 28px;
+    }
+
+    .standards-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Điện thoại & iPad dọc nhỏ */
+@media (max-width: 768px) {
+    .container {
+        padding: 36px 16px;
+    }
+
+    .banner-section {
+        height: 340px;
+    }
+
+    .banner-content h1 {
+        font-size: 26px;
+    }
+
+    .banner-content p {
+        font-size: 15px;
+        margin-bottom: 22px;
+    }
+
+    .section-title {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .about-grid,
+    .standards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .standards-section {
+        padding: 36px 16px;
+    }
+
+    .standards-header {
+        margin-bottom: 28px;
+    }
+
+    .standards-title-badge {
+        padding: 12px 24px;
+        font-size: 15px;
+    }
+
+    .rounded-img {
+        padding: 0;
+        border-radius: 28px;
+    }
+}
+
+/* Điện thoại nhỏ */
+@media (max-width: 480px) {
+    .banner-section {
+        height: 300px;
+    }
+
+    .banner-content h1 {
+        font-size: 22px;
+    }
+
+    .banner-content .btn-primary {
+        padding: 12px 24px;
+        font-size: 14px;
+        margin-left: 0;
+    }
+
+    .std-item {
+        padding: 16px;
+    }
+
+    .std-num {
+        font-size: 18px;
+        min-width: 40px;
+    }
+
+    .std-text {
+        font-size: 14px;
+    }
+}

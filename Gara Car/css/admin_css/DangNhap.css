@@ -1,0 +1,171 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.75)), url('../../images/banner.jpg') center/cover no-repeat;
+    padding: 20px;
+}
+
+.login-wrapper {
+    width: 100%;
+    max-width: 440px;
+}
+
+.login-card {
+    background: #ffffff;
+    border-radius: 50px; 
+    padding: 45px 40px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    text-align: center;
+}
+
+
+.login-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 28px;
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+.logo-auto {
+    color: #000000;
+}
+
+.logo-gara {
+    background-color: #A31C1B;
+    color: #ffffff;
+    padding: 5px 14px;
+    border-radius: 12px;
+}
+
+.login-title {
+    font-size: 22px;
+    color: #222;
+    margin-bottom: 8px;
+    font-weight: 800;
+}
+
+.login-subtitle {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+
+.error-message {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: #fdecea;
+    color: #A31C1B;
+    border: 1px solid #f5c6cb;
+    border-radius: 50px;
+    padding: 12px 18px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* Ô nhập liệu */
+.input-group {
+    position: relative;
+    margin-bottom: 18px;
+}
+
+.input-icon {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px 48px 15px 50px;
+    border: 1.5px solid #ddd;
+    border-radius: 50px; 
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.input-group input:focus {
+    border-color: #A31C1B;
+    box-shadow: 0 0 0 3px rgba(163, 28, 27, 0.12);
+}
+
+.input-group input:focus + .input-icon,
+.input-group:focus-within .input-icon {
+    color: #A31C1B;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+    cursor: pointer;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.toggle-password:hover {
+    color: #A31C1B;
+}
+
+
+.btn-login {
+    width: 100%;
+    padding: 15px;
+    margin-top: 8px;
+    background-color: #A31C1B;
+    color: #ffffff;
+    border: none;
+    border-radius: 50px; 
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.btn-login:hover {
+    background-color: #821515;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(163, 28, 27, 0.3);
+}
+
+
+.back-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 25px;
+    color: #555;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.back-home:hover {
+    color: #A31C1B;
+}

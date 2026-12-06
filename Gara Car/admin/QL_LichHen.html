@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Lịch hẹn - AutoGara</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/admin_css/dashboard.css">
+    <link rel="stylesheet" href="../css/NAV/header_adm.css">
+    <link rel="stylesheet" href="../css/admin_css/QL_LichHen.css">
+</head>
+<body>
+    <div class="admin-layout" id="adminLayoutRoot">
+        <div id="header"></div>
+
+        <!-- NỘI DUNG CHÍNH -->
+        <div class="admin-main" id="adminMain">
+            <main class="admin-content">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Quản lý lịch hẹn</h1>
+                        <p class="page-subtitle">Theo dõi lịch đặt dịch vụ, xác nhận tiếp nhận xe và cập nhật tiến độ thi công</p>
+                    </div>
+                    <div class="header-actions">
+                        <a href="../DatLichHen.html" class="btn-outline-pill" target="_blank" rel="noopener">
+                            <i class="fas fa-arrow-up-right-from-square"></i>
+                            <span>Trang đặt lịch khách</span>
+                        </a>
+                        <button type="button" class="btn-admin-primary" id="openAddBookingBtn">
+                            <i class="fas fa-calendar-plus"></i>
+                            <span>Tạo lịch hẹn mới</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4 THẺ KPI -->
+                <section class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-calendar-days"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Tổng lịch hẹn</span>
+                            <strong class="kpi-value" id="kpiTotalBookings">0</strong>
+                            <span class="kpi-note">Tất cả phiếu đặt lịch</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Chờ xác nhận</span>
+                            <strong class="kpi-value" id="kpiWaitingBookings">0</strong>
+                            <span class="kpi-note">Cần liên hệ tiếp nhận</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-wrench"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Đang thực hiện</span>
+                            <strong class="kpi-value" id="kpiDoingBookings">0</strong>
+                            <span class="kpi-note">Xe đang thi công tại xưởng</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon">
+                            <i class="fas fa-circle-check"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Hoàn tất</span>
+                            <strong class="kpi-value" id="kpiDoneBookings">0</strong>
+                            <span class="kpi-note">Đã bàn giao cho khách</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- BẢNG DANH SÁCH LỊCH HẸN -->
+                <section class="panel-card">
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="panel-title">Danh sách lịch hẹn khách hàng</h2>
+                            <p class="panel-desc">Tra cứu theo mã lịch, tên khách hàng, SĐT, biển số xe hoặc lọc theo trạng thái</p>
+                        </div>
+                        <div class="filter-pills" id="statusFilterGroup">
+                            <button type="button" class="filter-pill active" data-status="all">Tất cả</button>
+                            <button type="button" class="filter-pill" data-status="Chờ xác nhận">Chờ xác nhận</button>
+                            <button type="button" class="filter-pill" data-status="Đang thực hiện">Đang thực hiện</button>
+                            <button type="button" class="filter-pill" data-status="Hoàn tất">Hoàn tất</button>
+                            <button type="button" class="filter-pill" data-status="Đã hủy">Đã hủy</button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Mã lịch</th>
+                                    <th>Khách hàng</th>
+                                    <th>Biển số xe</th>
+                                    <th>Dịch vụ đăng ký</th>
+                                    <th>Ngày &amp; giờ hẹn</th>
+                                    <th>Trạng thái</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bookingsTableBody">
+                                <!-- JS đổ dữ liệu vào đây -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- MODAL TẠO / SỬA LỊCH HẸN -->
+    <div class="modal-backdrop" id="bookingModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="bookingModalTitle">Tạo lịch hẹn mới</h3>
+                <button type="button" class="modal-close" id="closeBookingModal" title="Đóng">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="bookingForm" class="modal-form">
+                <input type="hidden" id="editingMaLich">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="lhHoTen">Họ và tên khách hàng *</label>
+                        <input type="text" id="lhHoTen" required placeholder="VD: Nguyễn Minh Tuấn">
+                    </div>
+                    <div class="form-group">
+                        <label for="lhSdt">Số điện thoại *</label>
+                        <input type="text" id="lhSdt" maxlength="11" inputmode="numeric" required placeholder="09xxxxxxxx">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="lhEmail">Email</label>
+                        <input type="email" id="lhEmail" placeholder="khachhang@gmail.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="lhBienSo">Biển số xe *</label>
+                        <input type="text" id="lhBienSo" required placeholder="VD: 30H-482.19">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="lhDichVuChinh">Dịch vụ chính *</label>
+                    <select id="lhDichVuChinh" required></select>
+                </div>
+
+                <div class="form-group">
+                    <label for="lhDichVuPhu">Dịch vụ kèm theo</label>
+                    <select id="lhDichVuPhu">
+                        <option value="">-- Không chọn --</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="lhNgayHen">Ngày hẹn *</label>
+                        <input type="date" id="lhNgayHen" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lhGioHen">Giờ hẹn *</label>
+                        <input type="time" id="lhGioHen" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="lhTrangThai">Trạng thái xử lý</label>
+                    <select id="lhTrangThai">
+                        <option value="Chờ xác nhận">Chờ xác nhận</option>
+                        <option value="Đang thực hiện">Đang thực hiện</option>
+                        <option value="Hoàn tất">Hoàn tất</option>
+                        <option value="Đã hủy">Đã hủy</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="lhGhiChu">Ghi chú tình trạng xe / yêu cầu</label>
+                    <textarea id="lhGhiChu" rows="3" placeholder="VD: Khách yêu cầu kiểm tra thêm kính lái..."></textarea>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-outline-pill" id="cancelBookingModal">Hủy</button>
+                    <button type="submit" class="btn-admin-primary">Lưu lịch hẹn</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL XEM CHI TIẾT LỊCH HẸN -->
+    <div class="modal-backdrop" id="detailModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="detailModalTitle">Chi tiết lịch hẹn</h3>
+                <button type="button" class="modal-close" id="closeDetailModal" title="Đóng">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="detailModalBody" class="detail-body"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn-outline-pill" id="closeDetailFooterBtn">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/admin_js/QL_LichHen.js"></script>
+</body>
+</html>

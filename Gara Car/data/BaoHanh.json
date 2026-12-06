@@ -1,0 +1,58 @@
+[
+    {
+        "MaBH": "BH-3M-9021",
+        "MaHD_DV": "HD045",
+        "Sdt": "0987654321",
+        "LoaiBH": "Điện tử 10 năm",
+        "NgayKichHoat": "2025-05-10T09:30:00",
+        "NgayHetHan": "2035-05-10T09:30:00",
+        "TrangThai": "Đang hiệu lực",
+        "ChiTietBaoHanh": [
+            {
+                "MaCTBH": "CT-9021-1",
+                "MaBH": "BH-3M-9021",
+                "MaCTDV": "DV02",
+                "NgaySuDung": "2026-02-15T14:00:00",
+                "LanSuDung": 1,
+                "ChiTietLoi": "Bong tróc mép phim cách nhiệt cửa phụ, đã tiến hành dán bảo hành lại."
+            }
+        ]
+    },
+    {
+        "MaBH": "BH-CERAMIC-8812",
+        "MaHD_DV": "HD089",
+        "Sdt": "0987654321",
+        "LoaiBH": "Bảo dưỡng định kỳ 2 năm",
+        "NgayKichHoat": "2026-10-15T15:45:00",
+        "NgayHetHan": "2028-10-15T15:45:00",
+        "TrangThai": "Đang hiệu lực",
+        "ChiTietBaoHanh": [] 
+    },
+    {
+        "MaBH": "BH-ZES-4453",
+        "MaHD_DV": "HD012",
+        "Sdt": "09876543210",
+        "LoaiBH": "1 đổi 1 trong 12 tháng",
+        "NgayKichHoat": "2023-01-20T10:00:00",
+        "NgayHetHan": "2024-01-20T10:00:00",
+        "TrangThai": "Hết hạn",
+        "ChiTietBaoHanh": [
+            {
+                "MaCTBH": "CT-4453-1",
+                "MaBH": "BH-ZES-4453",
+                "MaCTDV": "DV06",
+                "NgaySuDung": "2023-08-05T08:30:00",
+                "LanSuDung": 1,
+                "ChiTietLoi": "Màn hình bị đơ cảm ứng góc trái, đã đổi mới thiết bị."
+            },
+            {
+                "MaCTBH": "CT-4453-2",
+                "MaBH": "BH-ZES-4453",
+                "MaCTDV": "DV06",
+                "NgaySuDung": "2023-11-20T16:15:00",
+                "LanSuDung": 2,
+                "ChiTietLoi": "Lỗi phần mềm Vietmap, đã chạy lại hệ điều hành."
+            }
+        ]
+    }
+]

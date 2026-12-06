@@ -1,0 +1,137 @@
+[
+    {
+        "maDV": "DV01",
+        "tenDV": "Rửa xe chi tiết (Detailing)",
+        "hinhAnh": "images/do-xe-Vinfast-VF3.jpg",
+        "moTa": "Làm sạch sâu thân vỏ và nội thất cơ bản bằng quy trình chuẩn.",
+        "chiTietMoTa": "Sử dụng phương pháp rửa 3 xô để chống xước dăm. Quy trình bao gồm: ủ bọt tuyết làm mềm chất bẩn, cọ mâm lốp chi tiết, rửa bằng găng tay cừu, hút bụi nội thất và lau khô bằng khăn Microfiber màng mềm.",
+        "vatTuDiKem": ["Dung dịch Sonax", "Khăn Microfiber", "Cọ mềm chuyên dụng"],
+        "gia": 300000
+    },
+    {
+        "maDV": "DV02",
+        "tenDV": "Dán phim cách nhiệt 3M Crystalline",
+        "hinhAnh": "images/Do-den-tran-sao-cho-xe-o-to.jpg",
+        "moTa": "Cản tia UV 99%, chống nóng hiệu quả và bảo vệ sự riêng tư.",
+        "chiTietMoTa": "Thi công trong phòng kín máy lạnh để tránh bụi. Cắt phim bằng máy CNC chính xác tuyệt đối. Phim 3M quang học 200 lớp giúp loại bỏ năng lượng mặt trời tối đa, bảo vệ nội thất và da của người ngồi trong xe.",
+        "vatTuDiKem": ["Cuộn phim 3M Crystalline", "Dung dịch vệ sinh kính", "Dụng cụ vuốt phim"],
+        "gia": 8500000
+    },
+    {
+        "maDV": "DV03",
+        "tenDV": "Vệ sinh nội thất toàn diện",
+        "hinhAnh": "images/doi-mau-noi-that-do-noi-that-xe-oto.jpg",
+        "moTa": "Phục hồi không gian khoang lái, khử mùi và diệt khuẩn.",
+        "chiTietMoTa": "Tiến hành tháo ghế (nếu cần) để giặt thảm sàn. Làm sạch trần nỉ, tapi cửa, taplo. Dưỡng da ghế bằng kem chuyên dụng để chống nứt nẻ. Cuối cùng xông hơi khử mùi bằng dung dịch diệt khuẩn sinh học.",
+        "vatTuDiKem": ["Dung dịch làm sạch 3M", "Kem dưỡng da ghế cao cấp", "Dung dịch xông màng sinh học"],
+        "gia": 1500000
+    },
+    {
+        "maDV": "DV04",
+        "tenDV": "Phủ Ceramic Pro 9H",
+        "hinhAnh": "images/IMG_20211004_224337.jpg",
+        "moTa": "Tạo lớp màng bảo vệ sơn, tăng độ bóng sâu rực rỡ.",
+        "chiTietMoTa": "Xử lý bề mặt sơn, đánh bóng 3 bước xóa 100% vết xước dăm. Sau đó phủ 2 lớp Ceramic 9H cao cấp, sấy đèn hồng ngoại để tinh thể gốm liên kết bền vững, tạo hiệu ứng lá sen chống bám nước.",
+        "vatTuDiKem": ["Xi đánh bóng", "Dung dịch Ceramic 9H", "Phớt đánh bóng lông cừu"],
+        "gia": 6500000
+    },
+    {
+        "maDV": "DV05",
+        "tenDV": "Vệ sinh khoang máy hơi nước nóng",
+        "hinhAnh": "images/Tim-hieu-ve-Do-can-so-xe-o-to-va-Boc-da-can-so.jpg",
+        "moTa": "Làm sạch dầu mỡ, chống chuột và bảo dưỡng chi tiết nhựa.",
+        "chiTietMoTa": "Bọc cẩn thận hộp đen và hệ thống điện. Sử dụng máy hơi nước nóng kết hợp dung dịch chuyên dụng để đánh bay bùn đất, dầu mỡ lâu ngày. Phủ lớp dưỡng nhựa nhám và xịt chống chuột.",
+        "vatTuDiKem": ["Dung dịch tẩy rửa khoang máy Meguiar's", "Bình xịt chống chuột", "Chai dưỡng nhựa nhám"],
+        "gia": 600000
+    },
+    {
+        "maDV": "DV06",
+        "tenDV": "Độ màn hình Android Zestech",
+        "hinhAnh": "images/OIP.webp",
+        "moTa": "Nâng cấp giải trí thông minh tích hợp Camera 360.",
+        "chiTietMoTa": "Lắp đặt màn hình kích thước 13 inch độ phân giải 2K. Tích hợp bản đồ dẫn đường Vietmap S1 cảnh báo tốc độ, hệ thống camera 360 Sony ghi hình sắc nét quanh xe, hỗ trợ đỗ xe an toàn tuyệt đối.",
+        "vatTuDiKem": ["Màn hình Android Zestech", "4 mắt Camera 360 Sony", "Mặt dưỡng theo dòng xe", "Dây jack zin"],
+        "gia": 12500000
+    },
+    {
+        "maDV": "DV07",
+        "tenDV": "Phủ gầm chống gỉ sét",
+        "hinhAnh": "images/OIP(2).webp",
+        "moTa": "Bảo vệ gầm xe khỏi oxi hóa, đá văng và hỗ trợ giảm ồn.",
+        "chiTietMoTa": "Rửa gầm chi tiết, tháo ốp nhựa và ống xả. Che chắn các chi tiết phuộc, cảm biến. Tiến hành xịt 5 lớp sơn phủ gầm gốc cao su non, chờ khô tiêu chuẩn giúp gầm xe đầm chắc và chống muối mọt.",
+        "vatTuDiKem": ["5 chai sơn phủ gầm Wurth", "Nilon che chắn", "Băng dính giấy"],
+        "gia": 3500000
+    },
+    {
+        "maDV": "DV08",
+        "tenDV": "Độ đèn bi LED X-Light",
+        "hinhAnh": "images/OIP(1).webp",
+        "moTa": "Tăng cường độ sáng, bám đường tốt và không gây chói.",
+        "chiTietMoTa": "Sử dụng máy hấp đèn chuyên dụng để mở mặt kính. Cắm jack zin 100%, không cắt trích dây điện. Sử dụng pát nhôm định hình giữ cụm bi chắc chắn. Ánh sáng gom sắc nét, hỗ trợ đi đêm và sương mù.",
+        "vatTuDiKem": ["Cặp bi LED X-Light V30", "Pát nhôm định hình", "Keo vào đèn chuyên dụng"],
+        "gia": 6000000
+    },
+    {
+        "maDV": "DV09",
+        "tenDV": "Lắp Camera hành trình Vietmap",
+        "hinhAnh": "images/OIP(3).webp",
+        "moTa": "Ghi hình trước sau cùng lúc, cảnh báo giao thông bằng giọng nói.",
+        "chiTietMoTa": "Đi dây điện âm trần gọn gàng, thẩm mỹ, cắm qua tẩu hoặc cổng cầu chì an toàn. Hỗ trợ ghi hình vòng lặp, tự động khóa video khi có va chạm và kết nối xem lại trực tiếp trên điện thoại.",
+        "vatTuDiKem": ["Camera Vietmap M1", "Thẻ nhớ 64GB", "Bộ dây nguồn"],
+        "gia": 4200000
+    },
+    {
+        "maDV": "DV10",
+        "tenDV": "Bọc ghế da Nappa",
+        "hinhAnh": "images/OIP(4).webp",
+        "moTa": "Nâng cấp không gian nội thất thêm sang trọng, dễ vệ sinh.",
+        "chiTietMoTa": "Lột bỏ lớp áo nỉ hoặc da cũ. Sử dụng chất liệu da Nappa công nghiệp cao cấp, không mùi, may theo form nguyên bản của xe hoặc thiết kế họa tiết quả trám thể thao theo yêu cầu khách hàng.",
+        "vatTuDiKem": ["Cuộn da Nappa", "Chỉ may nilon cường lực", "Mút đệm lót"],
+        "gia": 8000000
+    },
+    {
+        "maDV": "DV11",
+        "tenDV": "Nâng cấp loa Sub gầm ghế",
+        "hinhAnh": "images/OIP(5).webp",
+        "moTa": "Cải thiện dải âm trầm (Bass), nghe nhạc hay và uy lực hơn.",
+        "chiTietMoTa": "Lắp đặt loa Sub siêu trầm dưới gầm ghế phụ, không chiếm diện tích cốp. Đi dây cầu chì riêng biệt đảm bảo an toàn cháy nổ. Tinh chỉnh dải tần âm thanh phù hợp với hệ thống loa cánh nguyên bản.",
+        "vatTuDiKem": ["Loa Sub Pioneer", "Bộ dây nguồn âm thanh", "Cầu chì an toàn"],
+        "gia": 4500000
+    },
+    {
+        "maDV": "DV12",
+        "tenDV": "Dán PPF bảo vệ sơn (Full xe)",
+        "hinhAnh": "images/OIP(6).webp",
+        "moTa": "Lớp áo giáp tàng hình chống trầy xước và đá văng.",
+        "chiTietMoTa": "Dán màng bảo vệ TPU (Thermoplastic Polyurethane) có khả năng tự phục hồi vết xước dăm khi gặp nhiệt độ cao. Bảo vệ sơn nguyên bản khỏi tác động của đá dăm, xác côn trùng và tia UV trong 5 năm.",
+        "vatTuDiKem": ["Cuộn PPF TPU cao cấp", "Gel dán chuyên dụng", "Khăn gạt nước"],
+        "gia": 35000000
+    },
+    {
+        "maDV": "DV13",
+        "tenDV": "Lắp thảm lót sàn 6D",
+        "hinhAnh": "images/OIP(7).webp",
+        "moTa": "Chống bụi bẩn, dễ vệ sinh và tăng thẩm mỹ cho sàn xe.",
+        "chiTietMoTa": "Sử dụng máy cắt CNC để đo và cắt chuẩn form 100% sàn xe. Thảm ôm sát các góc cạnh, có trang bị thêm lớp thảm rối bên trên để giấu bụi và dễ dàng tháo ra giặt rửa hàng tuần.",
+        "vatTuDiKem": ["Bộ thảm da 6D", "Thảm rối lót chân", "Khuy cài chốt sàn"],
+        "gia": 1600000
+    },
+    {
+        "maDV": "DV14",
+        "tenDV": "Tẩy ố mốc kính xe",
+        "hinhAnh": "images/OIP(8).webp",
+        "moTa": "Khôi phục độ trong suốt, xóa cặn canxi và chống lóa đi mưa.",
+        "chiTietMoTa": "Dùng hóa chất chuyên dụng tẩy sạch các vết ố mốc, vảy cá do nước mưa lâu ngày đọng lại trên toàn bộ kính lái và kính sườn. Phủ thêm một lớp Nano mỏng giúp kính trơn trượt nước tốt hơn.",
+        "vatTuDiKem": ["Dung dịch tẩy ố kính", "Máy đánh bóng mini", "Dung dịch Nano"],
+        "gia": 800000
+    },
+    {
+        "maDV": "DV15",
+        "tenDV": "Độ cửa hít tự động",
+        "hinhAnh": "images/OIP(9).webp",
+        "moTa": "Đóng cửa nhẹ nhàng, êm ái, đảm bảo an toàn và sang trọng.",
+        "chiTietMoTa": "Thay thế ngàm khóa cơ nguyên bản bằng ngàm khóa điện có mô tơ hít. Chỉ cần đẩy nhẹ cửa đến nấc 1, mô tơ sẽ tự động kéo cửa đóng chặt an toàn. Tích hợp cảm biến chống kẹt cực nhạy.",
+        "vatTuDiKem": ["Bộ ngàm khóa cửa hít", "Mô tơ kéo", "Dây cáp và ốp nhựa"],
+        "gia": 14000000
+    }
+]
