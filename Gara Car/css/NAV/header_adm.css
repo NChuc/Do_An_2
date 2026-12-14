@@ -1,12 +1,12 @@
 /* =========================================
    SIDEBAR & TOPBAR QUẢN TRỊ (includes/header_adm.html)
 ========================================= */
-#header {
+#vung_dau_trang {
     display: contents;
 }
 
 /* SIDEBAR */
-.admin-sidebar {
+.thanh_ben_qt {
     width: 260px;
     background-color: var(--bg-white, #ffffff);
     border-right: 1px solid var(--border-light, #e9e9ee);
@@ -20,7 +20,7 @@
     transition: transform 0.3s ease;
 }
 
-.sidebar-header {
+.dau_thanh_ben {
     padding: 22px 20px;
     display: flex;
     align-items: center;
@@ -28,7 +28,7 @@
     border-bottom: 1px solid var(--border-light, #e9e9ee);
 }
 
-.admin-logo {
+.logo_qt {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -37,11 +37,11 @@
     font-weight: 900;
 }
 
-.logo-auto {
+.chu_logo_auto {
     color: #000000;
 }
 
-.logo-gara {
+.chu_logo_gara {
     background-color: var(--primary-color, #A31C1B);
     color: #ffffff;
     padding: 4px 12px;
@@ -49,8 +49,8 @@
     font-size: 20px;
 }
 
-.sidebar-close-btn,
-.menu-toggle-btn {
+.nut_dong_thanh_ben,
+.nut_bat_tat_menu {
     display: none;
     width: 42px;
     height: 42px;
@@ -66,14 +66,14 @@
     flex-shrink: 0;
 }
 
-.sidebar-close-btn:hover,
-.menu-toggle-btn:hover {
+.nut_dong_thanh_ben:hover,
+.nut_bat_tat_menu:hover {
     background-color: var(--primary-color, #A31C1B);
     border-color: var(--primary-color, #A31C1B);
     color: #ffffff;
 }
 
-.sidebar-nav {
+.dieu_huong_thanh_ben {
     flex: 1;
     overflow-y: auto;
     padding: 16px 14px;
@@ -82,7 +82,7 @@
     gap: 6px;
 }
 
-.nav-item {
+.muc_dieu_huong {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -95,30 +95,30 @@
     transition: all 0.25s ease;
 }
 
-.nav-item i {
+.muc_dieu_huong i {
     width: 18px;
     text-align: center;
     color: var(--text-muted, #666666);
     transition: color 0.25s ease;
 }
 
-.nav-item:hover {
+.muc_dieu_huong:hover {
     background-color: var(--soft-red, rgba(163, 28, 27, 0.1));
     color: var(--primary-color, #A31C1B);
 }
 
-.nav-item:hover i,
-.nav-item.active i {
+.muc_dieu_huong:hover i,
+.muc_dieu_huong.active i {
     color: #ffffff;
 }
 
-.nav-item.active {
+.muc_dieu_huong.active {
     background-color: var(--primary-color, #A31C1B);
     color: #ffffff;
     box-shadow: 0 6px 16px rgba(163, 28, 27, 0.25);
 }
 
-.sidebar-footer {
+.chan_thanh_ben {
     padding: 14px;
     border-top: 1px solid var(--border-light, #e9e9ee);
     display: flex;
@@ -126,7 +126,7 @@
     gap: 8px;
 }
 
-.btn-logout {
+.nut_dang_xuat {
     width: 100%;
     padding: 12px 18px;
     border-radius: 50px;
@@ -143,13 +143,13 @@
     transition: all 0.25s ease;
 }
 
-.btn-logout:hover {
+.nut_dang_xuat:hover {
     background-color: var(--primary-color, #A31C1B);
     color: #ffffff;
 }
 
 /* TOPBAR */
-.admin-topbar {
+.thanh_tren_qt {
     background-color: var(--bg-white, #ffffff);
     border-bottom: 1px solid var(--border-light, #e9e9ee);
     padding: 16px 28px;
@@ -162,7 +162,7 @@
     z-index: 900;
 }
 
-.topbar-left {
+.thanh_tren_trai {
     display: flex;
     align-items: center;
     gap: 14px;
@@ -170,12 +170,12 @@
     max-width: 480px;
 }
 
-.search-box {
+.hop_tim_kiem {
     position: relative;
     flex: 1;
 }
 
-.search-box i {
+.hop_tim_kiem i {
     position: absolute;
     left: 18px;
     top: 50%;
@@ -183,7 +183,7 @@
     color: var(--text-muted, #666666);
 }
 
-.search-box input {
+.hop_tim_kiem input {
     width: 100%;
     padding: 11px 20px 11px 44px;
     border-radius: 50px;
@@ -195,25 +195,25 @@
     transition: all 0.25s ease;
 }
 
-.search-box input:focus {
+.hop_tim_kiem input:focus {
     background-color: #ffffff;
     border-color: var(--primary-color, #A31C1B);
     box-shadow: 0 0 0 3px rgba(163, 28, 27, 0.12);
 }
 
-.topbar-right {
+.thanh_tren_phai {
     display: flex;
     align-items: center;
     gap: 12px;
 }
 
-.admin-profile {
+.ho_so_qt {
     display: flex;
     align-items: center;
     gap: 12px;
 }
 
-.admin-avatar {
+.anh_dai_dien_qt {
     width: 44px;
     height: 44px;
     border-radius: 50px;
@@ -226,47 +226,47 @@
     flex-shrink: 0;
 }
 
-.admin-meta {
+.thong_tin_qt {
     display: flex;
     flex-direction: column;
 }
 
-.admin-name {
+.ten_qt {
     font-size: 14px;
     font-weight: 700;
     color: var(--text-dark, #222222);
 }
 
-.admin-role {
+.vai_tro_qt {
     font-size: 12px;
     color: var(--text-muted, #666666);
 }
 
 /* RESPONSIVE SIDEBAR & TOPBAR */
 @media (max-width: 860px) {
-    .admin-sidebar {
+    .thanh_ben_qt {
         position: fixed;
         left: 0;
         transform: translateX(-100%);
     }
 
-    .admin-sidebar.open {
+    .thanh_ben_qt.open {
         transform: translateX(0);
         box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
     }
 
-    .sidebar-close-btn,
-    .menu-toggle-btn {
+    .nut_dong_thanh_ben,
+    .nut_bat_tat_menu {
         display: inline-flex;
     }
 
-    .admin-topbar {
+    .thanh_tren_qt {
         padding: 14px 18px;
     }
 }
 
 @media (max-width: 560px) {
-    .admin-meta {
+    .thong_tin_qt {
         display: none;
     }
 }

@@ -13,30 +13,30 @@
     <link rel="stylesheet" href="../css/admin_css/BaoCaoThongKe.css">
 </head>
 <body>
-    <div class="admin-layout" id="adminLayoutRoot">
+    <div class="bo_cuc_qt" id="khung_bo_cuc_qt">
         <!-- NẠP SIDEBAR + TOPBAR TỪ includes/header_adm.html -->
-        <div id="header"></div>
+        <div id="vung_dau_trang"></div>
 
         <!-- NỘI DUNG CHÍNH -->
-        <div class="admin-main" id="adminMain">
-            <main class="admin-content">
-                <div class="page-header">
+        <div class="khung_chinh_qt" id="khung_chinh_qt">
+            <main class="noi_dung_qt">
+                <div class="dau_trang">
                     <div>
-                        <h1 class="page-title">Báo cáo &amp; Thống kê</h1>
-                        <p class="page-subtitle">Tổng hợp doanh thu dịch vụ, chi phí nhập vật tư – quỹ lương và hiệu suất vận hành gara</p>
+                        <h1 class="tieu_de">Báo cáo &amp; Thống kê</h1>
+                        <p class="phu_de">Tổng hợp doanh thu dịch vụ, chi phí nhập vật tư – quỹ lương và hiệu suất vận hành gara</p>
                     </div>
-                    <div class="header-actions no-print">
-                        <select id="reportPeriodSelect" class="pill-select" title="Chọn kỳ thống kê">
+                    <div class="nhom_hanh_dong_dau_trang khong_in">
+                        <select id="chon_ky_bao_cao" class="hop_chon_tron" title="Chọn kỳ thống kê">
                             <option value="all">Tất cả thời gian</option>
                             <option value="current-month">Tháng hiện tại</option>
                             <option value="q4-2026">Quý 4 / 2026</option>
                             <option value="year-2026">Cả năm 2026</option>
                         </select>
-                        <button type="button" class="btn-outline-pill" id="exportCsvBtn">
+                        <button type="button" class="nut_vien_tron" id="nut_xuat_csv">
                             <i class="fas fa-file-csv"></i>
                             <span>Xuất CSV</span>
                         </button>
-                        <button type="button" class="btn-admin-primary" id="printReportBtn">
+                        <button type="button" class="nut_chinh_qt" id="nut_in_bao_cao">
                             <i class="fas fa-print"></i>
                             <span>In báo cáo</span>
                         </button>
@@ -44,90 +44,90 @@
                 </div>
 
                 <!-- 4 THẺ KPI TỔNG HỢP -->
-                <section class="kpi-grid">
-                    <div class="kpi-card">
-                        <div class="kpi-icon">
+                <section class="luoi_chi_so">
+                    <div class="the_chi_so">
+                        <div class="bieu_tuong_chi_so">
                             <i class="fas fa-coins"></i>
                         </div>
-                        <div class="kpi-info">
-                            <span class="kpi-label">Tổng doanh thu</span>
-                            <strong class="kpi-value" id="kpiRevenue">0 đ</strong>
-                            <span class="kpi-note" id="kpiRevenueNote">0 hóa đơn đã thanh toán</span>
+                        <div class="thong_tin_chi_so">
+                            <span class="nhan_chi_so">Tổng doanh thu</span>
+                            <strong class="gia_tri_chi_so" id="chi_so_doanh_thu">0 đ</strong>
+                            <span class="ghi_chu_chi_so" id="ghi_chu_doanh_thu">0 hóa đơn đã thanh toán</span>
                         </div>
                     </div>
 
-                    <div class="kpi-card">
-                        <div class="kpi-icon">
+                    <div class="the_chi_so">
+                        <div class="bieu_tuong_chi_so">
                             <i class="fas fa-wallet"></i>
                         </div>
-                        <div class="kpi-info">
-                            <span class="kpi-label">Chi phí nhập &amp; Lương</span>
-                            <strong class="kpi-value" id="kpiTotalCost">0 đ</strong>
-                            <span class="kpi-note" id="kpiCostNote">Nhập kho + quỹ lương</span>
+                        <div class="thong_tin_chi_so">
+                            <span class="nhan_chi_so">Chi phí nhập &amp; Lương</span>
+                            <strong class="gia_tri_chi_so" id="chi_so_tong_chi_phi">0 đ</strong>
+                            <span class="ghi_chu_chi_so" id="ghi_chu_chi_phi">Nhập kho + quỹ lương</span>
                         </div>
                     </div>
 
-                    <div class="kpi-card">
-                        <div class="kpi-icon">
+                    <div class="the_chi_so">
+                        <div class="bieu_tuong_chi_so">
                             <i class="fas fa-chart-line"></i>
                         </div>
-                        <div class="kpi-info">
-                            <span class="kpi-label">Lợi nhuận ước tính</span>
-                            <strong class="kpi-value" id="kpiProfit">0 đ</strong>
-                            <span class="kpi-note" id="kpiProfitMargin">Biên lợi nhuận: 0%</span>
+                        <div class="thong_tin_chi_so">
+                            <span class="nhan_chi_so">Lợi nhuận ước tính</span>
+                            <strong class="gia_tri_chi_so" id="chi_so_loi_nhuan">0 đ</strong>
+                            <span class="ghi_chu_chi_so" id="chi_so_ty_suat_loi_nhuan">Biên lợi nhuận: 0%</span>
                         </div>
                     </div>
 
-                    <div class="kpi-card">
-                        <div class="kpi-icon">
+                    <div class="the_chi_so">
+                        <div class="bieu_tuong_chi_so">
                             <i class="fas fa-calendar-check"></i>
                         </div>
-                        <div class="kpi-info">
-                            <span class="kpi-label">Hoàn tất lịch hẹn</span>
-                            <strong class="kpi-value" id="kpiCompletionRate">0%</strong>
-                            <span class="kpi-note" id="kpiBookingNote">0 / 0 lịch hẹn</span>
+                        <div class="thong_tin_chi_so">
+                            <span class="nhan_chi_so">Hoàn tất lịch hẹn</span>
+                            <strong class="gia_tri_chi_so" id="chi_so_ty_le_hoan_tat">0%</strong>
+                            <span class="ghi_chu_chi_so" id="ghi_chu_lich_hen">0 / 0 lịch hẹn</span>
                         </div>
                     </div>
                 </section>
 
                 <!-- BIỂU ĐỒ & PHÂN TÍCH -->
-                <section class="charts-grid">
-                    <div class="panel-card">
-                        <div class="panel-header">
+                <section class="luoi_bieu_do">
+                    <div class="the_bang">
+                        <div class="dau_bang">
                             <div>
-                                <h2 class="panel-title">Doanh thu &amp; Chi phí theo tháng</h2>
-                                <p class="panel-desc">So sánh thu dịch vụ với chi phí nhập hàng và lương nhân sự</p>
+                                <h2 class="tieu_de_bang">Doanh thu &amp; Chi phí theo tháng</h2>
+                                <p class="mo_ta_bang">So sánh thu dịch vụ với chi phí nhập hàng và lương nhân sự</p>
                             </div>
-                            <div class="chart-legend">
-                                <span class="legend-item"><i class="legend-dot rev"></i>Doanh thu</span>
-                                <span class="legend-item"><i class="legend-dot cost"></i>Chi phí</span>
+                            <div class="chu_thich_bieu_do">
+                                <span class="muc_chu_thich"><i class="cham_chu_thich doanh_thu"></i>Doanh thu</span>
+                                <span class="muc_chu_thich"><i class="cham_chu_thich chi_phi"></i>Chi phí</span>
                             </div>
                         </div>
-                        <div id="monthlyChartContainer" class="bar-chart-wrap"></div>
+                        <div id="khung_bieu_do_thang" class="khung_bieu_do_cot"></div>
                     </div>
 
-                    <div class="panel-card">
-                        <div class="panel-header">
+                    <div class="the_bang">
+                        <div class="dau_bang">
                             <div>
-                                <h2 class="panel-title">Cơ cấu vận hành &amp; Thanh toán</h2>
-                                <p class="panel-desc">Phân bổ trạng thái lịch hẹn, phương thức thu và cảnh báo kho</p>
+                                <h2 class="tieu_de_bang">Cơ cấu vận hành &amp; Thanh toán</h2>
+                                <p class="mo_ta_bang">Phân bổ trạng thái lịch hẹn, phương thức thu và cảnh báo kho</p>
                             </div>
                         </div>
-                        <div id="operationsBreakdown" class="breakdown-wrap"></div>
+                        <div id="phan_tich_van_hanh" class="khung_phan_tich"></div>
                     </div>
                 </section>
 
                 <!-- BẢNG 1: TOP DỊCH VỤ -->
-                <section class="panel-card">
-                    <div class="panel-header">
+                <section class="the_bang">
+                    <div class="dau_bang">
                         <div>
-                            <h2 class="panel-title">Hiệu quả theo từng dịch vụ</h2>
-                            <p class="panel-desc">Thống kê số lượt sử dụng, doanh thu đóng góp và tỷ trọng từ các hóa đơn đã thanh toán</p>
+                            <h2 class="tieu_de_bang">Hiệu quả theo từng dịch vụ</h2>
+                            <p class="mo_ta_bang">Thống kê số lượt sử dụng, doanh thu đóng góp và tỷ trọng từ các hóa đơn đã thanh toán</p>
                         </div>
                     </div>
 
-                    <div class="table-responsive">
-                        <table class="admin-table">
+                    <div class="khung_bang_cuon">
+                        <table class="bang_qt">
                             <thead>
                                 <tr>
                                     <th>Hạng</th>
@@ -138,27 +138,27 @@
                                     <th>Tỷ trọng</th>
                                 </tr>
                             </thead>
-                            <tbody id="topServicesBody"></tbody>
+                            <tbody id="than_bang_dich_vu_noi_bat"></tbody>
                         </table>
                     </div>
                 </section>
 
                 <!-- BẢNG 2: ĐỐI SOÁT THU - CHI -->
-                <section class="panel-card">
-                    <div class="panel-header">
+                <section class="the_bang">
+                    <div class="dau_bang">
                         <div>
-                            <h2 class="panel-title">Nhật ký đối soát Thu – Chi</h2>
-                            <p class="panel-desc">Tổng hợp các chứng từ hóa đơn dịch vụ, phiếu nhập kho và chi trả lương trong kỳ</p>
+                            <h2 class="tieu_de_bang">Nhật ký đối soát Thu – Chi</h2>
+                            <p class="mo_ta_bang">Tổng hợp các chứng từ hóa đơn dịch vụ, phiếu nhập kho và chi trả lương trong kỳ</p>
                         </div>
-                        <div class="filter-pills no-print" id="cashflowFilterGroup">
-                            <button type="button" class="filter-pill active" data-flow="all">Tất cả</button>
-                            <button type="button" class="filter-pill" data-flow="in">Khoản thu (+)</button>
-                            <button type="button" class="filter-pill" data-flow="out">Khoản chi (−)</button>
+                        <div class="nhom_nut_loc khong_in" id="nhom_loc_dong_tien">
+                            <button type="button" class="nut_loc dang_chon" data-flow="all">Tất cả</button>
+                            <button type="button" class="nut_loc" data-flow="in">Khoản thu (+)</button>
+                            <button type="button" class="nut_loc" data-flow="out">Khoản chi (−)</button>
                         </div>
                     </div>
 
-                    <div class="table-responsive">
-                        <table class="admin-table">
+                    <div class="khung_bang_cuon">
+                        <table class="bang_qt">
                             <thead>
                                 <tr>
                                     <th>Mã chứng từ</th>
@@ -169,7 +169,7 @@
                                     <th>Trạng thái</th>
                                 </tr>
                             </thead>
-                            <tbody id="cashflowTableBody"></tbody>
+                            <tbody id="than_bang_dong_tien"></tbody>
                         </table>
                     </div>
                 </section>

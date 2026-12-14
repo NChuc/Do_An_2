@@ -1,5 +1,8 @@
 
-.page-banner {
+/* =========================================
+   BANNER
+========================================= */
+.banner_trang {
 
     background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../../images/banner.jpg') center/cover;
     height: 350px;
@@ -12,38 +15,118 @@
     margin-bottom: 40px;
 }
 
-.page-banner h1 {
+.banner_trang h1 {
     font-size: 36px;
     margin-bottom: 15px;
     color: #fff;
 }
 
-.page-banner p {
+.banner_trang p {
     font-size: 18px;
 }
 
-.hot-services {
+/* =========================================
+   FILTER BAR
+========================================= */
+.khu_vuc_bo_loc {
+    padding-top: 30px;
+    padding-bottom: 10px;
+}
+
+.thanh_bo_loc {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr auto;
+    gap: 15px;
+    align-items: end;
+    background-color: var(--bg-light);
+    padding: 20px 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.nhom_bo_loc {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nhom_bo_loc label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.nhom_bo_loc label i {
+    color: var(--primary-color);
+    margin-right: 5px;
+}
+
+.nhom_bo_loc input,
+.nhom_bo_loc select {
+    width: 100%;
+    padding: 12px 18px;
+    border: 1.5px solid #ddd;
+    border-radius: 50px;
+    font-size: 14px;
+    background-color: #fff;
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.nhom_bo_loc input:focus,
+.nhom_bo_loc select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(163, 28, 27, 0.12);
+}
+
+.nut_dat_lai_bo_loc {
+    padding: 12px 22px;
+    background-color: #fff;
+    color: var(--primary-color);
+    border: 1.5px solid var(--primary-color);
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+.nut_dat_lai_bo_loc:hover {
+    background-color: var(--primary-color);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.thong_bao_trong_bo_loc {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 16px;
+    color: #666;
+    background: #fff;
+    border-radius: 20px;
+}
+
+/* =========================================
+   SERVICE GRID & CARDS
+========================================= */
+.dich_vu_noi_bat {
     background-color: var(--bg-light);
 }
 
-.service-grid {
+.luoi_dich_vu {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 30px;
 }
 
-.all-grid {
+.luoi_tat_ca {
     grid-template-columns: repeat(4, 1fr);
 }
 
-.service-content {
-    padding: 0 5px;
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
-}
-
-.service-card {
+.the_dich_vu {
     background: #fff;
     border-radius: 20px;
     padding: 15px;
@@ -55,17 +138,24 @@
     height: 100%;
 }
 
-.service-card:hover {
+.the_dich_vu:hover {
     transform: translateY(-5px);
     box-shadow: 0 10px 25px rgba(163, 28, 27, 0.15);
 }
 
-.service-card img {
+.the_dich_vu img {
     height: 220px;
     margin-bottom: 15px;
 }
 
-.service-price{
+.noi_dung_dich_vu {
+    padding: 0 5px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.gia_dich_vu{
     text-align: center;
     color: #A31C1B;
     font-weight: 600; 
@@ -73,19 +163,19 @@
     margin-bottom: 10px;
 }
 
-.service-name {
+.ten_dich_vu {
     font-size: 20px;
     color: var(--text-dark);
     margin-bottom: 10px;
 }
 
-.service-desc {
+.mo_ta_dich_vu {
     font-size: 14px;
     color: #666;
     margin-bottom: 15px;
 }
 
-.service-bottom {
+.chan_the_dich_vu {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -96,7 +186,10 @@
 }
 
 
-.modal-overlay {
+/* =========================================
+   SERVICE DETAIL MODAL
+========================================= */
+.lop_phu_hop_thoai {
     display: none;
     position: fixed;
     top: 0;
@@ -110,7 +203,7 @@
     animation: fadeIn 0.3s ease;
 }
 
-.modal-content {
+.noi_dung_hop_thoai {
     background-color: #fff;
     width: 90%;
     max-width: 600px;
@@ -123,7 +216,7 @@
     animation: slideUp 0.3s ease;
 }
 
-.close-modal {
+.dong_hop_thoai {
     position: absolute;
     top: 15px;
     right: 20px;
@@ -135,16 +228,16 @@
     z-index: 10;
 }
 
-.close-modal:hover {
+.dong_hop_thoai:hover {
     color: var(--primary-color);
 }
 
-.modal-body {
+.than_hop_thoai {
     padding: 25px;
     overflow-y: auto;
 }
 
-.modal-img-rounded {
+.anh_bo_tron_hop_thoai {
     width: 100%;
     height: 250px;
     object-fit: cover;
@@ -152,13 +245,13 @@
     margin-bottom: 20px;
 }
 
-.modal-title {
+.tieu_de_hop_thoai {
     font-size: 24px;
     color: #000;
     margin-bottom: 10px;
 }
 
-.modal-short-desc {
+.mo_ta_ngan_hop_thoai {
     font-size: 15px;
     color: #666;
     font-style: italic;
@@ -167,25 +260,25 @@
     border-bottom: 1px dashed #ddd;
 }
 
-.modal-details h4 {
+.chi_tiet_hop_thoai h4 {
     color: var(--primary-color);
     font-size: 16px;
     margin-top: 15px;
     margin-bottom: 8px;
 }
 
-.modal-details p {
+.chi_tiet_hop_thoai p {
     font-size: 15px;
     color: #444;
     line-height: 1.6;
 }
 
-.modal-materials-list {
+.danh_sach_vat_tu_hop_thoai {
     list-style-type: none;
     padding-left: 0;
 }
 
-.modal-materials-list li {
+.danh_sach_vat_tu_hop_thoai li {
     font-size: 15px;
     color: #444;
     margin-bottom: 5px;
@@ -193,7 +286,7 @@
     position: relative;
 }
 
-.modal-materials-list li::before {
+.danh_sach_vat_tu_hop_thoai li::before {
     content: "•";
     color: var(--primary-color);
     font-weight: bold;
@@ -201,7 +294,7 @@
     left: 0;
 }
 
-.modal-footer {
+.chan_hop_thoai {
     padding: 20px 25px;
     border-top: 1px solid #eee;
     display: flex;
@@ -212,18 +305,18 @@
     border-bottom-right-radius: 20px;
 }
 
-.modal-price {
+.gia_hop_thoai {
     font-size: 22px;
     font-weight: 800;
     color: var(--primary-color);
 }
 
-.modal-actions {
+.hanh_dong_hop_thoai {
     display: flex;
     gap: 15px;
 }
 
-.btn-call {
+.nut_goi_dien {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -238,112 +331,21 @@
     box-shadow: 0 4px 10px rgba(40, 167, 69, 0.3);
 }
 
-.btn-call:hover {
+.nut_goi_dien:hover {
     background-color: #218838;
     transform: translateY(-2px);
 }
 
-.modal-footer .btn-primary {
+.chan_hop_thoai .nut_chinh {
     border: none;
     cursor: pointer;
     box-shadow: 0 4px 10px rgba(163, 28, 27, 0.3);
 }
 
 
-/*loc*/
-.filter-section {
-    padding-top: 30px;
-    padding-bottom: 10px;
-}
-
-.filter-bar {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr 1fr auto;
-    gap: 15px;
-    align-items: end;
-    background-color: var(--bg-light);
-    padding: 20px 25px;
-    border-radius: 20px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-}
-
-.filter-group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.filter-group label {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--text-dark);
-}
-
-.filter-group label i {
-    color: var(--primary-color);
-    margin-right: 5px;
-}
-
-.filter-group input,
-.filter-group select {
-    width: 100%;
-    padding: 12px 18px;
-    border: 1.5px solid #ddd;
-    border-radius: 50px;
-    font-size: 14px;
-    background-color: #fff;
-    color: var(--text-dark);
-    outline: none;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.filter-group input:focus,
-.filter-group select:focus {
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(163, 28, 27, 0.12);
-}
-
-.btn-reset-filter {
-    padding: 12px 22px;
-    background-color: #fff;
-    color: var(--primary-color);
-    border: 1.5px solid var(--primary-color);
-    border-radius: 50px;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: all 0.3s ease;
-}
-
-.btn-reset-filter:hover {
-    background-color: var(--primary-color);
-    color: #fff;
-    transform: translateY(-2px);
-}
-
-.empty-filter-msg {
-    grid-column: 1 / -1;
-    text-align: center;
-    padding: 40px 20px;
-    font-size: 16px;
-    color: #666;
-    background: #fff;
-    border-radius: 20px;
-}
-
-@media (max-width: 992px) {
-    .filter-bar {
-        grid-template-columns: 1fr 1fr;
-    }
-    .btn-reset-filter {
-        grid-column: 1 / -1;
-        justify-self: start;
-    }
-}
-
-
-
+/* =========================================
+   ANIMATIONS
+========================================= */
 @keyframes fadeIn { 
     from { opacity: 0; } 
     to { opacity: 1; } 
@@ -359,129 +361,149 @@
     } 
 }
 
+/* =========================================
+   RESPONSIVE
+========================================= */
+
 /* iPad / Tablet: 3 dịch vụ mỗi hàng */
 @media (max-width: 1024px) {
-    .page-banner {
+    /* =========================================
+   BANNER
+========================================= */
+.banner_trang {
         height: 280px;
         margin-bottom: 28px;
     }
 
-    .page-banner h1 {
+    .banner_trang h1 {
         font-size: 30px;
     }
 
-    .service-grid {
+    .luoi_dich_vu {
         gap: 18px;
     }
 
-    .all-grid {
+    .luoi_tat_ca {
         grid-template-columns: repeat(3, 1fr);
     }
 
-    .service-card {
+    .the_dich_vu {
         padding: 12px;
         border-radius: 18px;
     }
 
-    .service-card img {
+    .the_dich_vu img {
         height: 175px;
         margin-bottom: 12px;
         padding: 4px;
         border-radius: 26px;
     }
 
-    .service-name {
+    .ten_dich_vu {
         font-size: 17px;
         margin-bottom: 8px;
     }
 
-    .service-desc {
+    .mo_ta_dich_vu {
         font-size: 13px;
         margin-bottom: 12px;
     }
 
-    .service-price {
+    .gia_dich_vu {
         font-size: 16px !important;
         margin-bottom: 8px;
     }
 
-    .service-card .btn-book-sm {
+    .the_dich_vu .nut_dat_nho {
         padding: 8px 16px;
         font-size: 13px;
     }
 }
 
+@media (max-width: 992px) {
+    .thanh_bo_loc {
+        grid-template-columns: 1fr 1fr;
+    }
+    .nut_dat_lai_bo_loc {
+        grid-column: 1 / -1;
+        justify-self: start;
+    }
+}
+
 /* Điện thoại: 2 dịch vụ mỗi hàng */
 @media (max-width: 768px) {
-    .page-banner {
+    /* =========================================
+   BANNER
+========================================= */
+.banner_trang {
         height: 230px;
         margin-bottom: 20px;
     }
 
-    .page-banner h1 {
+    .banner_trang h1 {
         font-size: 24px;
         margin-bottom: 10px;
     }
 
-    .page-banner p {
+    .banner_trang p {
         font-size: 15px;
     }
 
-    .filter-bar {
+    .thanh_bo_loc {
         grid-template-columns: 1fr;
         padding: 18px 16px;
     }
 
-    .btn-reset-filter {
+    .nut_dat_lai_bo_loc {
         width: 100%;
         justify-self: stretch;
     }
 
-    .service-grid,
-    .all-grid {
+    .luoi_dich_vu,
+    .luoi_tat_ca {
         grid-template-columns: repeat(2, 1fr);
         gap: 12px;
     }
 
-    .service-card {
+    .the_dich_vu {
         padding: 10px;
         border-radius: 16px;
         min-width: 0;
     }
 
-    .service-content {
+    .noi_dung_dich_vu {
         padding: 0;
     }
 
-    .service-card img {
+    .the_dich_vu img {
         height: 130px;
         margin-bottom: 10px;
         padding: 0;
         border-radius: 14px;
     }
 
-    .service-name {
+    .ten_dich_vu {
         font-size: 15px;
         line-height: 1.35;
         margin-bottom: 6px;
     }
 
-    .service-desc {
+    .mo_ta_dich_vu {
         font-size: 12.5px;
         line-height: 1.45;
         margin-bottom: 10px;
     }
 
-    .service-bottom {
+    .chan_the_dich_vu {
         padding-top: 10px;
     }
 
-    .service-price {
+    .gia_dich_vu {
         font-size: 14px !important;
         margin-bottom: 8px;
     }
 
-    .service-card .btn-book-sm {
+    .the_dich_vu .nut_dat_nho {
         width: 100%;
         padding: 8px 10px;
         font-size: 12.5px;
@@ -490,27 +512,27 @@
 
 /* Điện thoại nhỏ & Modal chi tiết dịch vụ */
 @media (max-width: 576px) {
-    .service-grid,
-    .all-grid {
+    .luoi_dich_vu,
+    .luoi_tat_ca {
         gap: 10px;
     }
 
-    .service-card {
+    .the_dich_vu {
         padding: 8px;
         border-radius: 14px;
     }
 
-    .service-card img {
+    .the_dich_vu img {
         height: 110px;
         border-radius: 12px;
         margin-bottom: 8px;
     }
 
-    .service-name {
+    .ten_dich_vu {
         font-size: 14px;
     }
 
-    .service-desc {
+    .mo_ta_dich_vu {
         font-size: 12px;
         display: -webkit-box;
         -webkit-line-clamp: 2;
@@ -518,52 +540,52 @@
         overflow: hidden;
     }
 
-    .service-price {
+    .gia_dich_vu {
         font-size: 13.5px !important;
     }
 
-    .service-card .btn-book-sm {
+    .the_dich_vu .nut_dat_nho {
         padding: 7px 8px;
         font-size: 12px;
     }
 
-    .modal-content {
+    .noi_dung_hop_thoai {
         width: 94%;
         border-radius: 18px;
     }
 
-    .modal-body {
+    .than_hop_thoai {
         padding: 18px;
     }
 
-    .modal-img-rounded {
+    .anh_bo_tron_hop_thoai {
         height: 180px;
         border-radius: 24px;
         margin-bottom: 14px;
     }
 
-    .modal-title {
+    .tieu_de_hop_thoai {
         font-size: 20px;
     }
 
-    .modal-footer {
+    .chan_hop_thoai {
         padding: 14px 18px;
         flex-direction: column;
         align-items: stretch;
         gap: 12px;
     }
 
-    .modal-price {
+    .gia_hop_thoai {
         text-align: center;
         font-size: 20px;
     }
 
-    .modal-actions {
+    .hanh_dong_hop_thoai {
         justify-content: space-between;
         gap: 10px;
     }
 
-    .modal-footer .btn-primary {
+    .chan_hop_thoai .nut_chinh {
         flex: 1;
         margin-left: 0;
         padding: 12px 16px;

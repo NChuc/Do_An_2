@@ -22,12 +22,12 @@ body {
     line-height: 1.5;
 }
 
-.admin-layout {
+.bo_cuc_qt {
     display: flex;
     min-height: 100vh;
 }
 
-.admin-main {
+.khung_chinh_qt {
     flex: 1;
     min-width: 0;
     display: flex;
@@ -37,14 +37,14 @@ body {
 /* =========================================
    CONTENT & KPI
 ========================================= */
-.admin-content {
+.noi_dung_qt {
     padding: 28px;
     display: flex;
     flex-direction: column;
     gap: 24px;
 }
 
-.page-header {
+.dau_trang {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -52,19 +52,19 @@ body {
     flex-wrap: wrap;
 }
 
-.page-title {
+.tieu_de {
     font-size: 26px;
     font-weight: 800;
     color: var(--text-dark);
 }
 
-.page-subtitle {
+.phu_de {
     font-size: 14px;
     color: var(--text-muted);
     margin-top: 4px;
 }
 
-.btn-admin-primary {
+.nut_chinh_qt {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -80,19 +80,19 @@ body {
     transition: all 0.25s ease;
 }
 
-.btn-admin-primary:hover {
+.nut_chinh_qt:hover {
     background-color: var(--hover-color);
     transform: translateY(-2px);
     box-shadow: 0 8px 18px rgba(163, 28, 27, 0.25);
 }
 
-.kpi-grid {
+.luoi_chi_so {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 20px;
 }
 
-.kpi-card {
+.the_chi_so {
     background-color: var(--bg-white);
     border: 1px solid var(--border-light);
     border-radius: 50px;
@@ -103,12 +103,12 @@ body {
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.kpi-card:hover {
+.the_chi_so:hover {
     transform: translateY(-3px);
     box-shadow: 0 10px 24px rgba(163, 28, 27, 0.1);
 }
 
-.kpi-icon {
+.bieu_tuong_chi_so {
     width: 54px;
     height: 54px;
     border-radius: 50px;
@@ -121,26 +121,26 @@ body {
     flex-shrink: 0;
 }
 
-.kpi-info {
+.thong_tin_chi_so {
     display: flex;
     flex-direction: column;
     min-width: 0;
 }
 
-.kpi-label {
+.nhan_chi_so {
     font-size: 13px;
     color: var(--text-muted);
     font-weight: 600;
 }
 
-.kpi-value {
+.gia_tri_chi_so {
     font-size: 21px;
     font-weight: 800;
     color: var(--text-dark);
     margin: 2px 0;
 }
 
-.kpi-note {
+.ghi_chu_chi_so {
     font-size: 12px;
     color: var(--primary-color);
     font-weight: 600;
@@ -149,14 +149,14 @@ body {
 /* =========================================
    PANEL & TABLE
 ========================================= */
-.panel-card {
+.the_bang {
     background-color: var(--bg-white);
     border: 1px solid var(--border-light);
     border-radius: 50px;
     padding: 28px 32px;
 }
 
-.panel-header {
+.dau_bang {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -165,26 +165,26 @@ body {
     margin-bottom: 20px;
 }
 
-.panel-title {
+.tieu_de_bang {
     font-size: 18px;
     font-weight: 800;
     color: var(--text-dark);
 }
 
-.panel-desc {
+.mo_ta_bang {
     font-size: 13px;
     color: var(--text-muted);
     margin-top: 2px;
 }
 
-.filter-pills {
+.nhom_nut_loc {
     display: flex;
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
 }
 
-.filter-pill {
+.nut_loc {
     padding: 8px 18px;
     border-radius: 50px;
     border: 1.5px solid var(--border-light);
@@ -196,43 +196,43 @@ body {
     transition: all 0.2s ease;
 }
 
-.filter-pill:hover,
-.filter-pill.active {
+.nut_loc:hover,
+.nut_loc.active {
     background-color: var(--primary-color);
     border-color: var(--primary-color);
     color: #ffffff;
 }
 
-.table-responsive {
+.khung_bang_cuon {
     width: 100%;
     overflow-x: auto;
 }
 
-.admin-table {
+.bang_qt {
     width: 100%;
     border-collapse: collapse;
     min-width: 720px;
 }
 
-.admin-table th,
-.admin-table td {
+.bang_qt th,
+.bang_qt td {
     padding: 14px 16px;
     text-align: left;
     border-bottom: 1px solid var(--border-light);
     font-size: 14px;
 }
 
-.admin-table th {
+.bang_qt th {
     font-weight: 700;
     color: var(--text-muted);
     background-color: #fafafa;
 }
 
-.admin-table tbody tr:hover {
+.bang_qt tbody tr:hover {
     background-color: #fcf7f7;
 }
 
-.status-badge {
+.nhan_trang_thai {
     display: inline-block;
     padding: 5px 14px;
     border-radius: 50px;
@@ -240,17 +240,17 @@ body {
     font-weight: 700;
 }
 
-.status-waiting {
+.trang_thai_cho {
     background-color: #fff4e5;
     color: #b25e09;
 }
 
-.status-doing {
+.trang_thai_dang_lam {
     background-color: var(--soft-red);
     color: var(--primary-color);
 }
 
-.status-done {
+.trang_thai_hoan_tat {
     background-color: #e8f7ee;
     color: #1e7e46;
 }
@@ -259,24 +259,24 @@ body {
    RESPONSIVE
 ========================================= */
 @media (max-width: 1100px) {
-    .kpi-grid {
+    .luoi_chi_so {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
 @media (max-width: 860px) {
-    .admin-content {
+    .noi_dung_qt {
         padding: 18px;
     }
 
-    .panel-card {
+    .the_bang {
         border-radius: 28px;
         padding: 20px;
     }
 }
 
 @media (max-width: 560px) {
-    .kpi-grid {
+    .luoi_chi_so {
         grid-template-columns: 1fr;
     }
 }

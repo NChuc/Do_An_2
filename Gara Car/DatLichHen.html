@@ -13,81 +13,81 @@
 </head>
 <body>
 
-    <div id="header"></div>
+    <div id="vung_dau_trang"></div>
 
-    <main class="booking-section container">
-        <div class="booking-container">
-            <div class="booking-image">
-                <img src="images/gara-sua-chua-oto.jpg" alt="Đặt lịch AutoGara" class="rounded-img">
+    <main class="khu_vuc_dat_lich khung_chua">
+        <div class="khung_dat_lich">
+            <div class="anh_dat_lich">
+                <img src="images/gara-sua-chua-oto.jpg" alt="Đặt lịch AutoGara" class="anh_bo_tron">
             </div>
             
-            <div class="booking-form-box">
-                <h2 class="form-title">ĐẶT LỊCH DỊCH VỤ</h2>
-                <p class="form-subtitle">Vui lòng điền thông tin, chúng tôi sẽ xác nhận trong ít phút.</p>
+            <div class="hop_bieu_mau_dat_lich">
+                <h2 class="tieu_de_bieu_mau">ĐẶT LỊCH DỊCH VỤ</h2>
+                <p class="phu_de_bieu_mau">Vui lòng điền thông tin, chúng tôi sẽ xác nhận trong ít phút.</p>
                 
-                <form id="bookingForm" action="#" method="POST">
+                <form id="bieu_mau_dat_lich" action="#" method="POST">
                     
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="hoten">Họ và tên <span class="required-star">*</span></label>
-                            <input type="text" id="hoten" name="hoten" placeholder="Nhập họ tên của bạn" required>
+                    <div class="hang_bieu_mau">
+                        <div class="nhom_truong_nhap">
+                            <label for="ho_ten">Họ và tên <span class="dau_sao_bat_buoc">*</span></label>
+                            <input type="text" id="ho_ten" name="hoten" placeholder="Nhập họ tên của bạn" required>
                         </div>
-                        <div class="form-group">
-                            <label for="sdt">Số điện thoại <span class="required-star">*</span></label>
-                            <input type="text" id="sdt" name="sdt" inputmode="numeric" maxlength="11" placeholder="Nhập số điện thoại" required>                        </div>
+                        <div class="nhom_truong_nhap">
+                            <label for="so_dien_thoai">Số điện thoại <span class="dau_sao_bat_buoc">*</span></label>
+                            <input type="text" id="so_dien_thoai" name="sdt" inputmode="numeric" maxlength="11" placeholder="Nhập số điện thoại" required>                        </div>
                     </div>
 
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="email">Email <span class="required-star">*</span></label>
-                            <input type="email" id="email" name="email" placeholder="Nhập email của bạn" required>
+                    <div class="hang_bieu_mau">
+                        <div class="nhom_truong_nhap">
+                            <label for="hop_thu_dien_tu">Email <span class="dau_sao_bat_buoc">*</span></label>
+                            <input type="email" id="hop_thu_dien_tu" name="email" placeholder="Nhập email của bạn" required>
                         </div>
-                        <div class="form-group">
-                            <label for="bienso">Biển số xe</label>
-                            <input type="text" id="bienso" name="bienso" placeholder="VD: 30A-123.45">
+                        <div class="nhom_truong_nhap">
+                            <label for="bien_so_xe">Biển số xe</label>
+                            <input type="text" id="bien_so_xe" name="bienso" placeholder="VD: 30A-123.45">
                         </div>
                     </div>
 
-                    <div class="form-group full-width">
-                        <label for="dichvu">Chọn dịch vụ <span class="required-star">*</span></label>
-                        <select id="dichvu" name="dichvu" class="service-select">
+                    <div class="nhom_truong_nhap chieu_rong_day">
+                        <label for="dich_vu_chinh">Chọn dịch vụ <span class="dau_sao_bat_buoc">*</span></label>
+                        <select id="dich_vu_chinh" name="dichvu" class="service-select">
                             <option value="">-- Chọn dịch vụ --</option>
                         </select>
                     </div>
-                    <div class="form-group full-width">
-                        <label for="dichvu2">Chọn dịch vụ 2 (Nếu có)</label>
-                        <select id="dichvu2" name="dichvu2" class="service-select">
+                    <div class="nhom_truong_nhap chieu_rong_day">
+                        <label for="dich_vu_phu_1">Chọn dịch vụ 2 (Nếu có)</label>
+                        <select id="dich_vu_phu_1" name="dichvu2" class="service-select">
                             <option value="">-- Không chọn --</option>
                         </select>
                     </div>
 
 
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="ngayhen">Ngày đến <span class="required-star">*</span></label>
-                            <input type="date" id="ngayhen" name="ngayhen" required>
+                    <div class="hang_bieu_mau">
+                        <div class="nhom_truong_nhap">
+                            <label for="ngay_hen">Ngày đến <span class="dau_sao_bat_buoc">*</span></label>
+                            <input type="date" id="ngay_hen" name="ngayhen" required>
                         </div>
-                        <div class="form-group">
-                            <label for="giohen">Giờ đến <span class="required-star">*</span></label>
-                            <input type="time" id="giohen" name="giohen" required>
+                        <div class="nhom_truong_nhap">
+                            <label for="gio_hen">Giờ đến <span class="dau_sao_bat_buoc">*</span></label>
+                            <input type="time" id="gio_hen" name="giohen" required>
                         </div>
                     </div>
 
 
-                    <div class="form-group full-width">
-                        <label for="ghichu">Ghi chú thêm</label>
-                        <textarea id="ghichu" name="ghichu" placeholder="Tình trạng xe hiện tại hoặc yêu cầu đặc biệt..."></textarea>
+                    <div class="nhom_truong_nhap chieu_rong_day">
+                        <label for="ghi_chu">Ghi chú thêm</label>
+                        <textarea id="ghi_chu" name="ghichu" placeholder="Tình trạng xe hiện tại hoặc yêu cầu đặc biệt..."></textarea>
                     </div>
 
 
-                    <button type="submit" class="btn-submit">XÁC NHẬN ĐẶT LỊCH</button>
+                    <button type="submit" class="nut_gui">XÁC NHẬN ĐẶT LỊCH</button>
                 </form>
             </div>
         </div>
     </main>
 
 
-    <div id="footer"></div>
+    <div id="vung_chan_trang"></div>
 
 
     <script src="js/user_js/DatLichHen.js"></script>

@@ -1,3 +1,6 @@
+// =========================================
+// CONSTANTS & STATE
+// =========================================
 const STORAGE_SUPPLIES_KEY = "autogara_vattu";
 const STORAGE_SUPPLIERS_KEY = "autogara_nhaphanphoi";
 
@@ -66,13 +69,16 @@ let DS_VatTu = [];
 let DS_NhaPhanPhoi = [];
 let currentStockFilter = "all";
 
-function checkAdminAuth() {
+// =========================================
+// AUTH, HELPERS & STORAGE
+// =========================================
+function kiem_tra_dang_nhap_qt() {
     if (localStorage.getItem("isAdminLoggedIn") !== "true") {
         window.location.href = "DangNhap.html";
     }
 }
 
-function escapeHtml(value) {
+function thoat_ky_tu_html(value) {
     return String(value ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
@@ -81,14 +87,14 @@ function escapeHtml(value) {
         .replace(/'/g, "&#39;");
 }
 
-function formatPriceVND(amount) {
+function dinh_dang_tien_vnd(amount) {
     return new Intl.NumberFormat("vi-VN", {
         style: "currency",
         currency: "VND"
     }).format(Math.round(Number(amount) || 0));
 }
 
-function getStockStatus(supply) {
+function lay_trang_thai_ton_kho(supply) {
     const qty = Number(supply.tonKho) || 0;
     const min = Number(supply.mucToiThieu) || 1;
     if (qty <= 0) return "Hết hàng";
@@ -96,18 +102,18 @@ function getStockStatus(supply) {
     return "Còn hàng";
 }
 
-function getStockBadgeHtml(status) {
-    if (status === "Còn hàng") return `<span class="status-badge status-done">${status}</span>`;
-    if (status === "Sắp hết") return `<span class="status-badge status-waiting">${status}</span>`;
-    return `<span class="status-badge status-out">${status}</span>`;
+function lay_html_nhan_ton_kho(status) {
+    if (status === "Còn hàng") return `<span class="nhan_trang_thai trang_thai_hoan_tat">${status}</span>`;
+    if (status === "Sắp hết") return `<span class="nhan_trang_thai trang_thai_cho">${status}</span>`;
+    return `<span class="nhan_trang_thai trang_thai_het_hang">${status}</span>`;
 }
 
-function saveStorageData() {
+function luu_du_lieu_bo_nho() {
     localStorage.setItem(STORAGE_SUPPLIES_KEY, JSON.stringify(DS_VatTu));
     localStorage.setItem(STORAGE_SUPPLIERS_KEY, JSON.stringify(DS_NhaPhanPhoi));
 }
 
-function loadStorageData() {
+function tai_du_lieu_bo_nho() {
     const savedSupplies = localStorage.getItem(STORAGE_SUPPLIES_KEY);
     const savedSuppliers = localStorage.getItem(STORAGE_SUPPLIERS_KEY);
 
@@ -133,10 +139,10 @@ function loadStorageData() {
         }
     }
 
-    saveStorageData();
+    luu_du_lieu_bo_nho();
 }
 
-function generateNextCode(prefix, list, keyField) {
+function tao_ma_tiep_theo(prefix, list, keyField) {
     let maxNum = 0;
     list.forEach(item => {
         const num = parseInt(String(item[keyField] || "").replace(/\D/g, ""), 10);
@@ -145,36 +151,39 @@ function generateNextCode(prefix, list, keyField) {
     return `${prefix}${String(maxNum + 1).padStart(2, "0")}`;
 }
 
-function getSupplierName(maNPP) {
+function lay_ten_nha_phan_phoi(maNPP) {
     const found = DS_NhaPhanPhoi.find(s => s.maNPP === maNPP);
     return found ? found.tenNPP : (maNPP || "Chưa gán NPP");
 }
 
-function updateKpis() {
+// =========================================
+// RENDER, MODALS & ACTIONS
+// =========================================
+function cap_nhat_chi_so() {
     const totalSupplies = DS_VatTu.length;
     const totalStockQty = DS_VatTu.reduce((sum, s) => sum + (Number(s.tonKho) || 0), 0);
-    const lowOrOutCount = DS_VatTu.filter(s => getStockStatus(s) !== "Còn hàng").length;
+    const lowOrOutCount = DS_VatTu.filter(s => lay_trang_thai_ton_kho(s) !== "Còn hàng").length;
 
-    document.getElementById("kpiTotalSupplies").textContent = String(totalSupplies);
-    document.getElementById("kpiTotalStockQty").textContent = String(totalStockQty);
-    document.getElementById("kpiLowStockCount").textContent = String(lowOrOutCount);
-    document.getElementById("kpiTotalSuppliers").textContent = String(DS_NhaPhanPhoi.length);
+    document.getElementById("chi_so_tong_vat_tu").textContent = String(totalSupplies);
+    document.getElementById("chi_so_tong_ton_kho").textContent = String(totalStockQty);
+    document.getElementById("chi_so_vat_tu_sap_het").textContent = String(lowOrOutCount);
+    document.getElementById("chi_so_tong_nha_phan_phoi").textContent = String(DS_NhaPhanPhoi.length);
 }
 
-function renderTables() {
-    const keyword = (document.getElementById("dashboardSearch")?.value || "").trim().toLowerCase();
-    renderSuppliesTable(keyword);
-    renderSuppliersTable(keyword);
-    updateKpis();
+function hien_thi_cac_bang() {
+    const keyword = (document.getElementById("o_tim_kiem_tong_quan")?.value || "").trim().toLowerCase();
+    hien_thi_bang_vat_tu(keyword);
+    hien_thi_bang_nha_phan_phoi(keyword);
+    cap_nhat_chi_so();
 }
 
-function renderSuppliesTable(keyword) {
-    const tbody = document.getElementById("suppliesTableBody");
+function hien_thi_bang_vat_tu(keyword) {
+    const tbody = document.getElementById("than_bang_vat_tu");
     if (!tbody) return;
 
     const filtered = DS_VatTu.filter(s => {
-        const status = getStockStatus(s);
-        const supplierName = getSupplierName(s.maNPP).toLowerCase();
+        const status = lay_trang_thai_ton_kho(s);
+        const supplierName = lay_ten_nha_phan_phoi(s.maNPP).toLowerCase();
         const matchFilter = currentStockFilter === "all" || status === currentStockFilter;
         const matchKeyword =
             !keyword ||
@@ -192,37 +201,37 @@ function renderSuppliesTable(keyword) {
 
     tbody.innerHTML = filtered
         .map(s => {
-            const status = getStockStatus(s);
+            const status = lay_trang_thai_ton_kho(s);
             return `
                 <tr>
-                    <td><strong>${escapeHtml(s.maVT)}</strong></td>
+                    <td><strong>${thoat_ky_tu_html(s.maVT)}</strong></td>
                     <td>
-                        <div class="stack-cell">
-                            <strong>${escapeHtml(s.tenVT)}</strong>
-                            <span class="sub-meta">${escapeHtml(s.nhomVT || "Phụ tùng chung")}</span>
+                        <div class="o_xep_chong">
+                            <strong>${thoat_ky_tu_html(s.tenVT)}</strong>
+                            <span class="thong_tin_phu">${thoat_ky_tu_html(s.nhomVT || "Phụ tùng chung")}</span>
                         </div>
                     </td>
-                    <td>${escapeHtml(getSupplierName(s.maNPP))}</td>
+                    <td>${thoat_ky_tu_html(lay_ten_nha_phan_phoi(s.maNPP))}</td>
                     <td>
-                        <div class="stack-cell">
-                            <strong>${Number(s.tonKho) || 0} ${escapeHtml(s.donViTinh)}</strong>
-                            <span class="sub-meta">Tối thiểu: ${Number(s.mucToiThieu) || 1} ${escapeHtml(s.donViTinh)}</span>
+                        <div class="o_xep_chong">
+                            <strong>${Number(s.tonKho) || 0} ${thoat_ky_tu_html(s.donViTinh)}</strong>
+                            <span class="thong_tin_phu">Tối thiểu: ${Number(s.mucToiThieu) || 1} ${thoat_ky_tu_html(s.donViTinh)}</span>
                         </div>
                     </td>
-                    <td><span class="money-text">${escapeHtml(formatPriceVND(s.donGiaNhap))}</span></td>
-                    <td>${getStockBadgeHtml(status)}</td>
+                    <td><span class="chu_so_tien">${thoat_ky_tu_html(dinh_dang_tien_vnd(s.donGiaNhap))}</span></td>
+                    <td>${lay_html_nhan_ton_kho(status)}</td>
                     <td>
-                        <div class="row-actions">
-                            <button type="button" class="btn-icon-pill restock" title="Nhập thêm (+1)" onclick="quickAdjustStock('${escapeHtml(s.maVT)}', 1)">
+                        <div class="hanh_dong_hang">
+                            <button type="button" class="nut_bieu_tuong_tron nhap_them_kho" title="Nhập thêm (+1)" onclick="dieu_chinh_nhanh_ton_kho('${thoat_ky_tu_html(s.maVT)}', 1)">
                                 <i class="fas fa-plus"></i>
                             </button>
-                            <button type="button" class="btn-icon-pill" title="Xuất dùng (-1)" onclick="quickAdjustStock('${escapeHtml(s.maVT)}', -1)">
+                            <button type="button" class="nut_bieu_tuong_tron" title="Xuất dùng (-1)" onclick="dieu_chinh_nhanh_ton_kho('${thoat_ky_tu_html(s.maVT)}', -1)">
                                 <i class="fas fa-minus"></i>
                             </button>
-                            <button type="button" class="btn-icon-pill" title="Sửa vật tư" onclick="editSupply('${escapeHtml(s.maVT)}')">
+                            <button type="button" class="nut_bieu_tuong_tron" title="Sửa vật tư" onclick="sua_vat_tu('${thoat_ky_tu_html(s.maVT)}')">
                                 <i class="fas fa-pen"></i>
                             </button>
-                            <button type="button" class="btn-icon-pill delete" title="Xóa vật tư" onclick="deleteSupply('${escapeHtml(s.maVT)}')">
+                            <button type="button" class="nut_bieu_tuong_tron xoa_muc" title="Xóa vật tư" onclick="xoa_vat_tu('${thoat_ky_tu_html(s.maVT)}')">
                                 <i class="fas fa-trash"></i>
                             </button>
                         </div>
@@ -233,8 +242,8 @@ function renderSuppliesTable(keyword) {
         .join("");
 }
 
-function renderSuppliersTable(keyword) {
-    const tbody = document.getElementById("suppliersTableBody");
+function hien_thi_bang_nha_phan_phoi(keyword) {
+    const tbody = document.getElementById("than_bang_nha_phan_phoi");
     if (!tbody) return;
 
     const filtered = DS_NhaPhanPhoi.filter(npp => {
@@ -256,32 +265,32 @@ function renderSuppliersTable(keyword) {
     tbody.innerHTML = filtered
         .map(npp => {
             const countItems = DS_VatTu.filter(s => s.maNPP === npp.maNPP).length;
-            const statusClass = npp.trangThai === "Đang hợp tác" ? "status-done" : "status-out";
+            const statusClass = npp.trangThai === "Đang hợp tác" ? "trang_thai_hoan_tat" : "trang_thai_het_hang";
 
             return `
                 <tr>
-                    <td><strong>${escapeHtml(npp.maNPP)}</strong></td>
+                    <td><strong>${thoat_ky_tu_html(npp.maNPP)}</strong></td>
                     <td>
-                        <div class="stack-cell">
-                            <strong>${escapeHtml(npp.tenNPP)}</strong>
-                            <span class="sub-meta">${escapeHtml(npp.diaChi || "-")}</span>
+                        <div class="o_xep_chong">
+                            <strong>${thoat_ky_tu_html(npp.tenNPP)}</strong>
+                            <span class="thong_tin_phu">${thoat_ky_tu_html(npp.diaChi || "-")}</span>
                         </div>
                     </td>
                     <td>
-                        <div class="stack-cell">
-                            <strong>${escapeHtml(npp.nguoiLienHe || "Phòng kinh doanh")}</strong>
-                            <span class="sub-meta">${escapeHtml(npp.sdt)}</span>
+                        <div class="o_xep_chong">
+                            <strong>${thoat_ky_tu_html(npp.nguoiLienHe || "Phòng kinh doanh")}</strong>
+                            <span class="thong_tin_phu">${thoat_ky_tu_html(npp.sdt)}</span>
                         </div>
                     </td>
-                    <td>${escapeHtml(npp.email || "-")}</td>
+                    <td>${thoat_ky_tu_html(npp.email || "-")}</td>
                     <td><strong>${countItems} mặt hàng</strong></td>
-                    <td><span class="status-badge ${statusClass}">${escapeHtml(npp.trangThai)}</span></td>
+                    <td><span class="nhan_trang_thai ${statusClass}">${thoat_ky_tu_html(npp.trangThai)}</span></td>
                     <td>
-                        <div class="row-actions">
-                            <button type="button" class="btn-icon-pill" title="Sửa nhà phân phối" onclick="editSupplier('${escapeHtml(npp.maNPP)}')">
+                        <div class="hanh_dong_hang">
+                            <button type="button" class="nut_bieu_tuong_tron" title="Sửa nhà phân phối" onclick="sua_nha_phan_phoi('${thoat_ky_tu_html(npp.maNPP)}')">
                                 <i class="fas fa-pen"></i>
                             </button>
-                            <button type="button" class="btn-icon-pill delete" title="Xóa nhà phân phối" onclick="deleteSupplier('${escapeHtml(npp.maNPP)}')">
+                            <button type="button" class="nut_bieu_tuong_tron xoa_muc" title="Xóa nhà phân phối" onclick="xoa_nha_phan_phoi('${thoat_ky_tu_html(npp.maNPP)}')">
                                 <i class="fas fa-trash"></i>
                             </button>
                         </div>
@@ -292,97 +301,97 @@ function renderSuppliersTable(keyword) {
         .join("");
 }
 
-function populateSupplierSelect(selectedMaNPP = "") {
-    const select = document.getElementById("vtMaNPP");
+function do_danh_sach_nha_phan_phoi(selectedMaNPP = "") {
+    const select = document.getElementById("vt_ma_npp");
     if (!select) return;
 
     select.innerHTML = DS_NhaPhanPhoi
-        .map(npp => `<option value="${escapeHtml(npp.maNPP)}">${escapeHtml(npp.tenNPP)} (${escapeHtml(npp.maNPP)})</option>`)
+        .map(npp => `<option value="${thoat_ky_tu_html(npp.maNPP)}">${thoat_ky_tu_html(npp.tenNPP)} (${thoat_ky_tu_html(npp.maNPP)})</option>`)
         .join("");
 
     if (selectedMaNPP) select.value = selectedMaNPP;
 }
 
-function openSupplyModal(supply = null) {
+function mo_hop_thoai_vat_tu(supply = null) {
     if (DS_NhaPhanPhoi.length === 0) {
         alert("Vui lòng thêm ít nhất 1 nhà phân phối trước khi thêm vật tư.");
         return;
     }
 
-    document.getElementById("supplyModalTitle").textContent = supply
+    document.getElementById("tieu_de_hop_thoai_vat_tu").textContent = supply
         ? `Cập nhật vật tư ${supply.maVT}`
         : "Thêm vật tư mới";
-    document.getElementById("editingMaVT").value = supply ? supply.maVT : "";
+    document.getElementById("dang_sua_ma_vt").value = supply ? supply.maVT : "";
 
-    const codeInput = document.getElementById("vtMaVT");
-    codeInput.value = supply ? supply.maVT : generateNextCode("VT", DS_VatTu, "maVT");
+    const codeInput = document.getElementById("vt_ma_vt");
+    codeInput.value = supply ? supply.maVT : tao_ma_tiep_theo("VT", DS_VatTu, "maVT");
     codeInput.readOnly = Boolean(supply);
 
-    document.getElementById("vtNhom").value = supply ? supply.nhomVT || "Phim & Kính" : "Phim & Kính";
-    document.getElementById("vtTenVT").value = supply ? supply.tenVT : "";
-    populateSupplierSelect(supply ? supply.maNPP : DS_NhaPhanPhoi[0].maNPP);
-    document.getElementById("vtDonVi").value = supply ? supply.donViTinh : "Bộ";
-    document.getElementById("vtTonKho").value = supply ? supply.tonKho : 10;
-    document.getElementById("vtMucToiThieu").value = supply ? supply.mucToiThieu : 3;
-    document.getElementById("vtDonGia").value = supply ? supply.donGiaNhap : "";
+    document.getElementById("vt_nhom").value = supply ? supply.nhomVT || "Phim & Kính" : "Phim & Kính";
+    document.getElementById("vt_ten_vt").value = supply ? supply.tenVT : "";
+    do_danh_sach_nha_phan_phoi(supply ? supply.maNPP : DS_NhaPhanPhoi[0].maNPP);
+    document.getElementById("vt_don_vi").value = supply ? supply.donViTinh : "Bộ";
+    document.getElementById("vt_ton_kho").value = supply ? supply.tonKho : 10;
+    document.getElementById("vt_muc_toi_thieu").value = supply ? supply.mucToiThieu : 3;
+    document.getElementById("vt_don_gia").value = supply ? supply.donGiaNhap : "";
 
-    document.getElementById("supplyModal")?.classList.add("open");
+    document.getElementById("hop_thoai_vat_tu")?.classList.add("dang_mo");
 }
 
-function closeSupplyModal() {
-    document.getElementById("supplyModal")?.classList.remove("open");
+function dong_hop_thoai_vat_tu() {
+    document.getElementById("hop_thoai_vat_tu")?.classList.remove("dang_mo");
 }
 
-function openSupplierModal(supplier = null) {
-    document.getElementById("supplierModalTitle").textContent = supplier
+function mo_hop_thoai_nha_phan_phoi(supplier = null) {
+    document.getElementById("tieu_de_hop_thoai_nha_phan_phoi").textContent = supplier
         ? `Cập nhật ${supplier.tenNPP}`
         : "Thêm nhà phân phối";
-    document.getElementById("editingMaNPP").value = supplier ? supplier.maNPP : "";
+    document.getElementById("dang_sua_ma_npp").value = supplier ? supplier.maNPP : "";
 
-    const codeInput = document.getElementById("nppMaNPP");
-    codeInput.value = supplier ? supplier.maNPP : generateNextCode("NPP", DS_NhaPhanPhoi, "maNPP");
+    const codeInput = document.getElementById("npp_ma_npp");
+    codeInput.value = supplier ? supplier.maNPP : tao_ma_tiep_theo("NPP", DS_NhaPhanPhoi, "maNPP");
     codeInput.readOnly = Boolean(supplier);
 
-    document.getElementById("nppTrangThai").value = supplier ? supplier.trangThai : "Đang hợp tác";
-    document.getElementById("nppTen").value = supplier ? supplier.tenNPP : "";
-    document.getElementById("nppLienHe").value = supplier ? supplier.nguoiLienHe || "" : "";
-    document.getElementById("nppSdt").value = supplier ? supplier.sdt : "";
-    document.getElementById("nppEmail").value = supplier ? supplier.email || "" : "";
-    document.getElementById("nppDiaChi").value = supplier ? supplier.diaChi || "" : "";
+    document.getElementById("npp_trang_thai").value = supplier ? supplier.trangThai : "Đang hợp tác";
+    document.getElementById("npp_ten").value = supplier ? supplier.tenNPP : "";
+    document.getElementById("npp_lien_he").value = supplier ? supplier.nguoiLienHe || "" : "";
+    document.getElementById("npp_so_dien_thoai").value = supplier ? supplier.sdt : "";
+    document.getElementById("npp_email").value = supplier ? supplier.email || "" : "";
+    document.getElementById("npp_dia_chi").value = supplier ? supplier.diaChi || "" : "";
 
-    document.getElementById("supplierModal")?.classList.add("open");
+    document.getElementById("hop_thoai_nha_phan_phoi")?.classList.add("dang_mo");
 }
 
-function closeSupplierModal() {
-    document.getElementById("supplierModal")?.classList.remove("open");
+function dong_hop_thoai_nha_phan_phoi() {
+    document.getElementById("hop_thoai_nha_phan_phoi")?.classList.remove("dang_mo");
 }
 
-window.quickAdjustStock = function (maVT, delta) {
+window.dieu_chinh_nhanh_ton_kho = function (maVT, delta) {
     const found = DS_VatTu.find(s => s.maVT === maVT);
     if (!found) return;
     found.tonKho = Math.max(0, (Number(found.tonKho) || 0) + delta);
-    saveStorageData();
-    renderTables();
+    luu_du_lieu_bo_nho();
+    hien_thi_cac_bang();
 };
 
-window.editSupply = function (maVT) {
+window.sua_vat_tu = function (maVT) {
     const found = DS_VatTu.find(s => s.maVT === maVT);
-    if (found) openSupplyModal(found);
+    if (found) mo_hop_thoai_vat_tu(found);
 };
 
-window.deleteSupply = function (maVT) {
+window.xoa_vat_tu = function (maVT) {
     if (!confirm(`Xóa vật tư ${maVT}?`)) return;
     DS_VatTu = DS_VatTu.filter(s => s.maVT !== maVT);
-    saveStorageData();
-    renderTables();
+    luu_du_lieu_bo_nho();
+    hien_thi_cac_bang();
 };
 
-window.editSupplier = function (maNPP) {
+window.sua_nha_phan_phoi = function (maNPP) {
     const found = DS_NhaPhanPhoi.find(npp => npp.maNPP === maNPP);
-    if (found) openSupplierModal(found);
+    if (found) mo_hop_thoai_nha_phan_phoi(found);
 };
 
-window.deleteSupplier = function (maNPP) {
+window.xoa_nha_phan_phoi = function (maNPP) {
     const hasLinkedSupplies = DS_VatTu.some(s => s.maNPP === maNPP);
     if (hasLinkedSupplies) {
         alert("Nhà phân phối này đang cung cấp vật tư trong kho. Hãy chuyển hoặc xóa vật tư liên kết trước.");
@@ -390,18 +399,21 @@ window.deleteSupplier = function (maNPP) {
     }
     if (!confirm(`Xóa nhà phân phối ${maNPP}?`)) return;
     DS_NhaPhanPhoi = DS_NhaPhanPhoi.filter(npp => npp.maNPP !== maNPP);
-    saveStorageData();
-    renderTables();
+    luu_du_lieu_bo_nho();
+    hien_thi_cac_bang();
 };
 
 /* =========================================
    HEADER QUẢN TRỊ & KHỞI TẠO
 ========================================= */
-function initAdminHeader() {
-    const placeholder = document.getElementById("header");
-    const adminMain = document.getElementById("adminMain");
-    const sidebar = document.getElementById("adminSidebar");
-    const topbar = placeholder?.querySelector(".admin-topbar");
+// =========================================
+// ADMIN LAYOUT (SIDEBAR & TOPBAR)
+// =========================================
+function khoi_tao_dau_trang_qt() {
+    const placeholder = document.getElementById("vung_dau_trang");
+    const adminMain = document.getElementById("khung_chinh_qt");
+    const sidebar = document.getElementById("thanh_ben_qt");
+    const topbar = placeholder?.querySelector(".thanh_tren_qt");
 
     if (placeholder && adminMain && topbar) {
         adminMain.insertBefore(topbar, adminMain.firstChild);
@@ -409,19 +421,19 @@ function initAdminHeader() {
     }
 
     const currentPage = window.location.pathname.split("/").pop() || "QL_VatTu.html";
-    document.querySelectorAll(".sidebar-nav .nav-item[data-page]").forEach(link => {
-        link.classList.toggle("active", link.dataset.page === currentPage);
+    document.querySelectorAll(".dieu_huong_thanh_ben .muc_dieu_huong[data-page]").forEach(link => {
+        link.classList.toggle("dang_chon", link.dataset.page === currentPage);
     });
 
-    const openSidebarBtn = document.getElementById("openSidebarBtn");
-    const closeSidebarBtn = document.getElementById("closeSidebarBtn");
-    const logoutBtn = document.getElementById("logoutBtn");
-    const searchInput = document.getElementById("dashboardSearch");
-    const adminNameDisplay = document.getElementById("adminNameDisplay");
+    const openSidebarBtn = document.getElementById("nut_mo_thanh_ben");
+    const closeSidebarBtn = document.getElementById("nut_dong_thanh_ben");
+    const logoutBtn = document.getElementById("nut_dang_xuat");
+    const searchInput = document.getElementById("o_tim_kiem_tong_quan");
+    const adminNameDisplay = document.getElementById("ten_hien_thi_qt");
 
     if (searchInput) {
         searchInput.placeholder = "Tìm mã VT, tên vật tư, nhà phân phối, SĐT...";
-        searchInput.addEventListener("input", renderTables);
+        searchInput.addEventListener("input", hien_thi_cac_bang);
     }
 
     const savedAdmin = localStorage.getItem("adminUsername");
@@ -431,11 +443,11 @@ function initAdminHeader() {
 
     openSidebarBtn?.addEventListener("click", (e) => {
         e.stopPropagation();
-        document.getElementById("adminSidebar")?.classList.add("open");
+        document.getElementById("thanh_ben_qt")?.classList.add("dang_mo");
     });
 
     closeSidebarBtn?.addEventListener("click", () => {
-        document.getElementById("adminSidebar")?.classList.remove("open");
+        document.getElementById("thanh_ben_qt")?.classList.remove("dang_mo");
     });
 
     logoutBtn?.addEventListener("click", () => {
@@ -445,10 +457,10 @@ function initAdminHeader() {
     });
 }
 
-function loadAdminHeader() {
-    const placeholder = document.getElementById("header");
+function tai_dau_trang_qt() {
+    const placeholder = document.getElementById("vung_dau_trang");
     if (!placeholder) {
-        initAdminHeader();
+        khoi_tao_dau_trang_qt();
         return Promise.resolve();
     }
 
@@ -459,52 +471,55 @@ function loadAdminHeader() {
         })
         .then(html => {
             placeholder.innerHTML = html;
-            initAdminHeader();
+            khoi_tao_dau_trang_qt();
         })
         .catch(err => {
             console.error("Lỗi tải header quản trị:", err);
-            initAdminHeader();
+            khoi_tao_dau_trang_qt();
         });
 }
 
+// =========================================
+// INITIALIZATION
+// =========================================
 document.addEventListener("DOMContentLoaded", () => {
-    checkAdminAuth();
-    loadStorageData();
-    renderTables();
-    loadAdminHeader();
+    kiem_tra_dang_nhap_qt();
+    tai_du_lieu_bo_nho();
+    hien_thi_cac_bang();
+    tai_dau_trang_qt();
 
-    document.getElementById("openAddSupplyBtn")?.addEventListener("click", () => openSupplyModal());
-    document.getElementById("closeSupplyModal")?.addEventListener("click", closeSupplyModal);
-    document.getElementById("cancelSupplyModal")?.addEventListener("click", closeSupplyModal);
+    document.getElementById("nut_mo_them_vat_tu")?.addEventListener("click", () => mo_hop_thoai_vat_tu());
+    document.getElementById("nut_dong_hop_thoai_vat_tu")?.addEventListener("click", dong_hop_thoai_vat_tu);
+    document.getElementById("nut_huy_hop_thoai_vat_tu")?.addEventListener("click", dong_hop_thoai_vat_tu);
 
-    document.getElementById("openAddSupplierBtn")?.addEventListener("click", () => openSupplierModal());
-    document.getElementById("closeSupplierModal")?.addEventListener("click", closeSupplierModal);
-    document.getElementById("cancelSupplierModal")?.addEventListener("click", closeSupplierModal);
+    document.getElementById("nut_mo_them_nha_phan_phoi")?.addEventListener("click", () => mo_hop_thoai_nha_phan_phoi());
+    document.getElementById("nut_dong_hop_thoai_nha_phan_phoi")?.addEventListener("click", dong_hop_thoai_nha_phan_phoi);
+    document.getElementById("nut_huy_hop_thoai_nha_phan_phoi")?.addEventListener("click", dong_hop_thoai_nha_phan_phoi);
 
-    document.getElementById("supplyModal")?.addEventListener("click", (e) => {
-        if (e.target.id === "supplyModal") closeSupplyModal();
+    document.getElementById("hop_thoai_vat_tu")?.addEventListener("click", (e) => {
+        if (e.target.id === "hop_thoai_vat_tu") dong_hop_thoai_vat_tu();
     });
-    document.getElementById("supplierModal")?.addEventListener("click", (e) => {
-        if (e.target.id === "supplierModal") closeSupplierModal();
+    document.getElementById("hop_thoai_nha_phan_phoi")?.addEventListener("click", (e) => {
+        if (e.target.id === "hop_thoai_nha_phan_phoi") dong_hop_thoai_nha_phan_phoi();
     });
 
-    document.getElementById("nppSdt")?.addEventListener("input", (e) => {
+    document.getElementById("npp_so_dien_thoai")?.addEventListener("input", (e) => {
         e.target.value = e.target.value.replace(/\D/g, "");
     });
 
-    document.querySelectorAll("#supplyStockFilter .filter-pill").forEach(btn => {
+    document.querySelectorAll("#loc_ton_kho_vat_tu .nut_loc").forEach(btn => {
         btn.addEventListener("click", () => {
-            document.querySelectorAll("#supplyStockFilter .filter-pill").forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
+            document.querySelectorAll("#loc_ton_kho_vat_tu .nut_loc").forEach(b => b.classList.remove("dang_chon"));
+            btn.classList.add("dang_chon");
             currentStockFilter = btn.dataset.stock || "all";
-            renderTables();
+            hien_thi_cac_bang();
         });
     });
 
-    document.getElementById("supplyForm")?.addEventListener("submit", (e) => {
+    document.getElementById("bieu_mau_vat_tu")?.addEventListener("submit", (e) => {
         e.preventDefault();
-        const editingMaVT = document.getElementById("editingMaVT").value;
-        const maVT = document.getElementById("vtMaVT").value.trim().toUpperCase();
+        const editingMaVT = document.getElementById("dang_sua_ma_vt").value;
+        const maVT = document.getElementById("vt_ma_vt").value.trim().toUpperCase();
 
         if (!editingMaVT && DS_VatTu.some(s => s.maVT === maVT)) {
             alert(`Mã vật tư ${maVT} đã tồn tại.`);
@@ -513,13 +528,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const payload = {
             maVT,
-            tenVT: document.getElementById("vtTenVT").value.trim(),
-            nhomVT: document.getElementById("vtNhom").value,
-            maNPP: document.getElementById("vtMaNPP").value,
-            donViTinh: document.getElementById("vtDonVi").value.trim(),
-            tonKho: Math.max(0, parseInt(document.getElementById("vtTonKho").value, 10) || 0),
-            mucToiThieu: Math.max(1, parseInt(document.getElementById("vtMucToiThieu").value, 10) || 1),
-            donGiaNhap: Math.max(0, Number(document.getElementById("vtDonGia").value) || 0)
+            tenVT: document.getElementById("vt_ten_vt").value.trim(),
+            nhomVT: document.getElementById("vt_nhom").value,
+            maNPP: document.getElementById("vt_ma_npp").value,
+            donViTinh: document.getElementById("vt_don_vi").value.trim(),
+            tonKho: Math.max(0, parseInt(document.getElementById("vt_ton_kho").value, 10) || 0),
+            mucToiThieu: Math.max(1, parseInt(document.getElementById("vt_muc_toi_thieu").value, 10) || 1),
+            donGiaNhap: Math.max(0, Number(document.getElementById("vt_don_gia").value) || 0)
         };
 
         if (editingMaVT) {
@@ -528,22 +543,22 @@ document.addEventListener("DOMContentLoaded", () => {
             DS_VatTu.unshift(payload);
         }
 
-        saveStorageData();
-        renderTables();
-        closeSupplyModal();
+        luu_du_lieu_bo_nho();
+        hien_thi_cac_bang();
+        dong_hop_thoai_vat_tu();
     });
 
-    document.getElementById("supplierForm")?.addEventListener("submit", (e) => {
+    document.getElementById("bieu_mau_nha_phan_phoi")?.addEventListener("submit", (e) => {
         e.preventDefault();
-        const sdt = document.getElementById("nppSdt").value.trim();
+        const sdt = document.getElementById("npp_so_dien_thoai").value.trim();
         if (!/^0\d{9,10}$/.test(sdt)) {
             alert("Số điện thoại cần bắt đầu bằng 0 và gồm 10 - 11 chữ số.");
-            document.getElementById("nppSdt").focus();
+            document.getElementById("npp_so_dien_thoai").focus();
             return;
         }
 
-        const editingMaNPP = document.getElementById("editingMaNPP").value;
-        const maNPP = document.getElementById("nppMaNPP").value.trim().toUpperCase();
+        const editingMaNPP = document.getElementById("dang_sua_ma_npp").value;
+        const maNPP = document.getElementById("npp_ma_npp").value.trim().toUpperCase();
         if (!editingMaNPP && DS_NhaPhanPhoi.some(npp => npp.maNPP === maNPP)) {
             alert(`Mã nhà phân phối ${maNPP} đã tồn tại.`);
             return;
@@ -551,12 +566,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const payload = {
             maNPP,
-            tenNPP: document.getElementById("nppTen").value.trim(),
-            nguoiLienHe: document.getElementById("nppLienHe").value.trim(),
+            tenNPP: document.getElementById("npp_ten").value.trim(),
+            nguoiLienHe: document.getElementById("npp_lien_he").value.trim(),
             sdt,
-            email: document.getElementById("nppEmail").value.trim(),
-            diaChi: document.getElementById("nppDiaChi").value.trim(),
-            trangThai: document.getElementById("nppTrangThai").value
+            email: document.getElementById("npp_email").value.trim(),
+            diaChi: document.getElementById("npp_dia_chi").value.trim(),
+            trangThai: document.getElementById("npp_trang_thai").value
         };
 
         if (editingMaNPP) {
@@ -565,16 +580,16 @@ document.addEventListener("DOMContentLoaded", () => {
             DS_NhaPhanPhoi.unshift(payload);
         }
 
-        saveStorageData();
-        renderTables();
-        closeSupplierModal();
+        luu_du_lieu_bo_nho();
+        hien_thi_cac_bang();
+        dong_hop_thoai_nha_phan_phoi();
     });
 
     document.addEventListener("click", (e) => {
-        const sidebar = document.getElementById("adminSidebar");
-        const openBtn = document.getElementById("openSidebarBtn");
-        if (sidebar?.classList.contains("open") && !sidebar.contains(e.target) && !openBtn?.contains(e.target)) {
-            sidebar.classList.remove("open");
+        const sidebar = document.getElementById("thanh_ben_qt");
+        const openBtn = document.getElementById("nut_mo_thanh_ben");
+        if (sidebar?.classList.contains("dang_mo") && !sidebar.contains(e.target) && !openBtn?.contains(e.target)) {
+            sidebar.classList.remove("dang_mo");
         }
     });
 });

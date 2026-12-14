@@ -1,3 +1,6 @@
+// =========================================
+// CONSTANTS & STATE
+// =========================================
 const STORAGE_PROMOS_KEY = "autogara_khuyenmai";
 
 const DS_KhuyenMai_MacDinh = [
@@ -49,9 +52,9 @@ const DS_KhuyenMai_MacDinh = [
 ];
 
 const STATUS_BADGE_MAP = {
-    "Đang diễn ra": "status-done",
-    "Sắp diễn ra": "status-waiting",
-    "Đã kết thúc": "status-ended"
+    "Đang diễn ra": "trang_thai_hoan_tat",
+    "Sắp diễn ra": "trang_thai_cho",
+    "Đã kết thúc": "trang_thai_da_ket_thuc"
 };
 
 const NEXT_STATUS_MAP = {
@@ -62,16 +65,19 @@ const NEXT_STATUS_MAP = {
 let DS_KhuyenMai = [];
 let currentStatus = "all";
 
+// =========================================
+// AUTH, HELPERS & STORAGE
+// =========================================
 /**
  * Kiểm tra trạng thái đăng nhập quản trị; chuyển về DangNhap.html nếu chưa đăng nhập.
  */
-function checkAdminAuth() {
+function kiem_tra_dang_nhap_qt() {
     if (localStorage.getItem("isAdminLoggedIn") !== "true") {
         window.location.href = "DangNhap.html";
     }
 }
 
-function escapeHtml(value) {
+function thoat_ky_tu_html(value) {
     return String(value ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
@@ -80,7 +86,7 @@ function escapeHtml(value) {
         .replace(/'/g, "&#39;");
 }
 
-function formatDateVN(dateStr) {
+function dinh_dang_ngay_vn(dateStr) {
     if (!dateStr) return "-";
     const datePart = String(dateStr).split("T")[0];
     if (!datePart.includes("-")) return dateStr;
@@ -88,12 +94,12 @@ function formatDateVN(dateStr) {
     return `${day}/${month}/${year}`;
 }
 
-function toIsoDateInput(dateStr) {
+function chuyen_ngay_iso(dateStr) {
     if (!dateStr) return "";
     return String(dateStr).split("T")[0];
 }
 
-function normalizePromoItem(item) {
+function chuan_hoa_khuyen_mai(item) {
     return {
         MaKM: String(item.MaKM || "").trim().toUpperCase(),
         TenKM: String(item.TenKM || "").trim(),
@@ -105,20 +111,20 @@ function normalizePromoItem(item) {
     };
 }
 
-function savePromosStorage() {
+function luu_kho_khuyen_mai() {
     localStorage.setItem(STORAGE_PROMOS_KEY, JSON.stringify(DS_KhuyenMai));
 }
 
 /**
  * Nạp dữ liệu khuyến mãi từ localStorage hoặc khởi tạo từ ../data/KhuyenMai.json.
  */
-function initPromosData() {
+function khoi_tao_du_lieu_khuyen_mai() {
     const saved = localStorage.getItem(STORAGE_PROMOS_KEY);
     if (saved !== null) {
         try {
             const parsed = JSON.parse(saved);
             if (Array.isArray(parsed)) {
-                DS_KhuyenMai = parsed.map(normalizePromoItem);
+                DS_KhuyenMai = parsed.map(chuan_hoa_khuyen_mai);
                 return Promise.resolve();
             }
         } catch {
@@ -133,33 +139,36 @@ function initPromosData() {
         })
         .then(data => {
             DS_KhuyenMai = Array.isArray(data) && data.length > 0
-                ? data.map(normalizePromoItem)
-                : DS_KhuyenMai_MacDinh.map(normalizePromoItem);
-            savePromosStorage();
+                ? data.map(chuan_hoa_khuyen_mai)
+                : DS_KhuyenMai_MacDinh.map(chuan_hoa_khuyen_mai);
+            luu_kho_khuyen_mai();
         })
         .catch(() => {
-            DS_KhuyenMai = DS_KhuyenMai_MacDinh.map(normalizePromoItem);
-            savePromosStorage();
+            DS_KhuyenMai = DS_KhuyenMai_MacDinh.map(chuan_hoa_khuyen_mai);
+            luu_kho_khuyen_mai();
         });
 }
 
-function updatePromoKpis() {
+// =========================================
+// RENDER, MODALS & ACTIONS
+// =========================================
+function cap_nhat_chi_so_khuyen_mai() {
     const total = DS_KhuyenMai.length;
     const ongoing = DS_KhuyenMai.filter(p => p.TrangThai === "Đang diễn ra").length;
     const upcoming = DS_KhuyenMai.filter(p => p.TrangThai === "Sắp diễn ra").length;
     const maxDiscount = DS_KhuyenMai.reduce((max, p) => Math.max(max, Number(p.PhanTramGiam) || 0), 0);
 
-    document.getElementById("kpiTotalPromos").textContent = String(total);
-    document.getElementById("kpiOngoingPromos").textContent = String(ongoing);
-    document.getElementById("kpiUpcomingPromos").textContent = String(upcoming);
-    document.getElementById("kpiMaxDiscount").textContent = `${maxDiscount}%`;
+    document.getElementById("chi_so_tong_khuyen_mai").textContent = String(total);
+    document.getElementById("chi_so_km_dang_dien_ra").textContent = String(ongoing);
+    document.getElementById("chi_so_km_sap_dien_ra").textContent = String(upcoming);
+    document.getElementById("chi_so_muc_giam_cao_nhat").textContent = `${maxDiscount}%`;
 }
 
-function renderPromosTable() {
-    const tbody = document.getElementById("promosTableBody");
+function hien_thi_bang_khuyen_mai() {
+    const tbody = document.getElementById("than_bang_khuyen_mai");
     if (!tbody) return;
 
-    const keyword = (document.getElementById("dashboardSearch")?.value || "").trim().toLowerCase();
+    const keyword = (document.getElementById("o_tim_kiem_tong_quan")?.value || "").trim().toLowerCase();
 
     const filtered = DS_KhuyenMai.filter(promo => {
         const matchStatus = currentStatus === "all" || promo.TrangThai === currentStatus;
@@ -180,47 +189,47 @@ function renderPromosTable() {
                 </td>
             </tr>
         `;
-        updatePromoKpis();
+        cap_nhat_chi_so_khuyen_mai();
         return;
     }
 
     tbody.innerHTML = filtered
         .map(promo => {
-            const statusClass = STATUS_BADGE_MAP[promo.TrangThai] || "status-ended";
+            const statusClass = STATUS_BADGE_MAP[promo.TrangThai] || "trang_thai_da_ket_thuc";
             const nextStatus = NEXT_STATUS_MAP[promo.TrangThai];
             const advanceBtn = nextStatus
-                ? `<button type="button" class="btn-icon-pill advance" title="Chuyển sang: ${escapeHtml(nextStatus)}" onclick="advancePromoStatus('${escapeHtml(promo.MaKM)}')">
+                ? `<button type="button" class="nut_bieu_tuong_tron chuyen_buoc" title="Chuyển sang: ${thoat_ky_tu_html(nextStatus)}" onclick="chuyen_buoc_khuyen_mai('${thoat_ky_tu_html(promo.MaKM)}')">
                         <i class="fas fa-arrow-right"></i>
                    </button>`
                 : "";
 
             return `
                 <tr>
-                    <td><strong>${escapeHtml(promo.MaKM)}</strong></td>
+                    <td><strong>${thoat_ky_tu_html(promo.MaKM)}</strong></td>
                     <td>
-                        <div class="stack-cell">
-                            <strong>${escapeHtml(promo.TenKM)}</strong>
-                            ${promo.MoTa ? `<span class="sub-meta">${escapeHtml(promo.MoTa)}</span>` : ""}
+                        <div class="o_xep_chong">
+                            <strong>${thoat_ky_tu_html(promo.TenKM)}</strong>
+                            ${promo.MoTa ? `<span class="thong_tin_phu">${thoat_ky_tu_html(promo.MoTa)}</span>` : ""}
                         </div>
                     </td>
-                    <td><span class="discount-pill">GIẢM ${escapeHtml(promo.PhanTramGiam)}%</span></td>
+                    <td><span class="the_giam_gia">GIẢM ${thoat_ky_tu_html(promo.PhanTramGiam)}%</span></td>
                     <td>
-                        <div class="stack-cell">
-                            <span>Từ ${escapeHtml(formatDateVN(promo.NgayBatDau))}</span>
-                            <span class="sub-meta">Đến ${escapeHtml(formatDateVN(promo.NgayKetThuc))}</span>
+                        <div class="o_xep_chong">
+                            <span>Từ ${thoat_ky_tu_html(dinh_dang_ngay_vn(promo.NgayBatDau))}</span>
+                            <span class="thong_tin_phu">Đến ${thoat_ky_tu_html(dinh_dang_ngay_vn(promo.NgayKetThuc))}</span>
                         </div>
                     </td>
-                    <td><span class="status-badge ${statusClass}">${escapeHtml(promo.TrangThai)}</span></td>
+                    <td><span class="nhan_trang_thai ${statusClass}">${thoat_ky_tu_html(promo.TrangThai)}</span></td>
                     <td>
-                        <div class="row-actions">
-                            <button type="button" class="btn-icon-pill" title="Xem chi tiết" onclick="viewPromoDetail('${escapeHtml(promo.MaKM)}')">
+                        <div class="hanh_dong_hang">
+                            <button type="button" class="nut_bieu_tuong_tron" title="Xem chi tiết" onclick="xem_chi_tiet_khuyen_mai('${thoat_ky_tu_html(promo.MaKM)}')">
                                 <i class="fas fa-eye"></i>
                             </button>
                             ${advanceBtn}
-                            <button type="button" class="btn-icon-pill" title="Sửa khuyến mãi" onclick="editPromo('${escapeHtml(promo.MaKM)}')">
+                            <button type="button" class="nut_bieu_tuong_tron" title="Sửa khuyến mãi" onclick="sua_khuyen_mai('${thoat_ky_tu_html(promo.MaKM)}')">
                                 <i class="fas fa-pen"></i>
                             </button>
-                            <button type="button" class="btn-icon-pill delete" title="Xóa khuyến mãi" onclick="deletePromo('${escapeHtml(promo.MaKM)}')">
+                            <button type="button" class="nut_bieu_tuong_tron xoa_muc" title="Xóa khuyến mãi" onclick="xoa_khuyen_mai('${thoat_ky_tu_html(promo.MaKM)}')">
                                 <i class="fas fa-trash"></i>
                             </button>
                         </div>
@@ -230,78 +239,78 @@ function renderPromosTable() {
         })
         .join("");
 
-    updatePromoKpis();
+    cap_nhat_chi_so_khuyen_mai();
 }
 
-function openPromoModal(promo = null) {
+function mo_hop_thoai_khuyen_mai(promo = null) {
     const todayIso = new Date().toISOString().split("T")[0];
-    document.getElementById("promoModalTitle").textContent = promo
+    document.getElementById("tieu_de_hop_thoai_khuyen_mai").textContent = promo
         ? `Cập nhật khuyến mãi ${promo.MaKM}`
         : "Tạo khuyến mãi mới";
-    document.getElementById("editingMaKM").value = promo ? promo.MaKM : "";
+    document.getElementById("dang_sua_ma_km").value = promo ? promo.MaKM : "";
 
-    const codeInput = document.getElementById("kmMaKM");
+    const codeInput = document.getElementById("km_ma_km");
     codeInput.value = promo ? promo.MaKM : `KM-${Math.floor(100 + Math.random() * 900)}`;
     codeInput.readOnly = Boolean(promo);
 
-    document.getElementById("kmPhanTram").value = promo ? promo.PhanTramGiam : 10;
-    document.getElementById("kmTenKM").value = promo ? promo.TenKM : "";
-    document.getElementById("kmNgayBatDau").value = promo ? toIsoDateInput(promo.NgayBatDau) : todayIso;
-    document.getElementById("kmNgayKetThuc").value = promo ? toIsoDateInput(promo.NgayKetThuc) : "";
-    document.getElementById("kmTrangThai").value = promo ? promo.TrangThai : "Đang diễn ra";
-    document.getElementById("kmMoTa").value = promo ? promo.MoTa || "" : "";
+    document.getElementById("km_phan_tram").value = promo ? promo.PhanTramGiam : 10;
+    document.getElementById("km_ten_km").value = promo ? promo.TenKM : "";
+    document.getElementById("km_ngay_bat_dau").value = promo ? chuyen_ngay_iso(promo.NgayBatDau) : todayIso;
+    document.getElementById("km_ngay_ket_thuc").value = promo ? chuyen_ngay_iso(promo.NgayKetThuc) : "";
+    document.getElementById("km_trang_thai").value = promo ? promo.TrangThai : "Đang diễn ra";
+    document.getElementById("km_mo_ta").value = promo ? promo.MoTa || "" : "";
 
-    document.getElementById("promoModal")?.classList.add("open");
+    document.getElementById("hop_thoai_khuyen_mai")?.classList.add("dang_mo");
 }
 
-function closePromoModal() {
-    document.getElementById("promoModal")?.classList.remove("open");
+function dong_hop_thoai_khuyen_mai() {
+    document.getElementById("hop_thoai_khuyen_mai")?.classList.remove("dang_mo");
 }
 
-function closePromoDetailModal() {
-    document.getElementById("promoDetailModal")?.classList.remove("open");
+function dong_hop_thoai_chi_tiet_khuyen_mai() {
+    document.getElementById("hop_thoai_chi_tiet_khuyen_mai")?.classList.remove("dang_mo");
 }
 
-window.viewPromoDetail = function (maKM) {
+window.xem_chi_tiet_khuyen_mai = function (maKM) {
     const promo = DS_KhuyenMai.find(p => p.MaKM === maKM);
     if (!promo) return;
 
-    const statusClass = STATUS_BADGE_MAP[promo.TrangThai] || "status-ended";
+    const statusClass = STATUS_BADGE_MAP[promo.TrangThai] || "trang_thai_da_ket_thuc";
     const statuses = ["Đang diễn ra", "Sắp diễn ra", "Đã kết thúc"];
 
-    document.getElementById("promoDetailTitle").textContent = `Chi tiết khuyến mãi ${promo.MaKM}`;
-    document.getElementById("promoDetailBody").innerHTML = `
-        <div class="detail-grid">
-            <div class="detail-item full">
-                <span class="detail-label">Tên chương trình</span>
-                <span class="detail-value">${escapeHtml(promo.TenKM)}</span>
+    document.getElementById("tieu_de_chi_tiet_khuyen_mai").textContent = `Chi tiết khuyến mãi ${promo.MaKM}`;
+    document.getElementById("noi_dung_chi_tiet_khuyen_mai").innerHTML = `
+        <div class="luoi_chi_tiet">
+            <div class="muc_chi_tiet rong_toan_bo">
+                <span class="nhan_chi_tiet">Tên chương trình</span>
+                <span class="gia_tri_chi_tiet">${thoat_ky_tu_html(promo.TenKM)}</span>
             </div>
-            <div class="detail-item">
-                <span class="detail-label">Mức ưu đãi</span>
-                <span class="discount-pill">GIẢM ${escapeHtml(promo.PhanTramGiam)}%</span>
+            <div class="muc_chi_tiet">
+                <span class="nhan_chi_tiet">Mức ưu đãi</span>
+                <span class="the_giam_gia">GIẢM ${thoat_ky_tu_html(promo.PhanTramGiam)}%</span>
             </div>
-            <div class="detail-item">
-                <span class="detail-label">Trạng thái hiện tại</span>
-                <div><span class="status-badge ${statusClass}">${escapeHtml(promo.TrangThai)}</span></div>
+            <div class="muc_chi_tiet">
+                <span class="nhan_chi_tiet">Trạng thái hiện tại</span>
+                <div><span class="nhan_trang_thai ${statusClass}">${thoat_ky_tu_html(promo.TrangThai)}</span></div>
             </div>
-            <div class="detail-item">
-                <span class="detail-label">Ngày bắt đầu</span>
-                <span class="detail-value">${escapeHtml(formatDateVN(promo.NgayBatDau))}</span>
+            <div class="muc_chi_tiet">
+                <span class="nhan_chi_tiet">Ngày bắt đầu</span>
+                <span class="gia_tri_chi_tiet">${thoat_ky_tu_html(dinh_dang_ngay_vn(promo.NgayBatDau))}</span>
             </div>
-            <div class="detail-item">
-                <span class="detail-label">Ngày kết thúc</span>
-                <span class="detail-value">${escapeHtml(formatDateVN(promo.NgayKetThuc))}</span>
+            <div class="muc_chi_tiet">
+                <span class="nhan_chi_tiet">Ngày kết thúc</span>
+                <span class="gia_tri_chi_tiet">${thoat_ky_tu_html(dinh_dang_ngay_vn(promo.NgayKetThuc))}</span>
             </div>
-            <div class="detail-item full">
-                <span class="detail-label">Điều kiện / Ghi chú áp dụng</span>
-                <span class="detail-value">${escapeHtml(promo.MoTa || "Không có ghi chú bổ sung")}</span>
+            <div class="muc_chi_tiet rong_toan_bo">
+                <span class="nhan_chi_tiet">Điều kiện / Ghi chú áp dụng</span>
+                <span class="gia_tri_chi_tiet">${thoat_ky_tu_html(promo.MoTa || "Không có ghi chú bổ sung")}</span>
             </div>
-            <div class="detail-item full">
-                <span class="detail-label">Cập nhật nhanh trạng thái</span>
-                <div class="status-quick-actions">
+            <div class="muc_chi_tiet rong_toan_bo">
+                <span class="nhan_chi_tiet">Cập nhật nhanh trạng thái</span>
+                <div class="nut_doi_trang_thai_nhanh">
                     ${statuses.map(st => `
-                        <button type="button" class="filter-pill ${promo.TrangThai === st ? "active" : ""}" onclick="setPromoStatus('${escapeHtml(promo.MaKM)}', '${escapeHtml(st)}')">
-                            ${escapeHtml(st)}
+                        <button type="button" class="nut_loc ${promo.TrangThai === st ? "dang_chon" : ""}" onclick="dat_trang_thai_khuyen_mai('${thoat_ky_tu_html(promo.MaKM)}', '${thoat_ky_tu_html(st)}')">
+                            ${thoat_ky_tu_html(st)}
                         </button>
                     `).join("")}
                 </div>
@@ -309,50 +318,53 @@ window.viewPromoDetail = function (maKM) {
         </div>
     `;
 
-    document.getElementById("promoDetailModal")?.classList.add("open");
+    document.getElementById("hop_thoai_chi_tiet_khuyen_mai")?.classList.add("dang_mo");
 };
 
-window.setPromoStatus = function (maKM, newStatus) {
+window.dat_trang_thai_khuyen_mai = function (maKM, newStatus) {
     const found = DS_KhuyenMai.find(p => p.MaKM === maKM);
     if (!found) return;
 
     found.TrangThai = newStatus;
-    savePromosStorage();
-    renderPromosTable();
-    window.viewPromoDetail(maKM);
+    luu_kho_khuyen_mai();
+    hien_thi_bang_khuyen_mai();
+    window.xem_chi_tiet_khuyen_mai(maKM);
 };
 
-window.advancePromoStatus = function (maKM) {
+window.chuyen_buoc_khuyen_mai = function (maKM) {
     const found = DS_KhuyenMai.find(p => p.MaKM === maKM);
     if (!found) return;
     const nextStatus = NEXT_STATUS_MAP[found.TrangThai];
     if (!nextStatus) return;
 
     found.TrangThai = nextStatus;
-    savePromosStorage();
-    renderPromosTable();
+    luu_kho_khuyen_mai();
+    hien_thi_bang_khuyen_mai();
 };
 
-window.editPromo = function (maKM) {
+window.sua_khuyen_mai = function (maKM) {
     const found = DS_KhuyenMai.find(p => p.MaKM === maKM);
-    if (found) openPromoModal(found);
+    if (found) mo_hop_thoai_khuyen_mai(found);
 };
 
-window.deletePromo = function (maKM) {
+window.xoa_khuyen_mai = function (maKM) {
     if (!confirm(`Xóa chương trình khuyến mãi ${maKM}?`)) return;
     DS_KhuyenMai = DS_KhuyenMai.filter(p => p.MaKM !== maKM);
-    savePromosStorage();
-    renderPromosTable();
+    luu_kho_khuyen_mai();
+    hien_thi_bang_khuyen_mai();
 };
 
 /* =========================================
    HEADER QUẢN TRỊ & KHỞI TẠO
 ========================================= */
-function initAdminHeader() {
-    const placeholder = document.getElementById("header");
-    const adminMain = document.getElementById("adminMain");
-    const sidebar = document.getElementById("adminSidebar");
-    const topbar = placeholder?.querySelector(".admin-topbar");
+// =========================================
+// ADMIN LAYOUT (SIDEBAR & TOPBAR)
+// =========================================
+function khoi_tao_dau_trang_qt() {
+    const placeholder = document.getElementById("vung_dau_trang");
+    const adminMain = document.getElementById("khung_chinh_qt");
+    const sidebar = document.getElementById("thanh_ben_qt");
+    const topbar = placeholder?.querySelector(".thanh_tren_qt");
 
     if (placeholder && adminMain && topbar) {
         adminMain.insertBefore(topbar, adminMain.firstChild);
@@ -360,19 +372,19 @@ function initAdminHeader() {
     }
 
     const currentPage = window.location.pathname.split("/").pop() || "QL_KhuyenMai.html";
-    document.querySelectorAll(".sidebar-nav .nav-item[data-page]").forEach(link => {
-        link.classList.toggle("active", link.dataset.page === currentPage);
+    document.querySelectorAll(".dieu_huong_thanh_ben .muc_dieu_huong[data-page]").forEach(link => {
+        link.classList.toggle("dang_chon", link.dataset.page === currentPage);
     });
 
-    const openSidebarBtn = document.getElementById("openSidebarBtn");
-    const closeSidebarBtn = document.getElementById("closeSidebarBtn");
-    const logoutBtn = document.getElementById("logoutBtn");
-    const searchInput = document.getElementById("dashboardSearch");
-    const adminNameDisplay = document.getElementById("adminNameDisplay");
+    const openSidebarBtn = document.getElementById("nut_mo_thanh_ben");
+    const closeSidebarBtn = document.getElementById("nut_dong_thanh_ben");
+    const logoutBtn = document.getElementById("nut_dang_xuat");
+    const searchInput = document.getElementById("o_tim_kiem_tong_quan");
+    const adminNameDisplay = document.getElementById("ten_hien_thi_qt");
 
     if (searchInput) {
         searchInput.placeholder = "Tìm mã KM, tên chương trình, mức giảm...";
-        searchInput.addEventListener("input", renderPromosTable);
+        searchInput.addEventListener("input", hien_thi_bang_khuyen_mai);
     }
 
     const savedAdmin = localStorage.getItem("adminUsername");
@@ -382,11 +394,11 @@ function initAdminHeader() {
 
     openSidebarBtn?.addEventListener("click", (e) => {
         e.stopPropagation();
-        document.getElementById("adminSidebar")?.classList.add("open");
+        document.getElementById("thanh_ben_qt")?.classList.add("dang_mo");
     });
 
     closeSidebarBtn?.addEventListener("click", () => {
-        document.getElementById("adminSidebar")?.classList.remove("open");
+        document.getElementById("thanh_ben_qt")?.classList.remove("dang_mo");
     });
 
     logoutBtn?.addEventListener("click", () => {
@@ -396,10 +408,10 @@ function initAdminHeader() {
     });
 }
 
-function loadAdminHeader() {
-    const placeholder = document.getElementById("header");
+function tai_dau_trang_qt() {
+    const placeholder = document.getElementById("vung_dau_trang");
     if (!placeholder) {
-        initAdminHeader();
+        khoi_tao_dau_trang_qt();
         return Promise.resolve();
     }
 
@@ -410,52 +422,55 @@ function loadAdminHeader() {
         })
         .then(html => {
             placeholder.innerHTML = html;
-            initAdminHeader();
+            khoi_tao_dau_trang_qt();
         })
         .catch(err => {
             console.error("Lỗi tải header quản trị:", err);
-            initAdminHeader();
+            khoi_tao_dau_trang_qt();
         });
 }
 
+// =========================================
+// INITIALIZATION
+// =========================================
 document.addEventListener("DOMContentLoaded", () => {
-    checkAdminAuth();
-    initPromosData().then(() => {
-        renderPromosTable();
+    kiem_tra_dang_nhap_qt();
+    khoi_tao_du_lieu_khuyen_mai().then(() => {
+        hien_thi_bang_khuyen_mai();
     });
-    loadAdminHeader();
+    tai_dau_trang_qt();
 
-    document.getElementById("openAddPromoBtn")?.addEventListener("click", () => openPromoModal());
-    document.getElementById("closePromoModal")?.addEventListener("click", closePromoModal);
-    document.getElementById("cancelPromoModal")?.addEventListener("click", closePromoModal);
+    document.getElementById("nut_mo_them_khuyen_mai")?.addEventListener("click", () => mo_hop_thoai_khuyen_mai());
+    document.getElementById("nut_dong_hop_thoai_khuyen_mai")?.addEventListener("click", dong_hop_thoai_khuyen_mai);
+    document.getElementById("nut_huy_hop_thoai_khuyen_mai")?.addEventListener("click", dong_hop_thoai_khuyen_mai);
 
-    document.getElementById("closePromoDetailModal")?.addEventListener("click", closePromoDetailModal);
-    document.getElementById("closePromoDetailFooter")?.addEventListener("click", closePromoDetailModal);
+    document.getElementById("nut_dong_chi_tiet_khuyen_mai")?.addEventListener("click", dong_hop_thoai_chi_tiet_khuyen_mai);
+    document.getElementById("nut_dong_chan_chi_tiet_km")?.addEventListener("click", dong_hop_thoai_chi_tiet_khuyen_mai);
 
-    document.getElementById("promoModal")?.addEventListener("click", (e) => {
-        if (e.target.id === "promoModal") closePromoModal();
+    document.getElementById("hop_thoai_khuyen_mai")?.addEventListener("click", (e) => {
+        if (e.target.id === "hop_thoai_khuyen_mai") dong_hop_thoai_khuyen_mai();
     });
-    document.getElementById("promoDetailModal")?.addEventListener("click", (e) => {
-        if (e.target.id === "promoDetailModal") closePromoDetailModal();
+    document.getElementById("hop_thoai_chi_tiet_khuyen_mai")?.addEventListener("click", (e) => {
+        if (e.target.id === "hop_thoai_chi_tiet_khuyen_mai") dong_hop_thoai_chi_tiet_khuyen_mai();
     });
 
-    document.querySelectorAll("#promoFilterGroup .filter-pill").forEach(btn => {
+    document.querySelectorAll("#nhom_loc_khuyen_mai .nut_loc").forEach(btn => {
         btn.addEventListener("click", () => {
-            document.querySelectorAll("#promoFilterGroup .filter-pill").forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
+            document.querySelectorAll("#nhom_loc_khuyen_mai .nut_loc").forEach(b => b.classList.remove("dang_chon"));
+            btn.classList.add("dang_chon");
             currentStatus = btn.dataset.status || "all";
-            renderPromosTable();
+            hien_thi_bang_khuyen_mai();
         });
     });
 
-    document.getElementById("promoForm")?.addEventListener("submit", (e) => {
+    document.getElementById("bieu_mau_khuyen_mai")?.addEventListener("submit", (e) => {
         e.preventDefault();
 
-        const editingMaKM = document.getElementById("editingMaKM").value;
-        const maKM = document.getElementById("kmMaKM").value.trim().toUpperCase();
-        const ngayBatDau = document.getElementById("kmNgayBatDau").value;
-        const ngayKetThuc = document.getElementById("kmNgayKetThuc").value;
-        const phanTram = Number(document.getElementById("kmPhanTram").value);
+        const editingMaKM = document.getElementById("dang_sua_ma_km").value;
+        const maKM = document.getElementById("km_ma_km").value.trim().toUpperCase();
+        const ngayBatDau = document.getElementById("km_ngay_bat_dau").value;
+        const ngayKetThuc = document.getElementById("km_ngay_ket_thuc").value;
+        const phanTram = Number(document.getElementById("km_phan_tram").value);
 
         if (!editingMaKM && DS_KhuyenMai.some(p => p.MaKM === maKM)) {
             alert(`Mã khuyến mãi ${maKM} đã tồn tại.`);
@@ -464,7 +479,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (ngayBatDau && ngayKetThuc && ngayKetThuc < ngayBatDau) {
             alert("Ngày kết thúc phải lớn hơn hoặc bằng ngày bắt đầu.");
-            document.getElementById("kmNgayKetThuc").focus();
+            document.getElementById("km_ngay_ket_thuc").focus();
             return;
         }
 
@@ -473,14 +488,14 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        const payload = normalizePromoItem({
+        const payload = chuan_hoa_khuyen_mai({
             MaKM: maKM,
-            TenKM: document.getElementById("kmTenKM").value,
+            TenKM: document.getElementById("km_ten_km").value,
             PhanTramGiam: phanTram,
             NgayBatDau: `${ngayBatDau}T08:00:00`,
             NgayKetThuc: `${ngayKetThuc}T23:59:59`,
-            TrangThai: document.getElementById("kmTrangThai").value,
-            MoTa: document.getElementById("kmMoTa").value
+            TrangThai: document.getElementById("km_trang_thai").value,
+            MoTa: document.getElementById("km_mo_ta").value
         });
 
         if (editingMaKM) {
@@ -489,16 +504,16 @@ document.addEventListener("DOMContentLoaded", () => {
             DS_KhuyenMai.unshift(payload);
         }
 
-        savePromosStorage();
-        renderPromosTable();
-        closePromoModal();
+        luu_kho_khuyen_mai();
+        hien_thi_bang_khuyen_mai();
+        dong_hop_thoai_khuyen_mai();
     });
 
     document.addEventListener("click", (e) => {
-        const sidebar = document.getElementById("adminSidebar");
-        const openBtn = document.getElementById("openSidebarBtn");
-        if (sidebar?.classList.contains("open") && !sidebar.contains(e.target) && !openBtn?.contains(e.target)) {
-            sidebar.classList.remove("open");
+        const sidebar = document.getElementById("thanh_ben_qt");
+        const openBtn = document.getElementById("nut_mo_thanh_ben");
+        if (sidebar?.classList.contains("dang_mo") && !sidebar.contains(e.target) && !openBtn?.contains(e.target)) {
+            sidebar.classList.remove("dang_mo");
         }
     });
 });

@@ -1,10 +1,13 @@
-.warranty-page {
+/* =========================================
+   PAGE LAYOUT & SEARCH BOX
+========================================= */
+.trang_bao_hanh {
     padding: 60px 20px;
     min-height: 60vh;
 }
 
 
-.warranty-search-box {
+.hop_tra_cuu_bao_hanh {
     max-width: 600px;
     margin: 0 auto 40px;
     background: #fff;
@@ -13,13 +16,13 @@
     box-shadow: 0 5px 15px rgba(0,0,0,0.05);
 }
 
-.search-form {
+.bieu_mau_tim_kiem {
     display: flex;
     gap: 15px;
     margin-top: 25px;
 }
 
-.search-input {
+.o_tim_kiem {
     flex: 1;
     padding: 15px 25px;
     border: 1px solid #ddd;
@@ -29,11 +32,11 @@
     transition: 0.3s;
 }
 
-.search-input:focus {
+.o_tim_kiem:focus {
     border-color: #A31C1B;
 }
 
-.search-btn {
+.nut_tim_kiem {
     border-radius: 50px; 
     padding: 0 35px;
     border: none;
@@ -41,8 +44,10 @@
     font-size: 16px;
 }
 
-/* Khung Kết quả tra cứu */
-.warranty-result {
+/* =========================================
+   WARRANTY RESULT & HISTORY TABLE
+========================================= */
+.ket_qua_bao_hanh {
     max-width: 800px;
     margin: 0 auto;
     background: #fff;
@@ -52,7 +57,7 @@
     animation: fadeIn 0.4s ease;
 }
 
-.result-header {
+.dau_ket_qua {
     border-bottom: 2px solid #eee;
     padding-bottom: 15px;
     margin-bottom: 25px;
@@ -61,122 +66,131 @@
     align-items: center;
 }
 
-.result-header h3 {
+.dau_ket_qua h3 {
     color: #A31C1B;
     font-size: 22px;
 }
 
-.status-badge {
+.nhan_trang_thai {
     padding: 8px 20px;
     border-radius: 50px;
     font-weight: bold;
     font-size: 14px;
 }
-.status-active { background-color: #d4edda; color: #155724; }
-.status-expired { background-color: #f8d7da; color: #721c24; }
+.trang_thai_hieu_luc { background-color: #d4edda; color: #155724; }
+.trang_thai_het_han { background-color: #f8d7da; color: #721c24; }
 
 /* Lưới thông tin chung */
-.info-grid {
+.luoi_thong_tin {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 20px;
     margin-bottom: 35px;
 }
 
-.info-item {
+.muc_thong_tin {
     background: #f9f9f9;
     padding: 15px 20px;
     border-radius: 15px;
 }
-.info-item label { color: #666; font-size: 13px; display: block; margin-bottom: 5px; }
-.info-item span { font-weight: bold; font-size: 16px; color: #333; }
+.muc_thong_tin label { color: #666; font-size: 13px; display: block; margin-bottom: 5px; }
+.muc_thong_tin span { font-weight: bold; font-size: 16px; color: #333; }
 
 
-.history-table {
+.bang_lich_su {
     width: 100%;
     border-collapse: collapse;
     margin-top: 15px;
 }
-.history-table th, .history-table td {
+.bang_lich_su th, .bang_lich_su td {
     border: 1px solid #eee;
     padding: 15px;
     text-align: left;
     font-size: 15px;
 }
-.history-table th {
+.bang_lich_su th {
     background-color: #fcfcfc;
     color: #333;
     font-weight: bold;
 }
 
-.history-section {
+.khu_vuc_lich_su {
     overflow-x: auto;
 }
 
+/* =========================================
+   RESPONSIVE
+========================================= */
 /* iPad / Tablet */
 @media (max-width: 1024px) {
-    .warranty-page {
+    /* =========================================
+   PAGE LAYOUT & SEARCH BOX
+========================================= */
+.trang_bao_hanh {
         padding: 44px 20px;
     }
 
-    .warranty-result {
+    .ket_qua_bao_hanh {
         padding: 28px 24px;
     }
 }
 
 /* Điện thoại */
 @media (max-width: 768px) {
-    .warranty-page {
+    /* =========================================
+   PAGE LAYOUT & SEARCH BOX
+========================================= */
+.trang_bao_hanh {
         padding: 28px 16px;
     }
 
-    .warranty-search-box {
+    .hop_tra_cuu_bao_hanh {
         padding: 26px 18px;
         margin-bottom: 24px;
     }
 
-    .search-form {
+    .bieu_mau_tim_kiem {
         flex-direction: column;
         gap: 12px;
     }
 
-    .search-input {
+    .o_tim_kiem {
         padding: 13px 18px;
         font-size: 15px;
     }
 
-    .search-btn {
+    .nut_tim_kiem {
         width: 100%;
         padding: 14px 24px;
         margin-left: 0;
     }
 
-    .warranty-result {
+    .ket_qua_bao_hanh {
         padding: 22px 16px;
     }
 
-    .result-header {
+    .dau_ket_qua {
         flex-direction: column;
         align-items: flex-start;
         gap: 10px;
     }
 
-    .result-header h3 {
+    .dau_ket_qua h3 {
         font-size: 18px;
     }
 
-    .info-grid {
+    .luoi_thong_tin {
         grid-template-columns: 1fr;
         gap: 12px;
         margin-bottom: 24px;
     }
 
-    .history-table {
+    .bang_lich_su {
         min-width: 480px;
     }
 
-    .history-table th,
-    .history-table td {
+    .bang_lich_su th,
+    .bang_lich_su td {
         padding: 10px 12px;
         font-size: 13px;
     }

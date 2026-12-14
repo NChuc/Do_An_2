@@ -1,4 +1,7 @@
 
+/* =========================================
+   VARIABLES & BASE
+========================================= */
 :root {
     --primary-color: #A31C1B;
     --hover-color: #821515;
@@ -6,8 +9,7 @@
     --bg-light: #f9f9f9;
 }
 
-
-#header-placeholder {
+#cho_dat_dau_trang {
     display: contents;
 }
 
@@ -24,13 +26,13 @@ body {
     line-height: 1.6;
 }
 
-.container {
+.khung_chua {
     max-width: 1200px;
     margin: 0 auto;
     padding: 60px 20px;
 }
 
-.section-title {
+.tieu_de_muc {
     font-size: 32px;
     font-weight: 800;
     color: var(--text-dark);
@@ -38,10 +40,9 @@ body {
     text-transform: uppercase;
 }
 
-.center { text-align: center; }
+.can_giua { text-align: center; }
 
-
-.rounded-img {
+.anh_bo_tron {
     width: 100%;
     object-fit: cover;
     padding: 10px;
@@ -49,8 +50,21 @@ body {
     display: block;
 }
 
+.bieu_tuong_dang_nhap {
+    font-size: 32px;
+    color: #333;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
 
-.banner-section {
+.bieu_tuong_dang_nhap:hover {
+    color: #A31C1B;
+}
+
+/* =========================================
+   BANNER
+========================================= */
+.khu_vuc_banner {
     background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../../images/do-nang-ha-gam-o-to-1.jpg') center/cover;
     height: 500px;
     display: flex;
@@ -60,31 +74,37 @@ body {
     color: #fff;
     padding: 20px;
 }
-.banner-content h1 { font-size: 40px; margin-bottom: 15px; }
-.banner-content p { font-size: 18px; margin-bottom: 30px; }
+.noi_dung_banner h1 { font-size: 40px; margin-bottom: 15px; }
+.noi_dung_banner p { font-size: 18px; margin-bottom: 30px; }
 
 
 
-.about-grid {
+/* =========================================
+   ABOUT SECTION
+========================================= */
+.luoi_gioi_thieu {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 40px;
     align-items: center;
 }
-.about-text p { font-size: 16px; color: #555; text-align: justify; }
+.noi_dung_gioi_thieu p { font-size: 16px; color: #555; text-align: justify; }
 
 
-.standards-section {
+/* =========================================
+   SERVICE STANDARDS
+========================================= */
+.khu_vuc_tieu_chuan {
     background-color: #fff;
     padding: 60px 20px;
 }
 
-.standards-header {
+.dau_tieu_chuan {
     text-align: center;
     margin-bottom: 50px;
 }
 
-.standards-title-badge {
+.nhan_tieu_chuan {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -97,18 +117,18 @@ body {
     box-shadow: 0 10px 25px rgba(163, 28, 27, 0.4);
     text-transform: uppercase;
 }
-.standards-title-badge i {
+.nhan_tieu_chuan i {
     color: #ffcccc;
     margin-right: 10px;
 }
 
-.standards-grid {
+.luoi_tieu_chuan {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
 }
 
-.std-item {
+.muc_tieu_chuan {
     display: flex;
     align-items: center;
     background-color: #ffffff;
@@ -119,19 +139,19 @@ body {
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.std-item:hover {
+.muc_tieu_chuan:hover {
     transform: translateY(-3px);
     box-shadow: 0 5px 15px rgba(0,0,0,0.08);
 }
 
-.std-num {
+.so_tieu_chuan {
     color: var(--primary-color);
     font-size: 22px;
     font-weight: 800;
     min-width: 50px;
 }
 
-.std-text {
+.chu_tieu_chuan {
     font-size: 16px;
     color: #333;
     font-weight: 500;
@@ -139,93 +159,90 @@ body {
 }
 
 
-.user-login-icon {
-    font-size: 32px;
-    color: #333;
-    text-decoration: none;
-    transition: color 0.3s ease;
-}
-
-.user-login-icon:hover {
-    color: #A31C1B;
-}
-
-
+/* =========================================
+   RESPONSIVE
+========================================= */
 /* iPad / Tablet */
 @media (max-width: 1024px) {
-    .container {
+    .khung_chua {
         padding: 44px 20px;
     }
 
-    .banner-section {
+    .khu_vuc_banner {
         height: 400px;
     }
 
-    .banner-content h1 {
+    .noi_dung_banner h1 {
         font-size: 32px;
     }
 
-    .banner-content p {
+    .noi_dung_banner p {
         font-size: 16px;
     }
 
-    .section-title {
+    .tieu_de_muc {
         font-size: 28px;
         margin-bottom: 24px;
     }
 
-    .about-grid {
+    /* =========================================
+   ABOUT SECTION
+========================================= */
+.luoi_gioi_thieu {
         gap: 28px;
     }
 
-    .standards-grid {
+    .luoi_tieu_chuan {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
 /* Điện thoại & iPad dọc nhỏ */
 @media (max-width: 768px) {
-    .container {
+    .khung_chua {
         padding: 36px 16px;
     }
 
-    .banner-section {
+    .khu_vuc_banner {
         height: 340px;
     }
 
-    .banner-content h1 {
+    .noi_dung_banner h1 {
         font-size: 26px;
     }
 
-    .banner-content p {
+    .noi_dung_banner p {
         font-size: 15px;
         margin-bottom: 22px;
     }
 
-    .section-title {
+    .tieu_de_muc {
         font-size: 24px;
         margin-bottom: 20px;
     }
 
-    .about-grid,
-    .standards-grid {
+    .luoi_gioi_thieu,
+    .luoi_tieu_chuan {
         grid-template-columns: 1fr;
     }
 
-    .standards-section {
+    /* =========================================
+   SERVICE STANDARDS
+========================================= */
+.khu_vuc_tieu_chuan {
         padding: 36px 16px;
     }
 
-    .standards-header {
+    .dau_tieu_chuan {
         margin-bottom: 28px;
     }
 
-    .standards-title-badge {
+    .nhan_tieu_chuan {
         padding: 12px 24px;
         font-size: 15px;
     }
 
-    .rounded-img {
+    .anh_bo_tron {
         padding: 0;
         border-radius: 28px;
     }
@@ -233,30 +250,30 @@ body {
 
 /* Điện thoại nhỏ */
 @media (max-width: 480px) {
-    .banner-section {
+    .khu_vuc_banner {
         height: 300px;
     }
 
-    .banner-content h1 {
+    .noi_dung_banner h1 {
         font-size: 22px;
     }
 
-    .banner-content .btn-primary {
+    .noi_dung_banner .nut_chinh {
         padding: 12px 24px;
         font-size: 14px;
         margin-left: 0;
     }
 
-    .std-item {
+    .muc_tieu_chuan {
         padding: 16px;
     }
 
-    .std-num {
+    .so_tieu_chuan {
         font-size: 18px;
         min-width: 40px;
     }
 
-    .std-text {
+    .chu_tieu_chuan {
         font-size: 14px;
     }
 }

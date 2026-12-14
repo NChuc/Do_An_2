@@ -1,11 +1,14 @@
-.header-actions {
+/* =========================================
+   HEADER ACTIONS, TABLE & BADGES
+========================================= */
+.nhom_hanh_dong_dau_trang {
     display: flex;
     align-items: center;
     gap: 10px;
     flex-wrap: wrap;
 }
 
-.btn-outline-pill {
+.nut_vien_tron {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -22,40 +25,40 @@
     white-space: nowrap;
 }
 
-.btn-outline-pill:hover {
+.nut_vien_tron:hover {
     background-color: var(--primary-color, #A31C1B);
     color: #ffffff;
 }
 
-.stack-cell {
+.o_xep_chong {
     display: flex;
     flex-direction: column;
     gap: 2px;
 }
 
-.sub-meta {
+.thong_tin_phu {
     font-size: 12px;
     color: var(--text-muted, #666666);
 }
 
-.money-text {
+.chu_so_tien {
     color: var(--primary-color, #A31C1B);
     font-weight: 800;
     white-space: nowrap;
 }
 
-.status-cancelled {
+.trang_thai_da_huy {
     background-color: #f3f4f6;
     color: #6b7280;
 }
 
-.row-actions {
+.hanh_dong_hang {
     display: flex;
     align-items: center;
     gap: 6px;
 }
 
-.btn-icon-pill {
+.nut_bieu_tuong_tron {
     width: 34px;
     height: 34px;
     border-radius: 50px;
@@ -70,24 +73,26 @@
     transition: all 0.2s ease;
 }
 
-.btn-icon-pill:hover {
+.nut_bieu_tuong_tron:hover {
     background-color: var(--primary-color, #A31C1B);
     border-color: var(--primary-color, #A31C1B);
     color: #ffffff;
 }
 
-.btn-icon-pill.confirm:hover {
+.nut_bieu_tuong_tron.confirm:hover {
     background-color: #1e7e46;
     border-color: #1e7e46;
 }
 
-.btn-icon-pill.delete:hover {
+.nut_bieu_tuong_tron.delete:hover {
     background-color: #7a1010;
     border-color: #7a1010;
 }
 
-/* MODAL */
-.modal-backdrop {
+/* =========================================
+   MODAL & FORM
+========================================= */
+.nen_hop_thoai {
     display: none;
     position: fixed;
     inset: 0;
@@ -98,11 +103,11 @@
     padding: 16px;
 }
 
-.modal-backdrop.open {
+.nen_hop_thoai.open {
     display: flex;
 }
 
-.modal-box {
+.khung_hop_thoai {
     width: 100%;
     max-width: 640px;
     background-color: #ffffff;
@@ -113,24 +118,24 @@
     overflow-y: auto;
 }
 
-.modal-box-lg {
+.khung_hop_thoai_lon {
     max-width: 780px;
 }
 
-.modal-header {
+.dau_hop_thoai {
     display: flex;
     align-items: center;
     justify-content: space-between;
     margin-bottom: 18px;
 }
 
-.modal-header h3 {
+.dau_hop_thoai h3 {
     font-size: 20px;
     font-weight: 800;
     color: var(--text-dark, #222222);
 }
 
-.modal-close {
+.nut_dong_hop_thoai {
     width: 38px;
     height: 38px;
     border-radius: 50px;
@@ -144,40 +149,40 @@
     transition: all 0.2s ease;
 }
 
-.modal-close:hover {
+.nut_dong_hop_thoai:hover {
     background-color: var(--primary-color, #A31C1B);
     border-color: var(--primary-color, #A31C1B);
     color: #ffffff;
 }
 
-.modal-form {
+.bieu_mau_hop_thoai {
     display: flex;
     flex-direction: column;
     gap: 14px;
 }
 
-.form-row {
+.hang_bieu_mau {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 14px;
 }
 
-.form-group {
+.nhom_truong_nhap {
     display: flex;
     flex-direction: column;
     gap: 6px;
     min-width: 0;
 }
 
-.form-group label {
+.nhom_truong_nhap label {
     font-size: 13px;
     font-weight: 700;
     color: var(--text-dark, #222222);
 }
 
-.form-group input,
-.form-group select,
-.form-group textarea {
+.nhom_truong_nhap input,
+.nhom_truong_nhap select,
+.nhom_truong_nhap textarea {
     width: 100%;
     padding: 11px 18px;
     border-radius: 50px;
@@ -189,66 +194,66 @@
     transition: border-color 0.2s ease;
 }
 
-.form-group input[readonly] {
+.nhom_truong_nhap input[readonly] {
     background-color: #f8f8fa;
     color: var(--text-muted, #666666);
 }
 
-.form-group textarea {
+.nhom_truong_nhap textarea {
     border-radius: 20px;
     resize: vertical;
     min-height: 70px;
 }
 
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
+.nhom_truong_nhap input:focus,
+.nhom_truong_nhap select:focus,
+.nhom_truong_nhap textarea:focus {
     border-color: var(--primary-color, #A31C1B);
 }
 
-.service-picker-row {
+.hang_chon_dich_vu {
     display: flex;
     gap: 10px;
     align-items: center;
 }
 
-.service-picker-row select {
+.hang_chon_dich_vu select {
     flex: 1;
 }
 
 /* BẢNG CHI TIẾT DỊCH VỤ TRONG MODAL */
-.line-items-wrapper {
+.khung_bang_chi_tiet {
     border: 1px solid var(--border-light, #e9e9ee);
     border-radius: 20px;
     overflow-x: auto;
     background-color: #fafafa;
 }
 
-.line-items-table {
+.bang_chi_tiet_dong {
     width: 100%;
     border-collapse: collapse;
     min-width: 540px;
 }
 
-.line-items-table th,
-.line-items-table td {
+.bang_chi_tiet_dong th,
+.bang_chi_tiet_dong td {
     padding: 10px 12px;
     text-align: left;
     border-bottom: 1px solid var(--border-light, #e9e9ee);
     font-size: 13px;
 }
 
-.line-items-table th {
+.bang_chi_tiet_dong th {
     font-weight: 700;
     color: var(--text-muted, #666666);
     background-color: #f3f3f6;
 }
 
-.line-items-table tbody tr:last-child td {
+.bang_chi_tiet_dong tbody tr:last-child td {
     border-bottom: none;
 }
 
-.line-input {
+.o_nhap_dong {
     width: 100%;
     padding: 7px 12px;
     border-radius: 50px;
@@ -258,11 +263,11 @@
     outline: none;
 }
 
-.line-input:focus {
+.o_nhap_dong:focus {
     border-color: var(--primary-color, #A31C1B);
 }
 
-.invoice-summary-box {
+.hop_tong_ket_hoa_don {
     background-color: #fafafa;
     border: 1px solid var(--border-light, #e9e9ee);
     border-radius: 20px;
@@ -272,7 +277,7 @@
     gap: 8px;
 }
 
-.summary-line {
+.dong_tong_ket {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -280,11 +285,11 @@
     color: var(--text-muted, #666666);
 }
 
-.summary-line strong {
+.dong_tong_ket strong {
     color: var(--text-dark, #222222);
 }
 
-.summary-line.total {
+.dong_tong_ket.total {
     padding-top: 8px;
     border-top: 1px dashed var(--border-light, #e9e9ee);
     font-size: 16px;
@@ -292,12 +297,12 @@
     color: var(--text-dark, #222222);
 }
 
-.summary-line.total strong {
+.dong_tong_ket.total strong {
     font-size: 18px;
     color: var(--primary-color, #A31C1B);
 }
 
-.modal-footer {
+.chan_hop_thoai {
     display: flex;
     justify-content: flex-end;
     gap: 10px;
@@ -305,31 +310,33 @@
     flex-wrap: wrap;
 }
 
-/* CHI TIẾT HÓA ĐƠN */
-.detail-body {
+/* =========================================
+   DETAIL VIEW
+========================================= */
+.noi_dung_chi_tiet {
     display: flex;
     flex-direction: column;
     gap: 16px;
 }
 
-.detail-grid {
+.luoi_chi_tiet {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
 }
 
-.detail-item {
+.muc_chi_tiet {
     background-color: #fafafa;
     border: 1px solid var(--border-light, #e9e9ee);
     border-radius: 18px;
     padding: 12px 16px;
 }
 
-.detail-item.full {
+.muc_chi_tiet.full {
     grid-column: 1 / -1;
 }
 
-.detail-label {
+.nhan_chi_tiet {
     display: block;
     font-size: 12px;
     color: var(--text-muted, #666666);
@@ -337,22 +344,25 @@
     margin-bottom: 4px;
 }
 
-.detail-value {
+.gia_tri_chi_tiet {
     font-size: 14px;
     font-weight: 700;
     color: var(--text-dark, #222222);
 }
 
+/* =========================================
+   RESPONSIVE & PRINT
+========================================= */
 @media (max-width: 640px) {
-    .form-row,
-    .detail-grid,
-    .service-picker-row {
+    .hang_bieu_mau,
+    .luoi_chi_tiet,
+    .hang_chon_dich_vu {
         grid-template-columns: 1fr;
         flex-direction: column;
         align-items: stretch;
     }
 
-    .modal-box {
+    .khung_hop_thoai {
         padding: 20px;
     }
 }
@@ -362,26 +372,26 @@
         visibility: hidden;
     }
 
-    #invoiceDetailModal,
-    #invoiceDetailModal * {
+    #hop_thoai_chi_tiet_hoa_don,
+    #hop_thoai_chi_tiet_hoa_don * {
         visibility: visible;
     }
 
-    #invoiceDetailModal {
+    #hop_thoai_chi_tiet_hoa_don {
         position: static;
         background: #ffffff;
         padding: 0;
     }
 
-    #invoiceDetailModal .modal-box {
+    #hop_thoai_chi_tiet_hoa_don .khung_hop_thoai {
         box-shadow: none;
         max-height: none;
         overflow: visible;
         padding: 0;
     }
 
-    .no-print,
-    #invoiceDetailModal .modal-close {
+    .khong_in,
+    #hop_thoai_chi_tiet_hoa_don .nut_dong_hop_thoai {
         display: none !important;
     }
 }

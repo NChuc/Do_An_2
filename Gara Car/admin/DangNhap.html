@@ -12,39 +12,39 @@
 </head>
 <body>
 
-    <div class="login-wrapper">
-        <div class="login-card">
-            <div class="login-logo">
-                <span class="logo-auto">Auto</span>
-                <span class="logo-gara">Gara</span>
+    <div class="khung_dang_nhap">
+        <div class="the_dang_nhap">
+            <div class="logo_dang_nhap">
+                <span class="chu_logo_auto">Auto</span>
+                <span class="chu_logo_gara">Gara</span>
             </div>
 
-            <h2 class="login-title">ĐĂNG NHẬP QUẢN TRỊ</h2>
-            <p class="login-subtitle">Vui lòng nhập tài khoản hệ thống để tiếp tục</p>
+            <h2 class="tieu_de_dang_nhap">ĐĂNG NHẬP QUẢN TRỊ</h2>
+            <p class="phu_de_dang_nhap">Vui lòng nhập tài khoản hệ thống để tiếp tục</p>
 
-            <div id="errorMessage" class="error-message">
+            <div id="thong_bao_loi_dang_nhap" class="thong_bao_loi">
                 <i class="fas fa-exclamation-circle"></i>
                 <span>Tên đăng nhập hoặc mật khẩu không chính xác!</span>
             </div>
 
-            <form id="loginForm">
-                <div class="input-group">
-                    <i class="fas fa-user input-icon"></i>
-                    <input type="text" id="username" placeholder="Tên đăng nhập" required autocomplete="off">
+            <form id="bieu_mau_dang_nhap">
+                <div class="nhom_o_nhap">
+                    <i class="fas fa-user bieu_tuong_o_nhap"></i>
+                    <input type="text" id="ten_dang_nhap" placeholder="Tên đăng nhập" required autocomplete="off">
                 </div>
 
-                <div class="input-group">
-                    <i class="fas fa-lock input-icon"></i>
-                    <input type="password" id="password" placeholder="Mật khẩu" required>
-                    <i class="fas fa-eye toggle-password" id="togglePassword" title="Hiện/Ẩn mật khẩu"></i>
+                <div class="nhom_o_nhap">
+                    <i class="fas fa-lock bieu_tuong_o_nhap"></i>
+                    <input type="password" id="mat_khau" placeholder="Mật khẩu" required>
+                    <i class="fas fa-eye nut_hien_mat_khau" id="nut_hien_mat_khau" title="Hiện/Ẩn mật khẩu"></i>
                 </div>
 
-                <button type="submit" class="btn-login">
+                <button type="submit" class="nut_dang_nhap">
                     ĐĂNG NHẬP <i class="fas fa-sign-in-alt"></i>
                 </button>
             </form>
 
-            <a href="../index.html" class="back-home">
+            <a href="../index.html" class="ve_trang_chu">
                 <i class="fas fa-arrow-left"></i> Quay lại trang chủ
             </a>
         </div>

@@ -1,11 +1,14 @@
-.header-actions {
+/* =========================================
+   HEADER ACTIONS, BADGES & TABLE CONTROLS
+========================================= */
+.nhom_hanh_dong_dau_trang {
     display: flex;
     align-items: center;
     gap: 10px;
     flex-wrap: wrap;
 }
 
-.btn-outline-pill {
+.nut_vien_tron {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -21,35 +24,35 @@
     transition: all 0.25s ease;
 }
 
-.btn-outline-pill:hover {
+.nut_vien_tron:hover {
     background-color: var(--primary-color, #A31C1B);
     color: #ffffff;
 }
 
-.stack-cell {
+.o_xep_chong {
     display: flex;
     flex-direction: column;
     gap: 2px;
 }
 
-.sub-meta {
+.thong_tin_phu {
     font-size: 12px;
     color: var(--text-muted, #666666);
 }
 
-.complaint-summary {
+.tom_tat_khieu_nai {
     max-width: 280px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
-.status-expired {
+.trang_thai_het_han {
     background-color: #f3f4f6;
     color: #6b7280;
 }
 
-.priority-badge {
+.nhan_muc_do {
     display: inline-block;
     padding: 5px 12px;
     border-radius: 50px;
@@ -57,22 +60,22 @@
     font-weight: 700;
 }
 
-.priority-high {
+.muc_do_cao {
     background-color: var(--soft-red, rgba(163, 28, 27, 0.12));
     color: var(--primary-color, #A31C1B);
 }
 
-.priority-medium {
+.muc_do_trung_binh {
     background-color: #fff4e5;
     color: #b25e09;
 }
 
-.priority-low {
+.muc_do_thap {
     background-color: #eef2ff;
     color: #2b4c7e;
 }
 
-.usage-pill {
+.the_so_lan_dung {
     display: inline-block;
     padding: 4px 12px;
     border-radius: 50px;
@@ -83,13 +86,13 @@
     color: var(--text-dark, #222222);
 }
 
-.row-actions {
+.hanh_dong_hang {
     display: flex;
     align-items: center;
     gap: 6px;
 }
 
-.btn-icon-pill {
+.nut_bieu_tuong_tron {
     width: 34px;
     height: 34px;
     border-radius: 50px;
@@ -104,24 +107,26 @@
     transition: all 0.2s ease;
 }
 
-.btn-icon-pill:hover {
+.nut_bieu_tuong_tron:hover {
     background-color: var(--primary-color, #A31C1B);
     border-color: var(--primary-color, #A31C1B);
     color: #ffffff;
 }
 
-.btn-icon-pill.advance:hover {
+.nut_bieu_tuong_tron.advance:hover {
     background-color: #1e7e46;
     border-color: #1e7e46;
 }
 
-.btn-icon-pill.delete:hover {
+.nut_bieu_tuong_tron.delete:hover {
     background-color: #7a1010;
     border-color: #7a1010;
 }
 
-/* MODAL */
-.modal-backdrop {
+/* =========================================
+   MODAL & FORM
+========================================= */
+.nen_hop_thoai {
     display: none;
     position: fixed;
     inset: 0;
@@ -132,11 +137,11 @@
     padding: 16px;
 }
 
-.modal-backdrop.open {
+.nen_hop_thoai.open {
     display: flex;
 }
 
-.modal-box {
+.khung_hop_thoai {
     width: 100%;
     max-width: 640px;
     background-color: #ffffff;
@@ -147,24 +152,24 @@
     overflow-y: auto;
 }
 
-.modal-box-lg {
+.khung_hop_thoai_lon {
     max-width: 760px;
 }
 
-.modal-header {
+.dau_hop_thoai {
     display: flex;
     align-items: center;
     justify-content: space-between;
     margin-bottom: 18px;
 }
 
-.modal-header h3 {
+.dau_hop_thoai h3 {
     font-size: 20px;
     font-weight: 800;
     color: var(--text-dark, #222222);
 }
 
-.modal-close {
+.nut_dong_hop_thoai {
     width: 38px;
     height: 38px;
     border-radius: 50px;
@@ -178,40 +183,40 @@
     transition: all 0.2s ease;
 }
 
-.modal-close:hover {
+.nut_dong_hop_thoai:hover {
     background-color: var(--primary-color, #A31C1B);
     border-color: var(--primary-color, #A31C1B);
     color: #ffffff;
 }
 
-.modal-form {
+.bieu_mau_hop_thoai {
     display: flex;
     flex-direction: column;
     gap: 14px;
 }
 
-.form-row {
+.hang_bieu_mau {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 14px;
 }
 
-.form-group {
+.nhom_truong_nhap {
     display: flex;
     flex-direction: column;
     gap: 6px;
     min-width: 0;
 }
 
-.form-group label {
+.nhom_truong_nhap label {
     font-size: 13px;
     font-weight: 700;
     color: var(--text-dark, #222222);
 }
 
-.form-group input,
-.form-group select,
-.form-group textarea {
+.nhom_truong_nhap input,
+.nhom_truong_nhap select,
+.nhom_truong_nhap textarea {
     width: 100%;
     padding: 11px 18px;
     border-radius: 50px;
@@ -223,24 +228,24 @@
     transition: border-color 0.2s ease;
 }
 
-.form-group input[readonly] {
+.nhom_truong_nhap input[readonly] {
     background-color: #f8f8fa;
     color: var(--text-muted, #666666);
 }
 
-.form-group textarea {
+.nhom_truong_nhap textarea {
     border-radius: 20px;
     resize: vertical;
     min-height: 78px;
 }
 
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
+.nhom_truong_nhap input:focus,
+.nhom_truong_nhap select:focus,
+.nhom_truong_nhap textarea:focus {
     border-color: var(--primary-color, #A31C1B);
 }
 
-.modal-footer {
+.chan_hop_thoai {
     display: flex;
     justify-content: flex-end;
     gap: 10px;
@@ -248,31 +253,33 @@
     flex-wrap: wrap;
 }
 
-/* CHI TIẾT */
-.detail-body {
+/* =========================================
+   DETAIL VIEW
+========================================= */
+.noi_dung_chi_tiet {
     display: flex;
     flex-direction: column;
     gap: 16px;
 }
 
-.detail-grid {
+.luoi_chi_tiet {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
 }
 
-.detail-item {
+.muc_chi_tiet {
     background-color: #fafafa;
     border: 1px solid var(--border-light, #e9e9ee);
     border-radius: 18px;
     padding: 12px 16px;
 }
 
-.detail-item.full {
+.muc_chi_tiet.full {
     grid-column: 1 / -1;
 }
 
-.detail-label {
+.nhan_chi_tiet {
     display: block;
     font-size: 12px;
     color: var(--text-muted, #666666);
@@ -280,13 +287,13 @@
     margin-bottom: 4px;
 }
 
-.detail-value {
+.gia_tri_chi_tiet {
     font-size: 14px;
     font-weight: 700;
     color: var(--text-dark, #222222);
 }
 
-.history-box h4 {
+.hop_lich_su h4 {
     font-size: 15px;
     font-weight: 800;
     color: var(--text-dark, #222222);
@@ -295,7 +302,7 @@
     margin-bottom: 10px;
 }
 
-.status-quick-actions {
+.nut_doi_trang_thai_nhanh {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -303,14 +310,14 @@
     margin-top: 4px;
 }
 
-.resolution-row {
+.hang_huong_xu_ly {
     display: flex;
     gap: 10px;
     align-items: center;
     margin-top: 6px;
 }
 
-.resolution-row input {
+.hang_huong_xu_ly input {
     flex: 1;
     padding: 10px 16px;
     border-radius: 50px;
@@ -319,20 +326,23 @@
     outline: none;
 }
 
-.resolution-row input:focus {
+.hang_huong_xu_ly input:focus {
     border-color: var(--primary-color, #A31C1B);
 }
 
+/* =========================================
+   RESPONSIVE
+========================================= */
 @media (max-width: 640px) {
-    .form-row,
-    .detail-grid,
-    .resolution-row {
+    .hang_bieu_mau,
+    .luoi_chi_tiet,
+    .hang_huong_xu_ly {
         grid-template-columns: 1fr;
         flex-direction: column;
         align-items: stretch;
     }
 
-    .modal-box {
+    .khung_hop_thoai {
         padding: 20px;
     }
 }

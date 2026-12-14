@@ -1,3 +1,6 @@
+/* =========================================
+   RESET & BASE
+========================================= */
 * {
     margin: 0;
     padding: 0;
@@ -14,12 +17,15 @@ body {
     padding: 20px;
 }
 
-.login-wrapper {
+/* =========================================
+   LOGIN CARD & BRANDING
+========================================= */
+.khung_dang_nhap {
     width: 100%;
     max-width: 440px;
 }
 
-.login-card {
+.the_dang_nhap {
     background: #ffffff;
     border-radius: 50px; 
     padding: 45px 40px;
@@ -28,7 +34,7 @@ body {
 }
 
 
-.login-logo {
+.logo_dang_nhap {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -37,32 +43,32 @@ body {
     margin-bottom: 20px;
 }
 
-.logo-auto {
+.chu_logo_auto {
     color: #000000;
 }
 
-.logo-gara {
+.chu_logo_gara {
     background-color: #A31C1B;
     color: #ffffff;
     padding: 5px 14px;
     border-radius: 12px;
 }
 
-.login-title {
+.tieu_de_dang_nhap {
     font-size: 22px;
     color: #222;
     margin-bottom: 8px;
     font-weight: 800;
 }
 
-.login-subtitle {
+.phu_de_dang_nhap {
     font-size: 14px;
     color: #666;
     margin-bottom: 25px;
 }
 
 
-.error-message {
+.thong_bao_loi {
     display: none;
     align-items: center;
     justify-content: center;
@@ -77,13 +83,16 @@ body {
     margin-bottom: 20px;
 }
 
+/* =========================================
+   FORM INPUTS & ACTIONS
+========================================= */
 /* Ô nhập liệu */
-.input-group {
+.nhom_o_nhap {
     position: relative;
     margin-bottom: 18px;
 }
 
-.input-icon {
+.bieu_tuong_o_nhap {
     position: absolute;
     left: 20px;
     top: 50%;
@@ -93,7 +102,7 @@ body {
     transition: color 0.3s;
 }
 
-.input-group input {
+.nhom_o_nhap input {
     width: 100%;
     padding: 15px 48px 15px 50px;
     border: 1.5px solid #ddd;
@@ -103,17 +112,17 @@ body {
     transition: border-color 0.3s, box-shadow 0.3s;
 }
 
-.input-group input:focus {
+.nhom_o_nhap input:focus {
     border-color: #A31C1B;
     box-shadow: 0 0 0 3px rgba(163, 28, 27, 0.12);
 }
 
-.input-group input:focus + .input-icon,
-.input-group:focus-within .input-icon {
+.nhom_o_nhap input:focus + .bieu_tuong_o_nhap,
+.nhom_o_nhap:focus-within .bieu_tuong_o_nhap {
     color: #A31C1B;
 }
 
-.toggle-password {
+.nut_hien_mat_khau {
     position: absolute;
     right: 20px;
     top: 50%;
@@ -124,12 +133,12 @@ body {
     transition: color 0.3s;
 }
 
-.toggle-password:hover {
+.nut_hien_mat_khau:hover {
     color: #A31C1B;
 }
 
 
-.btn-login {
+.nut_dang_nhap {
     width: 100%;
     padding: 15px;
     margin-top: 8px;
@@ -147,14 +156,14 @@ body {
     transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
 }
 
-.btn-login:hover {
+.nut_dang_nhap:hover {
     background-color: #821515;
     transform: translateY(-3px);
     box-shadow: 0 8px 20px rgba(163, 28, 27, 0.3);
 }
 
 
-.back-home {
+.ve_trang_chu {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -166,6 +175,6 @@ body {
     transition: color 0.3s;
 }
 
-.back-home:hover {
+.ve_trang_chu:hover {
     color: #A31C1B;
 }

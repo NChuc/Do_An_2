@@ -1,3 +1,6 @@
+// =========================================
+// CONSTANTS & STATE
+// =========================================
 const STORAGE_WARRANTIES_KEY = "autogara_baohanh";
 const STORAGE_COMPLAINTS_KEY = "autogara_khieunai";
 
@@ -115,20 +118,20 @@ const DS_DichVu_MacDinh = [
 ];
 
 const WARRANTY_STATUS_CLASS = {
-    "Đang hiệu lực": "status-done",
-    "Hết hạn": "status-expired"
+    "Đang hiệu lực": "trang_thai_hoan_tat",
+    "Hết hạn": "trang_thai_het_han"
 };
 
 const COMPLAINT_STATUS_CLASS = {
-    "Chờ xử lý": "status-waiting",
-    "Đang xử lý": "status-doing",
-    "Đã giải quyết": "status-done"
+    "Chờ xử lý": "trang_thai_cho",
+    "Đang xử lý": "trang_thai_dang_lam",
+    "Đã giải quyết": "trang_thai_hoan_tat"
 };
 
 const PRIORITY_CLASS = {
-    "Cao": "priority-high",
-    "Trung bình": "priority-medium",
-    "Thấp": "priority-low"
+    "Cao": "muc_do_cao",
+    "Trung bình": "muc_do_trung_binh",
+    "Thấp": "muc_do_thap"
 };
 
 const NEXT_COMPLAINT_STATUS = {
@@ -143,10 +146,13 @@ let currentWarrantyStatus = "all";
 let currentComplaintStatus = "all";
 let currentDetailMaBH = "";
 
+// =========================================
+// AUTH, HELPERS & STORAGE
+// =========================================
 /**
  * Kiểm tra trạng thái đăng nhập quản trị; chuyển về DangNhap.html nếu chưa đăng nhập.
  */
-function checkAdminAuth() {
+function kiem_tra_dang_nhap_qt() {
     if (localStorage.getItem("isAdminLoggedIn") !== "true") {
         window.location.href = "DangNhap.html";
     }
@@ -155,7 +161,7 @@ function checkAdminAuth() {
 /**
  * Chống XSS khi render dữ liệu vào DOM.
  */
-function escapeHtml(value) {
+function thoat_ky_tu_html(value) {
     return String(value ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
@@ -167,7 +173,7 @@ function escapeHtml(value) {
 /**
  * Chuyển chuỗi ngày ISO sang định dạng dd/mm/yyyy.
  */
-function formatDateVN(dateStr) {
+function dinh_dang_ngay_vn(dateStr) {
     if (!dateStr) return "-";
     const datePart = String(dateStr).split("T")[0];
     if (!datePart.includes("-")) return dateStr;
@@ -178,23 +184,23 @@ function formatDateVN(dateStr) {
 /**
  * Chuyển chuỗi ngày ISO sang yyyy-mm-dd để gán cho input[type="date"].
  */
-function toIsoDateInput(dateStr) {
+function chuyen_ngay_iso(dateStr) {
     if (!dateStr) return "";
     return String(dateStr).split("T")[0];
 }
 
-function saveWarranties() {
+function luu_du_lieu_bao_hanh() {
     localStorage.setItem(STORAGE_WARRANTIES_KEY, JSON.stringify(DS_BaoHanh));
 }
 
-function saveComplaints() {
+function luu_du_lieu_khieu_nai() {
     localStorage.setItem(STORAGE_COMPLAINTS_KEY, JSON.stringify(DS_KhieuNai));
 }
 
 /**
  * Nạp dữ liệu bảo hành từ localStorage hoặc khởi tạo từ ../data/BaoHanh.json.
  */
-function initWarrantiesData() {
+function khoi_tao_du_lieu_bao_hanh() {
     const saved = localStorage.getItem(STORAGE_WARRANTIES_KEY);
     if (saved !== null) {
         try {
@@ -221,22 +227,22 @@ function initWarrantiesData() {
                     ChiTietBaoHanh: Array.isArray(item.ChiTietBaoHanh) ? item.ChiTietBaoHanh : []
                 }))
                 : [...DS_BaoHanh_MacDinh];
-            saveWarranties();
+            luu_du_lieu_bao_hanh();
         })
         .catch(() => {
             DS_BaoHanh = [...DS_BaoHanh_MacDinh];
-            saveWarranties();
+            luu_du_lieu_bao_hanh();
         });
 }
 
 /**
  * Nạp dữ liệu khiếu nại từ localStorage hoặc khởi tạo dữ liệu mẫu.
  */
-function initComplaintsData() {
+function khoi_tao_du_lieu_khieu_nai() {
     const saved = localStorage.getItem(STORAGE_COMPLAINTS_KEY);
     if (saved === null) {
         DS_KhieuNai = [...DS_KhieuNai_MacDinh];
-        saveComplaints();
+        luu_du_lieu_khieu_nai();
         return;
     }
 
@@ -245,14 +251,14 @@ function initComplaintsData() {
         DS_KhieuNai = Array.isArray(parsed) ? parsed : [...DS_KhieuNai_MacDinh];
     } catch {
         DS_KhieuNai = [...DS_KhieuNai_MacDinh];
-        saveComplaints();
+        luu_du_lieu_khieu_nai();
     }
 }
 
 /**
  * Tải danh sách dịch vụ từ ../data/dichvu.json cho form ghi nhận lượt bảo hành.
  */
-function loadServicesCatalog() {
+function tai_danh_muc_dich_vu() {
     return fetch("../data/dichvu.json")
         .then(res => {
             if (!res.ok) throw new Error("Không tải được ../data/dichvu.json");
@@ -271,7 +277,7 @@ function loadServicesCatalog() {
         });
 }
 
-function generateNextComplaintCode() {
+function tao_ma_khieu_nai_moi() {
     let maxNum = 0;
     DS_KhieuNai.forEach(item => {
         const num = parseInt(String(item.maKN || "").replace(/\D/g, ""), 10);
@@ -280,12 +286,15 @@ function generateNextComplaintCode() {
     return `KN${String(maxNum + 1).padStart(3, "0")}`;
 }
 
-function getServiceLabel(maDV) {
+function lay_ten_dich_vu_theo_ma(maDV) {
     const found = DS_DichVu.find(s => s.maDV === maDV);
     return found ? `${found.maDV} - ${found.tenDV}` : (maDV || "-");
 }
 
-function updateKpis() {
+// =========================================
+// RENDER, MODALS & ACTIONS
+// =========================================
+function cap_nhat_chi_so() {
     const activeWarranties = DS_BaoHanh.filter(w => w.TrangThai === "Đang hiệu lực").length;
     const totalWarrantyUses = DS_BaoHanh.reduce(
         (sum, w) => sum + (Array.isArray(w.ChiTietBaoHanh) ? w.ChiTietBaoHanh.length : 0),
@@ -296,24 +305,24 @@ function updateKpis() {
     ).length;
     const resolvedComplaints = DS_KhieuNai.filter(c => c.trangThai === "Đã giải quyết").length;
 
-    document.getElementById("kpiActiveWarranties").textContent = String(activeWarranties);
-    document.getElementById("kpiWarrantyUsageCount").textContent = String(totalWarrantyUses);
-    document.getElementById("kpiPendingComplaints").textContent = String(pendingComplaints);
-    document.getElementById("kpiResolvedComplaints").textContent = String(resolvedComplaints);
+    document.getElementById("chi_so_bao_hanh_hieu_luc").textContent = String(activeWarranties);
+    document.getElementById("chi_so_luot_bao_hanh").textContent = String(totalWarrantyUses);
+    document.getElementById("chi_so_khieu_nai_cho_xu_ly").textContent = String(pendingComplaints);
+    document.getElementById("chi_so_khieu_nai_da_xu_ly").textContent = String(resolvedComplaints);
 }
 
 /**
  * Render bảng phiếu bảo hành và bảng khiếu nại theo bộ lọc + từ khóa trên topbar.
  */
-function renderAllTables() {
-    const keyword = (document.getElementById("dashboardSearch")?.value || "").trim().toLowerCase();
-    renderWarrantiesTable(keyword);
-    renderComplaintsTable(keyword);
-    updateKpis();
+function hien_thi_tat_ca_bang() {
+    const keyword = (document.getElementById("o_tim_kiem_tong_quan")?.value || "").trim().toLowerCase();
+    hien_thi_bang_bao_hanh(keyword);
+    hien_thi_bang_khieu_nai(keyword);
+    cap_nhat_chi_so();
 }
 
-function renderWarrantiesTable(keyword) {
-    const tbody = document.getElementById("warrantiesTableBody");
+function hien_thi_bang_bao_hanh(keyword) {
+    const tbody = document.getElementById("than_bang_bao_hanh");
     if (!tbody) return;
 
     const filtered = DS_BaoHanh.filter(w => {
@@ -336,39 +345,39 @@ function renderWarrantiesTable(keyword) {
     tbody.innerHTML = filtered
         .map(w => {
             const historyCount = Array.isArray(w.ChiTietBaoHanh) ? w.ChiTietBaoHanh.length : 0;
-            const statusClass = WARRANTY_STATUS_CLASS[w.TrangThai] || "status-expired";
+            const statusClass = WARRANTY_STATUS_CLASS[w.TrangThai] || "trang_thai_het_han";
 
             return `
                 <tr>
-                    <td><strong>${escapeHtml(w.MaBH)}</strong></td>
+                    <td><strong>${thoat_ky_tu_html(w.MaBH)}</strong></td>
                     <td>
-                        <div class="stack-cell">
-                            <strong>${escapeHtml(w.TenKH || "Khách hàng")}</strong>
-                            <span class="sub-meta">${escapeHtml(w.Sdt)}</span>
+                        <div class="o_xep_chong">
+                            <strong>${thoat_ky_tu_html(w.TenKH || "Khách hàng")}</strong>
+                            <span class="thong_tin_phu">${thoat_ky_tu_html(w.Sdt)}</span>
                         </div>
                     </td>
-                    <td><strong>${escapeHtml(w.MaHD_DV)}</strong></td>
-                    <td>${escapeHtml(w.LoaiBH)}</td>
+                    <td><strong>${thoat_ky_tu_html(w.MaHD_DV)}</strong></td>
+                    <td>${thoat_ky_tu_html(w.LoaiBH)}</td>
                     <td>
-                        <div class="stack-cell">
-                            <span>${escapeHtml(formatDateVN(w.NgayKichHoat))}</span>
-                            <span class="sub-meta">đến ${escapeHtml(formatDateVN(w.NgayHetHan))}</span>
+                        <div class="o_xep_chong">
+                            <span>${thoat_ky_tu_html(dinh_dang_ngay_vn(w.NgayKichHoat))}</span>
+                            <span class="thong_tin_phu">đến ${thoat_ky_tu_html(dinh_dang_ngay_vn(w.NgayHetHan))}</span>
                         </div>
                     </td>
-                    <td><span class="usage-pill">${historyCount} lần</span></td>
-                    <td><span class="status-badge ${statusClass}">${escapeHtml(w.TrangThai)}</span></td>
+                    <td><span class="the_so_lan_dung">${historyCount} lần</span></td>
+                    <td><span class="nhan_trang_thai ${statusClass}">${thoat_ky_tu_html(w.TrangThai)}</span></td>
                     <td>
-                        <div class="row-actions">
-                            <button type="button" class="btn-icon-pill" title="Xem chi tiết & lịch sử bảo hành" onclick="viewWarrantyDetail('${escapeHtml(w.MaBH)}')">
+                        <div class="hanh_dong_hang">
+                            <button type="button" class="nut_bieu_tuong_tron" title="Xem chi tiết & lịch sử bảo hành" onclick="xem_chi_tiet_bao_hanh('${thoat_ky_tu_html(w.MaBH)}')">
                                 <i class="fas fa-eye"></i>
                             </button>
-                            <button type="button" class="btn-icon-pill advance" title="Ghi nhận lượt bảo hành" onclick="openWarrantyLogModal('${escapeHtml(w.MaBH)}')">
+                            <button type="button" class="nut_bieu_tuong_tron chuyen_buoc" title="Ghi nhận lượt bảo hành" onclick="mo_hop_thoai_nhat_ky_bao_hanh('${thoat_ky_tu_html(w.MaBH)}')">
                                 <i class="fas fa-wrench"></i>
                             </button>
-                            <button type="button" class="btn-icon-pill" title="Sửa phiếu bảo hành" onclick="editWarranty('${escapeHtml(w.MaBH)}')">
+                            <button type="button" class="nut_bieu_tuong_tron" title="Sửa phiếu bảo hành" onclick="sua_bao_hanh('${thoat_ky_tu_html(w.MaBH)}')">
                                 <i class="fas fa-pen"></i>
                             </button>
-                            <button type="button" class="btn-icon-pill delete" title="Xóa phiếu" onclick="deleteWarranty('${escapeHtml(w.MaBH)}')">
+                            <button type="button" class="nut_bieu_tuong_tron xoa_muc" title="Xóa phiếu" onclick="xoa_bao_hanh('${thoat_ky_tu_html(w.MaBH)}')">
                                 <i class="fas fa-trash"></i>
                             </button>
                         </div>
@@ -379,8 +388,8 @@ function renderWarrantiesTable(keyword) {
         .join("");
 }
 
-function renderComplaintsTable(keyword) {
-    const tbody = document.getElementById("complaintsTableBody");
+function hien_thi_bang_khieu_nai(keyword) {
+    const tbody = document.getElementById("than_bang_khieu_nai");
     if (!tbody) return;
 
     const filtered = DS_KhieuNai.filter(c => {
@@ -403,49 +412,49 @@ function renderComplaintsTable(keyword) {
 
     tbody.innerHTML = filtered
         .map(c => {
-            const statusClass = COMPLAINT_STATUS_CLASS[c.trangThai] || "status-waiting";
-            const priorityClass = PRIORITY_CLASS[c.mucDo] || "priority-medium";
+            const statusClass = COMPLAINT_STATUS_CLASS[c.trangThai] || "trang_thai_cho";
+            const priorityClass = PRIORITY_CLASS[c.mucDo] || "muc_do_trung_binh";
             const nextStatus = NEXT_COMPLAINT_STATUS[c.trangThai];
             const advanceBtn = nextStatus
-                ? `<button type="button" class="btn-icon-pill advance" title="Chuyển sang: ${escapeHtml(nextStatus)}" onclick="advanceComplaintStatus('${escapeHtml(c.maKN)}')">
+                ? `<button type="button" class="nut_bieu_tuong_tron chuyen_buoc" title="Chuyển sang: ${thoat_ky_tu_html(nextStatus)}" onclick="chuyen_buoc_khieu_nai('${thoat_ky_tu_html(c.maKN)}')">
                         <i class="fas fa-arrow-right"></i>
                    </button>`
                 : "";
 
             return `
                 <tr>
-                    <td><strong>${escapeHtml(c.maKN)}</strong></td>
+                    <td><strong>${thoat_ky_tu_html(c.maKN)}</strong></td>
                     <td>
-                        <div class="stack-cell">
-                            <strong>${escapeHtml(c.hoTen)}</strong>
-                            <span class="sub-meta">${escapeHtml(c.sdt)}</span>
+                        <div class="o_xep_chong">
+                            <strong>${thoat_ky_tu_html(c.hoTen)}</strong>
+                            <span class="thong_tin_phu">${thoat_ky_tu_html(c.sdt)}</span>
                         </div>
                     </td>
                     <td>
-                        <div class="stack-cell">
-                            <strong>${escapeHtml(c.maBH || "Không gắn BH")}</strong>
-                            <span class="sub-meta">${escapeHtml(c.bienSo || "-")}</span>
+                        <div class="o_xep_chong">
+                            <strong>${thoat_ky_tu_html(c.maBH || "Không gắn BH")}</strong>
+                            <span class="thong_tin_phu">${thoat_ky_tu_html(c.bienSo || "-")}</span>
                         </div>
                     </td>
                     <td>
-                        <div class="stack-cell">
-                            <strong>${escapeHtml(c.tieuDe)}</strong>
-                            <span class="sub-meta complaint-summary">${escapeHtml(c.noiDung)}</span>
+                        <div class="o_xep_chong">
+                            <strong>${thoat_ky_tu_html(c.tieuDe)}</strong>
+                            <span class="thong_tin_phu tom_tat_khieu_nai">${thoat_ky_tu_html(c.noiDung)}</span>
                         </div>
                     </td>
-                    <td><span class="priority-badge ${priorityClass}">${escapeHtml(c.mucDo)}</span></td>
-                    <td>${escapeHtml(formatDateVN(c.ngayTiepNhan))}</td>
-                    <td><span class="status-badge ${statusClass}">${escapeHtml(c.trangThai)}</span></td>
+                    <td><span class="nhan_muc_do ${priorityClass}">${thoat_ky_tu_html(c.mucDo)}</span></td>
+                    <td>${thoat_ky_tu_html(dinh_dang_ngay_vn(c.ngayTiepNhan))}</td>
+                    <td><span class="nhan_trang_thai ${statusClass}">${thoat_ky_tu_html(c.trangThai)}</span></td>
                     <td>
-                        <div class="row-actions">
-                            <button type="button" class="btn-icon-pill" title="Xem & phản hồi" onclick="viewComplaintDetail('${escapeHtml(c.maKN)}')">
+                        <div class="hanh_dong_hang">
+                            <button type="button" class="nut_bieu_tuong_tron" title="Xem & phản hồi" onclick="xem_chi_tiet_khieu_nai('${thoat_ky_tu_html(c.maKN)}')">
                                 <i class="fas fa-eye"></i>
                             </button>
                             ${advanceBtn}
-                            <button type="button" class="btn-icon-pill" title="Sửa khiếu nại" onclick="editComplaint('${escapeHtml(c.maKN)}')">
+                            <button type="button" class="nut_bieu_tuong_tron" title="Sửa khiếu nại" onclick="sua_khieu_nai('${thoat_ky_tu_html(c.maKN)}')">
                                 <i class="fas fa-pen"></i>
                             </button>
-                            <button type="button" class="btn-icon-pill delete" title="Xóa khiếu nại" onclick="deleteComplaint('${escapeHtml(c.maKN)}')">
+                            <button type="button" class="nut_bieu_tuong_tron xoa_muc" title="Xóa khiếu nại" onclick="xoa_khieu_nai('${thoat_ky_tu_html(c.maKN)}')">
                                 <i class="fas fa-trash"></i>
                             </button>
                         </div>
@@ -459,67 +468,67 @@ function renderComplaintsTable(keyword) {
 /* =========================================
    MODALS BẢO HÀNH
 ========================================= */
-function openWarrantyModal(warranty = null) {
+function mo_hop_thoai_bao_hanh(warranty = null) {
     const todayIso = new Date().toISOString().split("T")[0];
-    document.getElementById("warrantyModalTitle").textContent = warranty
+    document.getElementById("tieu_de_hop_thoai_bao_hanh").textContent = warranty
         ? `Cập nhật phiếu ${warranty.MaBH}`
         : "Cấp phiếu bảo hành mới";
-    document.getElementById("editingMaBH").value = warranty ? warranty.MaBH : "";
-    const maInput = document.getElementById("bhMaBH");
+    document.getElementById("dang_sua_ma_bh").value = warranty ? warranty.MaBH : "";
+    const maInput = document.getElementById("bh_ma_bh");
     maInput.value = warranty ? warranty.MaBH : `BH-${Math.floor(1000 + Math.random() * 9000)}`;
     maInput.readOnly = Boolean(warranty);
 
-    document.getElementById("bhMaHD").value = warranty ? warranty.MaHD_DV : "";
-    document.getElementById("bhTenKH").value = warranty ? warranty.TenKH || "" : "";
-    document.getElementById("bhSdt").value = warranty ? warranty.Sdt : "";
-    document.getElementById("bhLoaiBH").value = warranty ? warranty.LoaiBH : "";
-    document.getElementById("bhNgayKichHoat").value = warranty ? toIsoDateInput(warranty.NgayKichHoat) : todayIso;
-    document.getElementById("bhNgayHetHan").value = warranty ? toIsoDateInput(warranty.NgayHetHan) : "";
-    document.getElementById("bhTrangThai").value = warranty ? warranty.TrangThai : "Đang hiệu lực";
+    document.getElementById("bh_ma_hoa_don").value = warranty ? warranty.MaHD_DV : "";
+    document.getElementById("bh_ten_khach_hang").value = warranty ? warranty.TenKH || "" : "";
+    document.getElementById("bh_so_dien_thoai").value = warranty ? warranty.Sdt : "";
+    document.getElementById("bh_loai_bao_hanh").value = warranty ? warranty.LoaiBH : "";
+    document.getElementById("bh_ngay_kich_hoat").value = warranty ? chuyen_ngay_iso(warranty.NgayKichHoat) : todayIso;
+    document.getElementById("bh_ngay_het_han").value = warranty ? chuyen_ngay_iso(warranty.NgayHetHan) : "";
+    document.getElementById("bh_trang_thai").value = warranty ? warranty.TrangThai : "Đang hiệu lực";
 
-    document.getElementById("warrantyModal")?.classList.add("open");
+    document.getElementById("hop_thoai_bao_hanh")?.classList.add("dang_mo");
 }
 
-function closeWarrantyModal() {
-    document.getElementById("warrantyModal")?.classList.remove("open");
+function dong_hop_thoai_bao_hanh() {
+    document.getElementById("hop_thoai_bao_hanh")?.classList.remove("dang_mo");
 }
 
-window.openWarrantyLogModal = function (maBH) {
+window.mo_hop_thoai_nhat_ky_bao_hanh = function (maBH) {
     const warranty = DS_BaoHanh.find(w => w.MaBH === maBH);
     if (!warranty) return;
 
     const todayIso = new Date().toISOString().split("T")[0];
-    document.getElementById("logTargetMaBH").value = warranty.MaBH;
-    document.getElementById("logMaBHDisplay").value = `${warranty.MaBH} (${warranty.Sdt})`;
-    document.getElementById("logNgaySuDung").value = todayIso;
-    document.getElementById("logChiTietLoi").value = "";
+    document.getElementById("nhat_ky_ma_bh_muc_tieu").value = warranty.MaBH;
+    document.getElementById("nhat_ky_ma_bh_hien_thi").value = `${warranty.MaBH} (${warranty.Sdt})`;
+    document.getElementById("nhat_ky_ngay_su_dung").value = todayIso;
+    document.getElementById("nhat_ky_chi_tiet_loi").value = "";
 
-    const select = document.getElementById("logMaCTDV");
+    const select = document.getElementById("nhat_ky_ma_dich_vu");
     if (select) {
         select.innerHTML = DS_DichVu
-            .map(s => `<option value="${escapeHtml(s.maDV)}">${escapeHtml(s.maDV)} - ${escapeHtml(s.tenDV)}</option>`)
+            .map(s => `<option value="${thoat_ky_tu_html(s.maDV)}">${thoat_ky_tu_html(s.maDV)} - ${thoat_ky_tu_html(s.tenDV)}</option>`)
             .join("");
     }
 
-    document.getElementById("warrantyLogModal")?.classList.add("open");
+    document.getElementById("hop_thoai_nhat_ky_bao_hanh")?.classList.add("dang_mo");
 };
 
-function closeWarrantyLogModal() {
-    document.getElementById("warrantyLogModal")?.classList.remove("open");
+function dong_hop_thoai_nhat_ky_bao_hanh() {
+    document.getElementById("hop_thoai_nhat_ky_bao_hanh")?.classList.remove("dang_mo");
 }
 
-window.viewWarrantyDetail = function (maBH) {
+window.xem_chi_tiet_bao_hanh = function (maBH) {
     const w = DS_BaoHanh.find(item => item.MaBH === maBH);
     if (!w) return;
 
     currentDetailMaBH = w.MaBH;
-    const statusClass = WARRANTY_STATUS_CLASS[w.TrangThai] || "status-expired";
+    const statusClass = WARRANTY_STATUS_CLASS[w.TrangThai] || "trang_thai_het_han";
     const historyList = Array.isArray(w.ChiTietBaoHanh) ? w.ChiTietBaoHanh : [];
 
     const historyHtml = historyList.length > 0
         ? `
-            <div class="table-responsive">
-                <table class="admin-table">
+            <div class="khung_bang_cuon">
+                <table class="bang_qt">
                     <thead>
                         <tr>
                             <th>Lần</th>
@@ -532,11 +541,11 @@ window.viewWarrantyDetail = function (maBH) {
                     <tbody>
                         ${historyList.map(ct => `
                             <tr>
-                                <td><strong>Lần ${escapeHtml(ct.LanSuDung)}</strong></td>
-                                <td>${escapeHtml(ct.MaCTBH)}</td>
-                                <td>${escapeHtml(getServiceLabel(ct.MaCTDV))}</td>
-                                <td>${escapeHtml(formatDateVN(ct.NgaySuDung))}</td>
-                                <td>${escapeHtml(ct.ChiTietLoi)}</td>
+                                <td><strong>Lần ${thoat_ky_tu_html(ct.LanSuDung)}</strong></td>
+                                <td>${thoat_ky_tu_html(ct.MaCTBH)}</td>
+                                <td>${thoat_ky_tu_html(lay_ten_dich_vu_theo_ma(ct.MaCTDV))}</td>
+                                <td>${thoat_ky_tu_html(dinh_dang_ngay_vn(ct.NgaySuDung))}</td>
+                                <td>${thoat_ky_tu_html(ct.ChiTietLoi)}</td>
                             </tr>
                         `).join("")}
                     </tbody>
@@ -545,131 +554,131 @@ window.viewWarrantyDetail = function (maBH) {
         `
         : `<p style="color:#666;font-style:italic;padding:12px 16px;background:#fafafa;border-radius:16px;">Chưa phát sinh lượt bảo hành nào cho phiếu này.</p>`;
 
-    document.getElementById("warrantyDetailTitle").textContent = `Chi tiết bảo hành ${w.MaBH}`;
-    document.getElementById("warrantyDetailBody").innerHTML = `
-        <div class="detail-grid">
-            <div class="detail-item">
-                <span class="detail-label">Khách hàng &amp; SĐT</span>
-                <span class="detail-value">${escapeHtml(w.TenKH || "Khách hàng")} - ${escapeHtml(w.Sdt)}</span>
+    document.getElementById("tieu_de_chi_tiet_bao_hanh").textContent = `Chi tiết bảo hành ${w.MaBH}`;
+    document.getElementById("noi_dung_chi_tiet_bao_hanh").innerHTML = `
+        <div class="luoi_chi_tiet">
+            <div class="muc_chi_tiet">
+                <span class="nhan_chi_tiet">Khách hàng &amp; SĐT</span>
+                <span class="gia_tri_chi_tiet">${thoat_ky_tu_html(w.TenKH || "Khách hàng")} - ${thoat_ky_tu_html(w.Sdt)}</span>
             </div>
-            <div class="detail-item">
-                <span class="detail-label">Mã hóa đơn gốc</span>
-                <span class="detail-value">${escapeHtml(w.MaHD_DV)}</span>
+            <div class="muc_chi_tiet">
+                <span class="nhan_chi_tiet">Mã hóa đơn gốc</span>
+                <span class="gia_tri_chi_tiet">${thoat_ky_tu_html(w.MaHD_DV)}</span>
             </div>
-            <div class="detail-item">
-                <span class="detail-label">Gói bảo hành</span>
-                <span class="detail-value">${escapeHtml(w.LoaiBH)}</span>
+            <div class="muc_chi_tiet">
+                <span class="nhan_chi_tiet">Gói bảo hành</span>
+                <span class="gia_tri_chi_tiet">${thoat_ky_tu_html(w.LoaiBH)}</span>
             </div>
-            <div class="detail-item">
-                <span class="detail-label">Thời hạn &amp; Trạng thái</span>
+            <div class="muc_chi_tiet">
+                <span class="nhan_chi_tiet">Thời hạn &amp; Trạng thái</span>
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                    <span class="detail-value">${escapeHtml(formatDateVN(w.NgayKichHoat))} - ${escapeHtml(formatDateVN(w.NgayHetHan))}</span>
-                    <span class="status-badge ${statusClass}">${escapeHtml(w.TrangThai)}</span>
+                    <span class="gia_tri_chi_tiet">${thoat_ky_tu_html(dinh_dang_ngay_vn(w.NgayKichHoat))} - ${thoat_ky_tu_html(dinh_dang_ngay_vn(w.NgayHetHan))}</span>
+                    <span class="nhan_trang_thai ${statusClass}">${thoat_ky_tu_html(w.TrangThai)}</span>
                 </div>
             </div>
         </div>
-        <div class="history-box">
+        <div class="hop_lich_su">
             <h4>Lịch sử chăm sóc &amp; xử lý bảo hành (${historyList.length} lần)</h4>
             ${historyHtml}
         </div>
     `;
 
-    document.getElementById("warrantyDetailModal")?.classList.add("open");
+    document.getElementById("hop_thoai_chi_tiet_bao_hanh")?.classList.add("dang_mo");
 };
 
-function closeWarrantyDetailModal() {
-    document.getElementById("warrantyDetailModal")?.classList.remove("open");
+function dong_hop_thoai_chi_tiet_bao_hanh() {
+    document.getElementById("hop_thoai_chi_tiet_bao_hanh")?.classList.remove("dang_mo");
 }
 
-window.editWarranty = function (maBH) {
+window.sua_bao_hanh = function (maBH) {
     const found = DS_BaoHanh.find(w => w.MaBH === maBH);
-    if (found) openWarrantyModal(found);
+    if (found) mo_hop_thoai_bao_hanh(found);
 };
 
-window.deleteWarranty = function (maBH) {
+window.xoa_bao_hanh = function (maBH) {
     if (!confirm(`Xóa phiếu bảo hành ${maBH}?`)) return;
     DS_BaoHanh = DS_BaoHanh.filter(w => w.MaBH !== maBH);
-    saveWarranties();
-    renderAllTables();
+    luu_du_lieu_bao_hanh();
+    hien_thi_tat_ca_bang();
 };
 
 /* =========================================
    MODALS KHIẾU NẠI
 ========================================= */
-function openComplaintModal(complaint = null) {
-    document.getElementById("complaintModalTitle").textContent = complaint
+function mo_hop_thoai_khieu_nai(complaint = null) {
+    document.getElementById("tieu_de_hop_thoai_khieu_nai").textContent = complaint
         ? `Cập nhật khiếu nại ${complaint.maKN}`
         : "Tiếp nhận khiếu nại mới";
-    document.getElementById("editingMaKN").value = complaint ? complaint.maKN : "";
-    document.getElementById("knHoTen").value = complaint ? complaint.hoTen : "";
-    document.getElementById("knSdt").value = complaint ? complaint.sdt : "";
-    document.getElementById("knMaBH").value = complaint ? complaint.maBH || "" : "";
-    document.getElementById("knBienSo").value = complaint ? complaint.bienSo || "" : "";
-    document.getElementById("knTieuDe").value = complaint ? complaint.tieuDe : "";
-    document.getElementById("knMucDo").value = complaint ? complaint.mucDo : "Trung bình";
-    document.getElementById("knTrangThai").value = complaint ? complaint.trangThai : "Chờ xử lý";
-    document.getElementById("knNoiDung").value = complaint ? complaint.noiDung : "";
-    document.getElementById("knHuongXuLy").value = complaint ? complaint.huongXuLy || "" : "";
+    document.getElementById("dang_sua_ma_kn").value = complaint ? complaint.maKN : "";
+    document.getElementById("kn_ho_ten").value = complaint ? complaint.hoTen : "";
+    document.getElementById("kn_so_dien_thoai").value = complaint ? complaint.sdt : "";
+    document.getElementById("kn_ma_bao_hanh").value = complaint ? complaint.maBH || "" : "";
+    document.getElementById("kn_bien_so_xe").value = complaint ? complaint.bienSo || "" : "";
+    document.getElementById("kn_tieu_de").value = complaint ? complaint.tieuDe : "";
+    document.getElementById("kn_muc_do").value = complaint ? complaint.mucDo : "Trung bình";
+    document.getElementById("kn_trang_thai").value = complaint ? complaint.trangThai : "Chờ xử lý";
+    document.getElementById("kn_noi_dung").value = complaint ? complaint.noiDung : "";
+    document.getElementById("kn_huong_xu_ly").value = complaint ? complaint.huongXuLy || "" : "";
 
-    document.getElementById("complaintModal")?.classList.add("open");
+    document.getElementById("hop_thoai_khieu_nai")?.classList.add("dang_mo");
 }
 
-function closeComplaintModal() {
-    document.getElementById("complaintModal")?.classList.remove("open");
+function dong_hop_thoai_khieu_nai() {
+    document.getElementById("hop_thoai_khieu_nai")?.classList.remove("dang_mo");
 }
 
-function closeComplaintDetailModal() {
-    document.getElementById("complaintDetailModal")?.classList.remove("open");
+function dong_hop_thoai_chi_tiet_khieu_nai() {
+    document.getElementById("hop_thoai_chi_tiet_khieu_nai")?.classList.remove("dang_mo");
 }
 
-window.viewComplaintDetail = function (maKN) {
+window.xem_chi_tiet_khieu_nai = function (maKN) {
     const item = DS_KhieuNai.find(c => c.maKN === maKN);
     if (!item) return;
 
-    const statusClass = COMPLAINT_STATUS_CLASS[item.trangThai] || "status-waiting";
-    const priorityClass = PRIORITY_CLASS[item.mucDo] || "priority-medium";
+    const statusClass = COMPLAINT_STATUS_CLASS[item.trangThai] || "trang_thai_cho";
+    const priorityClass = PRIORITY_CLASS[item.mucDo] || "muc_do_trung_binh";
     const statuses = ["Chờ xử lý", "Đang xử lý", "Đã giải quyết"];
 
-    document.getElementById("complaintDetailTitle").textContent = `Chi tiết khiếu nại ${item.maKN}`;
-    document.getElementById("complaintDetailBody").innerHTML = `
-        <div class="detail-grid">
-            <div class="detail-item">
-                <span class="detail-label">Khách hàng &amp; SĐT</span>
-                <span class="detail-value">${escapeHtml(item.hoTen)} - ${escapeHtml(item.sdt)}</span>
+    document.getElementById("tieu_de_chi_tiet_khieu_nai").textContent = `Chi tiết khiếu nại ${item.maKN}`;
+    document.getElementById("noi_dung_chi_tiet_khieu_nai").innerHTML = `
+        <div class="luoi_chi_tiet">
+            <div class="muc_chi_tiet">
+                <span class="nhan_chi_tiet">Khách hàng &amp; SĐT</span>
+                <span class="gia_tri_chi_tiet">${thoat_ky_tu_html(item.hoTen)} - ${thoat_ky_tu_html(item.sdt)}</span>
             </div>
-            <div class="detail-item">
-                <span class="detail-label">Mã BH / Biển số xe</span>
-                <span class="detail-value">${escapeHtml(item.maBH || "Không gắn BH")} / ${escapeHtml(item.bienSo || "-")}</span>
+            <div class="muc_chi_tiet">
+                <span class="nhan_chi_tiet">Mã BH / Biển số xe</span>
+                <span class="gia_tri_chi_tiet">${thoat_ky_tu_html(item.maBH || "Không gắn BH")} / ${thoat_ky_tu_html(item.bienSo || "-")}</span>
             </div>
-            <div class="detail-item">
-                <span class="detail-label">Mức độ &amp; Ngày tiếp nhận</span>
+            <div class="muc_chi_tiet">
+                <span class="nhan_chi_tiet">Mức độ &amp; Ngày tiếp nhận</span>
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                    <span class="priority-badge ${priorityClass}">${escapeHtml(item.mucDo)}</span>
-                    <span class="detail-value">${escapeHtml(formatDateVN(item.ngayTiepNhan))}</span>
+                    <span class="nhan_muc_do ${priorityClass}">${thoat_ky_tu_html(item.mucDo)}</span>
+                    <span class="gia_tri_chi_tiet">${thoat_ky_tu_html(dinh_dang_ngay_vn(item.ngayTiepNhan))}</span>
                 </div>
             </div>
-            <div class="detail-item">
-                <span class="detail-label">Trạng thái hiện tại</span>
-                <div><span class="status-badge ${statusClass}">${escapeHtml(item.trangThai)}</span></div>
+            <div class="muc_chi_tiet">
+                <span class="nhan_chi_tiet">Trạng thái hiện tại</span>
+                <div><span class="nhan_trang_thai ${statusClass}">${thoat_ky_tu_html(item.trangThai)}</span></div>
             </div>
-            <div class="detail-item full">
-                <span class="detail-label">Tiêu đề &amp; Nội dung phản ánh</span>
-                <span class="detail-value" style="display:block;margin-bottom:4px;">${escapeHtml(item.tieuDe)}</span>
-                <span style="font-size:14px;color:#444;">${escapeHtml(item.noiDung)}</span>
+            <div class="muc_chi_tiet rong_toan_bo">
+                <span class="nhan_chi_tiet">Tiêu đề &amp; Nội dung phản ánh</span>
+                <span class="gia_tri_chi_tiet" style="display:block;margin-bottom:4px;">${thoat_ky_tu_html(item.tieuDe)}</span>
+                <span style="font-size:14px;color:#444;">${thoat_ky_tu_html(item.noiDung)}</span>
             </div>
-            <div class="detail-item full">
-                <span class="detail-label">Phương án xử lý / Phản hồi CSKH</span>
-                <div class="resolution-row">
-                    <input type="text" id="quickResolutionInput" value="${escapeHtml(item.huongXuLy || "")}" placeholder="Nhập phương án xử lý hoặc kết quả phản hồi...">
-                    <button type="button" class="btn-admin-primary" onclick="saveComplaintResolution('${escapeHtml(item.maKN)}')">Lưu phản hồi</button>
+            <div class="muc_chi_tiet rong_toan_bo">
+                <span class="nhan_chi_tiet">Phương án xử lý / Phản hồi CSKH</span>
+                <div class="hang_huong_xu_ly">
+                    <input type="text" id="o_nhap_huong_xu_ly_nhanh" value="${thoat_ky_tu_html(item.huongXuLy || "")}" placeholder="Nhập phương án xử lý hoặc kết quả phản hồi...">
+                    <button type="button" class="nut_chinh_qt" onclick="luu_huong_xu_ly_khieu_nai('${thoat_ky_tu_html(item.maKN)}')">Lưu phản hồi</button>
                 </div>
             </div>
-            <div class="detail-item full">
-                <span class="detail-label">Cập nhật nhanh trạng thái</span>
-                <div class="status-quick-actions">
+            <div class="muc_chi_tiet rong_toan_bo">
+                <span class="nhan_chi_tiet">Cập nhật nhanh trạng thái</span>
+                <div class="nut_doi_trang_thai_nhanh">
                     ${statuses.map(st => `
-                        <button type="button" class="filter-pill ${item.trangThai === st ? "active" : ""}" onclick="setComplaintStatus('${escapeHtml(item.maKN)}', '${escapeHtml(st)}')">
-                            ${escapeHtml(st)}
+                        <button type="button" class="nut_loc ${item.trangThai === st ? "dang_chon" : ""}" onclick="dat_trang_thai_khieu_nai('${thoat_ky_tu_html(item.maKN)}', '${thoat_ky_tu_html(st)}')">
+                            ${thoat_ky_tu_html(st)}
                         </button>
                     `).join("")}
                 </div>
@@ -677,61 +686,64 @@ window.viewComplaintDetail = function (maKN) {
         </div>
     `;
 
-    document.getElementById("complaintDetailModal")?.classList.add("open");
+    document.getElementById("hop_thoai_chi_tiet_khieu_nai")?.classList.add("dang_mo");
 };
 
-window.saveComplaintResolution = function (maKN) {
+window.luu_huong_xu_ly_khieu_nai = function (maKN) {
     const found = DS_KhieuNai.find(c => c.maKN === maKN);
     if (!found) return;
 
-    const input = document.getElementById("quickResolutionInput");
+    const input = document.getElementById("o_nhap_huong_xu_ly_nhanh");
     found.huongXuLy = (input?.value || "").trim();
-    saveComplaints();
-    renderAllTables();
-    window.viewComplaintDetail(maKN);
+    luu_du_lieu_khieu_nai();
+    hien_thi_tat_ca_bang();
+    window.xem_chi_tiet_khieu_nai(maKN);
 };
 
-window.setComplaintStatus = function (maKN, newStatus) {
+window.dat_trang_thai_khieu_nai = function (maKN, newStatus) {
     const found = DS_KhieuNai.find(c => c.maKN === maKN);
     if (!found) return;
 
     found.trangThai = newStatus;
-    saveComplaints();
-    renderAllTables();
-    window.viewComplaintDetail(maKN);
+    luu_du_lieu_khieu_nai();
+    hien_thi_tat_ca_bang();
+    window.xem_chi_tiet_khieu_nai(maKN);
 };
 
-window.advanceComplaintStatus = function (maKN) {
+window.chuyen_buoc_khieu_nai = function (maKN) {
     const found = DS_KhieuNai.find(c => c.maKN === maKN);
     if (!found) return;
     const nextStatus = NEXT_COMPLAINT_STATUS[found.trangThai];
     if (!nextStatus) return;
 
     found.trangThai = nextStatus;
-    saveComplaints();
-    renderAllTables();
+    luu_du_lieu_khieu_nai();
+    hien_thi_tat_ca_bang();
 };
 
-window.editComplaint = function (maKN) {
+window.sua_khieu_nai = function (maKN) {
     const found = DS_KhieuNai.find(c => c.maKN === maKN);
-    if (found) openComplaintModal(found);
+    if (found) mo_hop_thoai_khieu_nai(found);
 };
 
-window.deleteComplaint = function (maKN) {
+window.xoa_khieu_nai = function (maKN) {
     if (!confirm(`Xóa khiếu nại ${maKN}?`)) return;
     DS_KhieuNai = DS_KhieuNai.filter(c => c.maKN !== maKN);
-    saveComplaints();
-    renderAllTables();
+    luu_du_lieu_khieu_nai();
+    hien_thi_tat_ca_bang();
 };
 
 /* =========================================
    HEADER QUẢN TRỊ & KHỞI TẠO
 ========================================= */
-function initAdminHeader() {
-    const placeholder = document.getElementById("header");
-    const adminMain = document.getElementById("adminMain");
-    const sidebar = document.getElementById("adminSidebar");
-    const topbar = placeholder?.querySelector(".admin-topbar");
+// =========================================
+// ADMIN LAYOUT (SIDEBAR & TOPBAR)
+// =========================================
+function khoi_tao_dau_trang_qt() {
+    const placeholder = document.getElementById("vung_dau_trang");
+    const adminMain = document.getElementById("khung_chinh_qt");
+    const sidebar = document.getElementById("thanh_ben_qt");
+    const topbar = placeholder?.querySelector(".thanh_tren_qt");
 
     if (placeholder && adminMain && topbar) {
         adminMain.insertBefore(topbar, adminMain.firstChild);
@@ -739,19 +751,19 @@ function initAdminHeader() {
     }
 
     const currentPage = window.location.pathname.split("/").pop() || "QL_ChamSocKhachHangvaKhieuNai.html";
-    document.querySelectorAll(".sidebar-nav .nav-item[data-page]").forEach(link => {
-        link.classList.toggle("active", link.dataset.page === currentPage);
+    document.querySelectorAll(".dieu_huong_thanh_ben .muc_dieu_huong[data-page]").forEach(link => {
+        link.classList.toggle("dang_chon", link.dataset.page === currentPage);
     });
 
-    const openSidebarBtn = document.getElementById("openSidebarBtn");
-    const closeSidebarBtn = document.getElementById("closeSidebarBtn");
-    const logoutBtn = document.getElementById("logoutBtn");
-    const searchInput = document.getElementById("dashboardSearch");
-    const adminNameDisplay = document.getElementById("adminNameDisplay");
+    const openSidebarBtn = document.getElementById("nut_mo_thanh_ben");
+    const closeSidebarBtn = document.getElementById("nut_dong_thanh_ben");
+    const logoutBtn = document.getElementById("nut_dang_xuat");
+    const searchInput = document.getElementById("o_tim_kiem_tong_quan");
+    const adminNameDisplay = document.getElementById("ten_hien_thi_qt");
 
     if (searchInput) {
         searchInput.placeholder = "Tìm mã BH, mã KN, khách hàng, SĐT, biển số...";
-        searchInput.addEventListener("input", renderAllTables);
+        searchInput.addEventListener("input", hien_thi_tat_ca_bang);
     }
 
     const savedAdmin = localStorage.getItem("adminUsername");
@@ -761,11 +773,11 @@ function initAdminHeader() {
 
     openSidebarBtn?.addEventListener("click", (e) => {
         e.stopPropagation();
-        document.getElementById("adminSidebar")?.classList.add("open");
+        document.getElementById("thanh_ben_qt")?.classList.add("dang_mo");
     });
 
     closeSidebarBtn?.addEventListener("click", () => {
-        document.getElementById("adminSidebar")?.classList.remove("open");
+        document.getElementById("thanh_ben_qt")?.classList.remove("dang_mo");
     });
 
     logoutBtn?.addEventListener("click", () => {
@@ -775,10 +787,10 @@ function initAdminHeader() {
     });
 }
 
-function loadAdminHeader() {
-    const placeholder = document.getElementById("header");
+function tai_dau_trang_qt() {
+    const placeholder = document.getElementById("vung_dau_trang");
     if (!placeholder) {
-        initAdminHeader();
+        khoi_tao_dau_trang_qt();
         return Promise.resolve();
     }
 
@@ -789,52 +801,55 @@ function loadAdminHeader() {
         })
         .then(html => {
             placeholder.innerHTML = html;
-            initAdminHeader();
+            khoi_tao_dau_trang_qt();
         })
         .catch(err => {
             console.error("Lỗi tải header quản trị:", err);
-            initAdminHeader();
+            khoi_tao_dau_trang_qt();
         });
 }
 
+// =========================================
+// INITIALIZATION
+// =========================================
 document.addEventListener("DOMContentLoaded", () => {
-    checkAdminAuth();
-    initComplaintsData();
-    Promise.all([initWarrantiesData(), loadServicesCatalog()]).then(() => {
-        renderAllTables();
+    kiem_tra_dang_nhap_qt();
+    khoi_tao_du_lieu_khieu_nai();
+    Promise.all([khoi_tao_du_lieu_bao_hanh(), tai_danh_muc_dich_vu()]).then(() => {
+        hien_thi_tat_ca_bang();
     });
-    loadAdminHeader();
+    tai_dau_trang_qt();
 
     // Sự kiện nút mở / đóng các modal
-    document.getElementById("openAddWarrantyBtn")?.addEventListener("click", () => openWarrantyModal());
-    document.getElementById("closeWarrantyModal")?.addEventListener("click", closeWarrantyModal);
-    document.getElementById("cancelWarrantyModal")?.addEventListener("click", closeWarrantyModal);
+    document.getElementById("nut_mo_them_bao_hanh")?.addEventListener("click", () => mo_hop_thoai_bao_hanh());
+    document.getElementById("nut_dong_hop_thoai_bao_hanh")?.addEventListener("click", dong_hop_thoai_bao_hanh);
+    document.getElementById("nut_huy_hop_thoai_bao_hanh")?.addEventListener("click", dong_hop_thoai_bao_hanh);
 
-    document.getElementById("closeWarrantyLogModal")?.addEventListener("click", closeWarrantyLogModal);
-    document.getElementById("cancelWarrantyLogModal")?.addEventListener("click", closeWarrantyLogModal);
+    document.getElementById("nut_dong_nhat_ky_bao_hanh")?.addEventListener("click", dong_hop_thoai_nhat_ky_bao_hanh);
+    document.getElementById("nut_huy_nhat_ky_bao_hanh")?.addEventListener("click", dong_hop_thoai_nhat_ky_bao_hanh);
 
-    document.getElementById("closeWarrantyDetailModal")?.addEventListener("click", closeWarrantyDetailModal);
-    document.getElementById("closeWarrantyDetailFooter")?.addEventListener("click", closeWarrantyDetailModal);
-    document.getElementById("addLogFromDetailBtn")?.addEventListener("click", () => {
+    document.getElementById("nut_dong_chi_tiet_bao_hanh")?.addEventListener("click", dong_hop_thoai_chi_tiet_bao_hanh);
+    document.getElementById("nut_dong_chan_chi_tiet_bh")?.addEventListener("click", dong_hop_thoai_chi_tiet_bao_hanh);
+    document.getElementById("nut_them_nhat_ky_tu_chi_tiet")?.addEventListener("click", () => {
         const target = currentDetailMaBH;
-        closeWarrantyDetailModal();
-        if (target) window.openWarrantyLogModal(target);
+        dong_hop_thoai_chi_tiet_bao_hanh();
+        if (target) window.mo_hop_thoai_nhat_ky_bao_hanh(target);
     });
 
-    document.getElementById("openAddComplaintBtn")?.addEventListener("click", () => openComplaintModal());
-    document.getElementById("closeComplaintModal")?.addEventListener("click", closeComplaintModal);
-    document.getElementById("cancelComplaintModal")?.addEventListener("click", closeComplaintModal);
+    document.getElementById("nut_mo_them_khieu_nai")?.addEventListener("click", () => mo_hop_thoai_khieu_nai());
+    document.getElementById("nut_dong_hop_thoai_khieu_nai")?.addEventListener("click", dong_hop_thoai_khieu_nai);
+    document.getElementById("nut_huy_hop_thoai_khieu_nai")?.addEventListener("click", dong_hop_thoai_khieu_nai);
 
-    document.getElementById("closeComplaintDetailModal")?.addEventListener("click", closeComplaintDetailModal);
-    document.getElementById("closeComplaintDetailFooter")?.addEventListener("click", closeComplaintDetailModal);
+    document.getElementById("nut_dong_chi_tiet_khieu_nai")?.addEventListener("click", dong_hop_thoai_chi_tiet_khieu_nai);
+    document.getElementById("nut_dong_chan_chi_tiet_kn")?.addEventListener("click", dong_hop_thoai_chi_tiet_khieu_nai);
 
     // Đóng modal khi bấm ra nền tối
     [
-        ["warrantyModal", closeWarrantyModal],
-        ["warrantyLogModal", closeWarrantyLogModal],
-        ["warrantyDetailModal", closeWarrantyDetailModal],
-        ["complaintModal", closeComplaintModal],
-        ["complaintDetailModal", closeComplaintDetailModal]
+        ["warrantyModal", dong_hop_thoai_bao_hanh],
+        ["warrantyLogModal", dong_hop_thoai_nhat_ky_bao_hanh],
+        ["warrantyDetailModal", dong_hop_thoai_chi_tiet_bao_hanh],
+        ["complaintModal", dong_hop_thoai_khieu_nai],
+        ["complaintDetailModal", dong_hop_thoai_chi_tiet_khieu_nai]
     ].forEach(([id, closeFn]) => {
         document.getElementById(id)?.addEventListener("click", (e) => {
             if (e.target.id === id) closeFn();
@@ -849,37 +864,37 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // Bộ lọc trạng thái bảo hành
-    document.querySelectorAll("#warrantyStatusFilter .filter-pill").forEach(btn => {
+    document.querySelectorAll("#loc_trang_thai_bao_hanh .nut_loc").forEach(btn => {
         btn.addEventListener("click", () => {
-            document.querySelectorAll("#warrantyStatusFilter .filter-pill").forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
+            document.querySelectorAll("#loc_trang_thai_bao_hanh .nut_loc").forEach(b => b.classList.remove("dang_chon"));
+            btn.classList.add("dang_chon");
             currentWarrantyStatus = btn.dataset.status || "all";
-            renderAllTables();
+            hien_thi_tat_ca_bang();
         });
     });
 
     // Bộ lọc trạng thái khiếu nại
-    document.querySelectorAll("#complaintStatusFilter .filter-pill").forEach(btn => {
+    document.querySelectorAll("#loc_trang_thai_khieu_nai .nut_loc").forEach(btn => {
         btn.addEventListener("click", () => {
-            document.querySelectorAll("#complaintStatusFilter .filter-pill").forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
+            document.querySelectorAll("#loc_trang_thai_khieu_nai .nut_loc").forEach(b => b.classList.remove("dang_chon"));
+            btn.classList.add("dang_chon");
             currentComplaintStatus = btn.dataset.status || "all";
-            renderAllTables();
+            hien_thi_tat_ca_bang();
         });
     });
 
     // Lưu phiếu bảo hành
-    document.getElementById("warrantyForm")?.addEventListener("submit", (e) => {
+    document.getElementById("bieu_mau_bao_hanh")?.addEventListener("submit", (e) => {
         e.preventDefault();
-        const sdt = document.getElementById("bhSdt").value.trim();
+        const sdt = document.getElementById("bh_so_dien_thoai").value.trim();
         if (!/^0\d{9,10}$/.test(sdt)) {
             alert("Số điện thoại cần bắt đầu bằng 0 và gồm 10 - 11 chữ số.");
-            document.getElementById("bhSdt").focus();
+            document.getElementById("bh_so_dien_thoai").focus();
             return;
         }
 
-        const maBH = document.getElementById("bhMaBH").value.trim().toUpperCase();
-        const editingMaBH = document.getElementById("editingMaBH").value;
+        const maBH = document.getElementById("bh_ma_bh").value.trim().toUpperCase();
+        const editingMaBH = document.getElementById("dang_sua_ma_bh").value;
 
         if (!editingMaBH && DS_BaoHanh.some(w => w.MaBH === maBH)) {
             alert(`Mã bảo hành ${maBH} đã tồn tại.`);
@@ -889,13 +904,13 @@ document.addEventListener("DOMContentLoaded", () => {
         const existing = DS_BaoHanh.find(w => w.MaBH === editingMaBH);
         const payload = {
             MaBH: maBH,
-            MaHD_DV: document.getElementById("bhMaHD").value.trim().toUpperCase(),
-            TenKH: document.getElementById("bhTenKH").value.trim() || "Khách hàng AutoGara",
+            MaHD_DV: document.getElementById("bh_ma_hoa_don").value.trim().toUpperCase(),
+            TenKH: document.getElementById("bh_ten_khach_hang").value.trim() || "Khách hàng AutoGara",
             Sdt: sdt,
-            LoaiBH: document.getElementById("bhLoaiBH").value.trim(),
-            NgayKichHoat: `${document.getElementById("bhNgayKichHoat").value}T09:00:00`,
-            NgayHetHan: `${document.getElementById("bhNgayHetHan").value}T09:00:00`,
-            TrangThai: document.getElementById("bhTrangThai").value,
+            LoaiBH: document.getElementById("bh_loai_bao_hanh").value.trim(),
+            NgayKichHoat: `${document.getElementById("bh_ngay_kich_hoat").value}T09:00:00`,
+            NgayHetHan: `${document.getElementById("bh_ngay_het_han").value}T09:00:00`,
+            TrangThai: document.getElementById("bh_trang_thai").value,
             ChiTietBaoHanh: existing?.ChiTietBaoHanh || []
         };
 
@@ -905,15 +920,15 @@ document.addEventListener("DOMContentLoaded", () => {
             DS_BaoHanh.unshift(payload);
         }
 
-        saveWarranties();
-        renderAllTables();
-        closeWarrantyModal();
+        luu_du_lieu_bao_hanh();
+        hien_thi_tat_ca_bang();
+        dong_hop_thoai_bao_hanh();
     });
 
     // Ghi nhận lượt bảo hành mới
-    document.getElementById("warrantyLogForm")?.addEventListener("submit", (e) => {
+    document.getElementById("bieu_mau_nhat_ky_bao_hanh")?.addEventListener("submit", (e) => {
         e.preventDefault();
-        const maBH = document.getElementById("logTargetMaBH").value;
+        const maBH = document.getElementById("nhat_ky_ma_bh_muc_tieu").value;
         const warranty = DS_BaoHanh.find(w => w.MaBH === maBH);
         if (!warranty) return;
 
@@ -926,43 +941,43 @@ document.addEventListener("DOMContentLoaded", () => {
         warranty.ChiTietBaoHanh.push({
             MaCTBH: `CT-${suffix}-${nextUse}`,
             MaBH: warranty.MaBH,
-            MaCTDV: document.getElementById("logMaCTDV").value,
-            NgaySuDung: `${document.getElementById("logNgaySuDung").value}T10:00:00`,
+            MaCTDV: document.getElementById("nhat_ky_ma_dich_vu").value,
+            NgaySuDung: `${document.getElementById("nhat_ky_ngay_su_dung").value}T10:00:00`,
             LanSuDung: nextUse,
-            ChiTietLoi: document.getElementById("logChiTietLoi").value.trim()
+            ChiTietLoi: document.getElementById("nhat_ky_chi_tiet_loi").value.trim()
         });
 
-        saveWarranties();
-        renderAllTables();
-        closeWarrantyLogModal();
+        luu_du_lieu_bao_hanh();
+        hien_thi_tat_ca_bang();
+        dong_hop_thoai_nhat_ky_bao_hanh();
     });
 
     // Lưu khiếu nại
-    document.getElementById("complaintForm")?.addEventListener("submit", (e) => {
+    document.getElementById("bieu_mau_khieu_nai")?.addEventListener("submit", (e) => {
         e.preventDefault();
-        const sdt = document.getElementById("knSdt").value.trim();
+        const sdt = document.getElementById("kn_so_dien_thoai").value.trim();
         if (!/^0\d{9,10}$/.test(sdt)) {
             alert("Số điện thoại cần bắt đầu bằng 0 và gồm 10 - 11 chữ số.");
-            document.getElementById("knSdt").focus();
+            document.getElementById("kn_so_dien_thoai").focus();
             return;
         }
 
-        const editingMaKN = document.getElementById("editingMaKN").value;
+        const editingMaKN = document.getElementById("dang_sua_ma_kn").value;
         const existing = DS_KhieuNai.find(c => c.maKN === editingMaKN);
         const todayIso = new Date().toISOString().split("T")[0];
 
         const payload = {
-            maKN: editingMaKN || generateNextComplaintCode(),
-            hoTen: document.getElementById("knHoTen").value.trim(),
+            maKN: editingMaKN || tao_ma_khieu_nai_moi(),
+            hoTen: document.getElementById("kn_ho_ten").value.trim(),
             sdt,
-            maBH: document.getElementById("knMaBH").value.trim().toUpperCase(),
-            bienSo: document.getElementById("knBienSo").value.trim().toUpperCase(),
-            tieuDe: document.getElementById("knTieuDe").value.trim(),
-            noiDung: document.getElementById("knNoiDung").value.trim(),
-            mucDo: document.getElementById("knMucDo").value,
+            maBH: document.getElementById("kn_ma_bao_hanh").value.trim().toUpperCase(),
+            bienSo: document.getElementById("kn_bien_so_xe").value.trim().toUpperCase(),
+            tieuDe: document.getElementById("kn_tieu_de").value.trim(),
+            noiDung: document.getElementById("kn_noi_dung").value.trim(),
+            mucDo: document.getElementById("kn_muc_do").value,
             ngayTiepNhan: existing?.ngayTiepNhan || todayIso,
-            trangThai: document.getElementById("knTrangThai").value,
-            huongXuLy: document.getElementById("knHuongXuLy").value.trim()
+            trangThai: document.getElementById("kn_trang_thai").value,
+            huongXuLy: document.getElementById("kn_huong_xu_ly").value.trim()
         };
 
         if (editingMaKN) {
@@ -971,17 +986,17 @@ document.addEventListener("DOMContentLoaded", () => {
             DS_KhieuNai.unshift(payload);
         }
 
-        saveComplaints();
-        renderAllTables();
-        closeComplaintModal();
+        luu_du_lieu_khieu_nai();
+        hien_thi_tat_ca_bang();
+        dong_hop_thoai_khieu_nai();
     });
 
     // Đóng sidebar khi bấm ra ngoài trên màn hình nhỏ
     document.addEventListener("click", (e) => {
-        const sidebar = document.getElementById("adminSidebar");
-        const openBtn = document.getElementById("openSidebarBtn");
-        if (sidebar?.classList.contains("open") && !sidebar.contains(e.target) && !openBtn?.contains(e.target)) {
-            sidebar.classList.remove("open");
+        const sidebar = document.getElementById("thanh_ben_qt");
+        const openBtn = document.getElementById("nut_mo_thanh_ben");
+        if (sidebar?.classList.contains("dang_mo") && !sidebar.contains(e.target) && !openBtn?.contains(e.target)) {
+            sidebar.classList.remove("dang_mo");
         }
     });
 });

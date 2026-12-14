@@ -1,11 +1,14 @@
-.header-actions {
+/* =========================================
+   HEADER ACTIONS & FILTERS
+========================================= */
+.nhom_hanh_dong_dau_trang {
     display: flex;
     align-items: center;
     gap: 10px;
     flex-wrap: wrap;
 }
 
-.btn-outline-pill {
+.nut_vien_tron {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -22,12 +25,12 @@
     white-space: nowrap;
 }
 
-.btn-outline-pill:hover {
+.nut_vien_tron:hover {
     background-color: var(--primary-color, #A31C1B);
     color: #ffffff;
 }
 
-.pill-select {
+.hop_chon_tron {
     padding: 10px 18px;
     border-radius: 50px;
     border: 1.5px solid var(--border-light, #e9e9ee);
@@ -40,23 +43,26 @@
     transition: border-color 0.2s ease;
 }
 
-.pill-select:focus {
+.hop_chon_tron:focus {
     border-color: var(--primary-color, #A31C1B);
 }
 
+/* =========================================
+   KPI & CHARTS GRID
+========================================= */
 /* KPI 2 HÀNG 2 CỘT */
-.kpi-grid {
+.luoi_chi_so {
     grid-template-columns: repeat(2, 1fr);
 }
 
 /* CHARTS GRID */
-.charts-grid {
+.luoi_bieu_do {
     display: grid;
     grid-template-columns: 1.35fr 1fr;
     gap: 20px;
 }
 
-.chart-legend {
+.chu_thich_bieu_do {
     display: flex;
     align-items: center;
     gap: 14px;
@@ -65,28 +71,28 @@
     color: var(--text-muted, #666666);
 }
 
-.legend-item {
+.muc_chu_thich {
     display: inline-flex;
     align-items: center;
     gap: 6px;
 }
 
-.legend-dot {
+.cham_chu_thich {
     width: 12px;
     height: 12px;
     border-radius: 50px;
     display: inline-block;
 }
 
-.legend-dot.rev {
+.cham_chu_thich.rev {
     background-color: var(--primary-color, #A31C1B);
 }
 
-.legend-dot.cost {
+.cham_chu_thich.cost {
     background-color: #2b4c7e;
 }
 
-.bar-chart-wrap {
+.khung_bieu_do_cot {
     display: flex;
     align-items: flex-end;
     justify-content: space-around;
@@ -97,7 +103,7 @@
     overflow-x: auto;
 }
 
-.chart-col-group {
+.nhom_cot_thang {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -106,14 +112,14 @@
     flex: 1;
 }
 
-.chart-bars {
+.nhom_cot_bieu_do {
     height: 185px;
     display: flex;
     align-items: flex-end;
     gap: 8px;
 }
 
-.chart-bar-item {
+.muc_cot_bieu_do {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -122,46 +128,49 @@
     gap: 4px;
 }
 
-.chart-bar {
+.cot_bieu_do {
     width: 24px;
     border-radius: 12px 12px 4px 4px;
     min-height: 4px;
     transition: height 0.35s ease, opacity 0.2s ease;
 }
 
-.chart-bar:hover {
+.cot_bieu_do:hover {
     opacity: 0.85;
 }
 
-.chart-bar.rev {
+.cot_bieu_do.rev {
     background: linear-gradient(180deg, #c92b2a, var(--primary-color, #A31C1B));
 }
 
-.chart-bar.cost {
+.cot_bieu_do.cost {
     background: linear-gradient(180deg, #4b74b5, #2b4c7e);
 }
 
-.chart-bar-val {
+.gia_tri_cot {
     font-size: 11px;
     font-weight: 700;
     color: var(--text-muted, #666666);
     white-space: nowrap;
 }
 
-.chart-month-label {
+.nhan_thang_bieu_do {
     font-size: 12px;
     font-weight: 700;
     color: var(--text-dark, #222222);
 }
 
+/* =========================================
+   BREAKDOWN & SUMMARY
+========================================= */
 /* BREAKDOWN */
-.breakdown-wrap {
+.khung_phan_tich {
     display: flex;
     flex-direction: column;
     gap: 18px;
 }
 
-.breakdown-section-title {
+.tieu_de_phan_tich {
     font-size: 13px;
     font-weight: 800;
     color: var(--text-dark, #222222);
@@ -170,18 +179,18 @@
     margin-bottom: 8px;
 }
 
-.progress-row {
+.hang_tien_do {
     display: flex;
     flex-direction: column;
     gap: 5px;
     margin-bottom: 10px;
 }
 
-.progress-row:last-child {
+.hang_tien_do:last-child {
     margin-bottom: 0;
 }
 
-.progress-meta {
+.thong_tin_tien_do {
     display: flex;
     justify-content: space-between;
     font-size: 13px;
@@ -189,7 +198,7 @@
     color: var(--text-dark, #222222);
 }
 
-.progress-track {
+.nen_thanh_tien_do {
     width: 100%;
     height: 9px;
     background-color: #f0f0f5;
@@ -197,36 +206,36 @@
     overflow: hidden;
 }
 
-.progress-fill {
+.thanh_tien_do_day {
     height: 100%;
     border-radius: 50px;
     background-color: var(--primary-color, #A31C1B);
     transition: width 0.35s ease;
 }
 
-.progress-fill.green {
+.thanh_tien_do_day.green {
     background-color: #1e7e46;
 }
 
-.progress-fill.amber {
+.thanh_tien_do_day.amber {
     background-color: #d97706;
 }
 
-.progress-fill.blue {
+.thanh_tien_do_day.blue {
     background-color: #2b4c7e;
 }
 
-.progress-fill.gray {
+.thanh_tien_do_day.gray {
     background-color: #6b7280;
 }
 
-.ops-mini-cards {
+.nhom_the_van_hanh {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
 }
 
-.ops-mini-card {
+.the_nho_van_hanh {
     background-color: #fafafa;
     border: 1px solid var(--border-light, #e9e9ee);
     border-radius: 18px;
@@ -236,19 +245,19 @@
     gap: 2px;
 }
 
-.ops-mini-card span {
+.the_nho_van_hanh span {
     font-size: 12px;
     color: var(--text-muted, #666666);
     font-weight: 600;
 }
 
-.ops-mini-card strong {
+.the_nho_van_hanh strong {
     font-size: 16px;
     font-weight: 800;
     color: var(--text-dark, #222222);
 }
 
-.rank-pill {
+.nhan_thu_hang {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -261,30 +270,30 @@
     font-weight: 800;
 }
 
-.share-cell {
+.o_ty_trong {
     display: flex;
     align-items: center;
     gap: 10px;
     min-width: 140px;
 }
 
-.share-cell .progress-track {
+.o_ty_trong .nen_thanh_tien_do {
     flex: 1;
 }
 
-.amount-in {
+.tien_thu {
     color: #1e7e46;
     font-weight: 800;
     white-space: nowrap;
 }
 
-.amount-out {
+.tien_chi {
     color: var(--primary-color, #A31C1B);
     font-weight: 800;
     white-space: nowrap;
 }
 
-.type-badge {
+.nhan_loai_phieu {
     display: inline-block;
     padding: 5px 12px;
     border-radius: 50px;
@@ -292,37 +301,40 @@
     font-weight: 700;
 }
 
-.type-in {
+.loai_phieu_thu {
     background-color: #e8f7ee;
     color: #1e7e46;
 }
 
-.type-purchase {
+.loai_phieu_nhap {
     background-color: #eef2ff;
     color: #2b4c7e;
 }
 
-.type-payroll {
+.loai_phieu_luong {
     background-color: #fff4e5;
     color: #b25e09;
 }
 
+/* =========================================
+   RESPONSIVE & PRINT
+========================================= */
 @media (max-width: 1100px) {
-    .charts-grid {
+    .luoi_bieu_do {
         grid-template-columns: 1fr;
     }
 }
 
 @media (max-width: 560px) {
-    .kpi-grid {
+    .luoi_chi_so {
         grid-template-columns: 1fr;
     }
 }
 
 @media print {
-    .admin-sidebar,
-    .admin-topbar,
-    .no-print {
+    .thanh_ben_qt,
+    .thanh_tren_qt,
+    .khong_in {
         display: none !important;
     }
 
@@ -330,12 +342,12 @@
         background-color: #ffffff;
     }
 
-    .admin-content {
+    .noi_dung_qt {
         padding: 0;
     }
 
-    .panel-card,
-    .kpi-card {
+    .the_bang,
+    .the_chi_so {
         box-shadow: none;
         break-inside: avoid;
     }

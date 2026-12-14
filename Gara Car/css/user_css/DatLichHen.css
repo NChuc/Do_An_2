@@ -1,3 +1,6 @@
+/* =========================================
+   RESET & BASE
+========================================= */
 * {
     margin: 0;
     padding: 0;
@@ -9,13 +12,16 @@ body {
     background-color: #f9f9f9;
 }
 
-.container {
+.khung_chua {
     max-width: 1200px;
     margin: 0 auto;
     padding: 60px 20px;
 }
 
-.booking-container {
+/* =========================================
+   BOOKING LAYOUT & FORM
+========================================= */
+.khung_dat_lich {
     display: flex;
     background: #ffffff;
     border-radius: 20px;
@@ -23,49 +29,49 @@ body {
     overflow: hidden;
 }
 
-.booking-image {
+.anh_dat_lich {
     flex: 1;
     padding: 20px;
 }
 
-.rounded-img {
+.anh_bo_tron {
     width: 100%;
     height: 100%;
     object-fit: cover;
     border-radius: 50px; 
 }
 
-.booking-form-box {
+.hop_bieu_mau_dat_lich {
     flex: 1.2;
     padding: 50px;
 }
 
-.form-title {
+.tieu_de_bieu_mau {
     font-size: 28px;
     color: #A31C1B; 
     margin-bottom: 10px;
     font-weight: 800;
 }
 
-.form-subtitle {
+.phu_de_bieu_mau {
     color: #666;
     margin-bottom: 30px;
     font-size: 15px;
 }
 
-.form-row {
+.hang_bieu_mau {
     display: flex;
     gap: 20px;
     margin-bottom: 20px;
 }
 
-.form-group {
+.nhom_truong_nhap {
     flex: 1;
     display: flex;
     flex-direction: column;
 }
 
-.full-width {
+.chieu_rong_day {
     width: 100%;
     margin-bottom: 25px;
 }
@@ -98,7 +104,7 @@ input:focus, select:focus, textarea:focus {
     border-color: #A31C1B;
 }
 
-.btn-submit {
+.nut_gui {
     width: 100%;
     padding: 15px;
     background-color: #A31C1B; 
@@ -111,70 +117,76 @@ input:focus, select:focus, textarea:focus {
     transition: background-color 0.3s;
 }
 
-.btn-submit:hover {
+.nut_gui:hover {
     background-color: #821515;
 }
 
-.required-star {
+.dau_sao_bat_buoc {
     color: #A31C1B;
     font-weight: bold;
 }
 
+/* =========================================
+   RESPONSIVE
+========================================= */
 /* iPad / Tablet */
 @media (max-width: 1024px) {
-    .booking-container {
+    /* =========================================
+   BOOKING LAYOUT & FORM
+========================================= */
+.khung_dat_lich {
         flex-direction: column;
     }
 
-    .booking-image {
+    .anh_dat_lich {
         padding: 20px 20px 0 20px;
     }
 
-    .rounded-img {
+    .anh_bo_tron {
         max-height: 320px;
         border-radius: 30px;
     }
 
-    .booking-form-box {
+    .hop_bieu_mau_dat_lich {
         padding: 36px 32px;
     }
 }
 
 /* Điện thoại */
 @media (max-width: 768px) {
-    .booking-section.container {
+    .khu_vuc_dat_lich.container {
         padding: 28px 16px;
     }
 
-    .booking-image {
+    .anh_dat_lich {
         padding: 16px 16px 0 16px;
     }
 
-    .rounded-img {
+    .anh_bo_tron {
         max-height: 220px;
         border-radius: 22px;
     }
 
-    .booking-form-box {
+    .hop_bieu_mau_dat_lich {
         padding: 24px 18px;
     }
 
-    .form-title {
+    .tieu_de_bieu_mau {
         font-size: 22px;
     }
 
-    .form-subtitle {
+    .phu_de_bieu_mau {
         font-size: 14px;
         margin-bottom: 22px;
     }
 
-    .form-row {
+    .hang_bieu_mau {
         flex-direction: column;
         gap: 0;
         margin-bottom: 0;
     }
 
-    .form-group {
+    .nhom_truong_nhap {
         margin-bottom: 18px;
     }
 }

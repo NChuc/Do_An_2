@@ -13,24 +13,24 @@
     <link rel="stylesheet" href="../css/admin_css/QL_KhuyenMai.css">
 </head>
 <body>
-    <div class="admin-layout" id="adminLayoutRoot">
+    <div class="bo_cuc_qt" id="khung_bo_cuc_qt">
         <!-- NẠP SIDEBAR + TOPBAR TỪ includes/header_adm.html -->
-        <div id="header"></div>
+        <div id="vung_dau_trang"></div>
 
         <!-- NỘI DUNG CHÍNH -->
-        <div class="admin-main" id="adminMain">
-            <main class="admin-content">
-                <div class="page-header">
+        <div class="khung_chinh_qt" id="khung_chinh_qt">
+            <main class="noi_dung_qt">
+                <div class="dau_trang">
                     <div>
-                        <h1 class="page-title">Quản lý khuyến mãi</h1>
-                        <p class="page-subtitle">Tạo mới, theo dõi thời gian hiệu lực và điều chỉnh trạng thái các chương trình ưu đãi</p>
+                        <h1 class="tieu_de">Quản lý khuyến mãi</h1>
+                        <p class="phu_de">Tạo mới, theo dõi thời gian hiệu lực và điều chỉnh trạng thái các chương trình ưu đãi</p>
                     </div>
-                    <div class="header-actions">
-                        <a href="../KhuyenMai.html" class="btn-outline-pill" target="_blank" rel="noopener">
+                    <div class="nhom_hanh_dong_dau_trang">
+                        <a href="../KhuyenMai.html" class="nut_vien_tron" target="_blank" rel="noopener">
                             <i class="fas fa-arrow-up-right-from-square"></i>
                             <span>Xem trang khuyến mãi</span>
                         </a>
-                        <button type="button" class="btn-admin-primary" id="openAddPromoBtn">
+                        <button type="button" class="nut_chinh_qt" id="nut_mo_them_khuyen_mai">
                             <i class="fas fa-plus"></i>
                             <span>Tạo khuyến mãi mới</span>
                         </button>
@@ -38,69 +38,69 @@
                 </div>
 
                 <!-- 4 THẺ KPI -->
-                <section class="kpi-grid">
-                    <div class="kpi-card">
-                        <div class="kpi-icon">
+                <section class="luoi_chi_so">
+                    <div class="the_chi_so">
+                        <div class="bieu_tuong_chi_so">
                             <i class="fas fa-tags"></i>
                         </div>
-                        <div class="kpi-info">
-                            <span class="kpi-label">Tổng chương trình</span>
-                            <strong class="kpi-value" id="kpiTotalPromos">0</strong>
-                            <span class="kpi-note">Tất cả mã ưu đãi</span>
+                        <div class="thong_tin_chi_so">
+                            <span class="nhan_chi_so">Tổng chương trình</span>
+                            <strong class="gia_tri_chi_so" id="chi_so_tong_khuyen_mai">0</strong>
+                            <span class="ghi_chu_chi_so">Tất cả mã ưu đãi</span>
                         </div>
                     </div>
 
-                    <div class="kpi-card">
-                        <div class="kpi-icon">
+                    <div class="the_chi_so">
+                        <div class="bieu_tuong_chi_so">
                             <i class="fas fa-bolt"></i>
                         </div>
-                        <div class="kpi-info">
-                            <span class="kpi-label">Đang diễn ra</span>
-                            <strong class="kpi-value" id="kpiOngoingPromos">0</strong>
-                            <span class="kpi-note">Đang áp dụng cho khách</span>
+                        <div class="thong_tin_chi_so">
+                            <span class="nhan_chi_so">Đang diễn ra</span>
+                            <strong class="gia_tri_chi_so" id="chi_so_km_dang_dien_ra">0</strong>
+                            <span class="ghi_chu_chi_so">Đang áp dụng cho khách</span>
                         </div>
                     </div>
 
-                    <div class="kpi-card">
-                        <div class="kpi-icon">
+                    <div class="the_chi_so">
+                        <div class="bieu_tuong_chi_so">
                             <i class="fas fa-calendar-days"></i>
                         </div>
-                        <div class="kpi-info">
-                            <span class="kpi-label">Sắp diễn ra</span>
-                            <strong class="kpi-value" id="kpiUpcomingPromos">0</strong>
-                            <span class="kpi-note">Đã lên lịch kích hoạt</span>
+                        <div class="thong_tin_chi_so">
+                            <span class="nhan_chi_so">Sắp diễn ra</span>
+                            <strong class="gia_tri_chi_so" id="chi_so_km_sap_dien_ra">0</strong>
+                            <span class="ghi_chu_chi_so">Đã lên lịch kích hoạt</span>
                         </div>
                     </div>
 
-                    <div class="kpi-card">
-                        <div class="kpi-icon">
+                    <div class="the_chi_so">
+                        <div class="bieu_tuong_chi_so">
                             <i class="fas fa-percent"></i>
                         </div>
-                        <div class="kpi-info">
-                            <span class="kpi-label">Mức giảm cao nhất</span>
-                            <strong class="kpi-value" id="kpiMaxDiscount">0%</strong>
-                            <span class="kpi-note">Ưu đãi tối đa hiện có</span>
+                        <div class="thong_tin_chi_so">
+                            <span class="nhan_chi_so">Mức giảm cao nhất</span>
+                            <strong class="gia_tri_chi_so" id="chi_so_muc_giam_cao_nhat">0%</strong>
+                            <span class="ghi_chu_chi_so">Ưu đãi tối đa hiện có</span>
                         </div>
                     </div>
                 </section>
 
                 <!-- BẢNG DANH SÁCH KHUYẾN MÃI -->
-                <section class="panel-card">
-                    <div class="panel-header">
+                <section class="the_bang">
+                    <div class="dau_bang">
                         <div>
-                            <h2 class="panel-title">Danh sách chương trình khuyến mãi</h2>
-                            <p class="panel-desc">Tra cứu theo mã khuyến mãi, tên chương trình, phần trăm giảm hoặc lọc theo trạng thái</p>
+                            <h2 class="tieu_de_bang">Danh sách chương trình khuyến mãi</h2>
+                            <p class="mo_ta_bang">Tra cứu theo mã khuyến mãi, tên chương trình, phần trăm giảm hoặc lọc theo trạng thái</p>
                         </div>
-                        <div class="filter-pills" id="promoFilterGroup">
-                            <button type="button" class="filter-pill active" data-status="all">Tất cả</button>
-                            <button type="button" class="filter-pill" data-status="Đang diễn ra">Đang diễn ra</button>
-                            <button type="button" class="filter-pill" data-status="Sắp diễn ra">Sắp diễn ra</button>
-                            <button type="button" class="filter-pill" data-status="Đã kết thúc">Đã kết thúc</button>
+                        <div class="nhom_nut_loc" id="nhom_loc_khuyen_mai">
+                            <button type="button" class="nut_loc dang_chon" data-status="all">Tất cả</button>
+                            <button type="button" class="nut_loc" data-status="Đang diễn ra">Đang diễn ra</button>
+                            <button type="button" class="nut_loc" data-status="Sắp diễn ra">Sắp diễn ra</button>
+                            <button type="button" class="nut_loc" data-status="Đã kết thúc">Đã kết thúc</button>
                         </div>
                     </div>
 
-                    <div class="table-responsive">
-                        <table class="admin-table">
+                    <div class="khung_bang_cuon">
+                        <table class="bang_qt">
                             <thead>
                                 <tr>
                                     <th>Mã KM</th>
@@ -111,7 +111,7 @@
                                     <th>Thao tác</th>
                                 </tr>
                             </thead>
-                            <tbody id="promosTableBody"></tbody>
+                            <tbody id="than_bang_khuyen_mai"></tbody>
                         </table>
                     </div>
                 </section>
@@ -120,77 +120,77 @@
     </div>
 
     <!-- MODAL TẠO / SỬA KHUYẾN MÃI -->
-    <div class="modal-backdrop" id="promoModal">
-        <div class="modal-box">
-            <div class="modal-header">
-                <h3 id="promoModalTitle">Tạo khuyến mãi mới</h3>
-                <button type="button" class="modal-close" id="closePromoModal" title="Đóng">
+    <div class="nen_hop_thoai" id="hop_thoai_khuyen_mai">
+        <div class="khung_hop_thoai">
+            <div class="dau_hop_thoai">
+                <h3 id="tieu_de_hop_thoai_khuyen_mai">Tạo khuyến mãi mới</h3>
+                <button type="button" class="nut_dong_hop_thoai" id="nut_dong_hop_thoai_khuyen_mai" title="Đóng">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
-            <form id="promoForm" class="modal-form">
-                <input type="hidden" id="editingMaKM">
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="kmMaKM">Mã khuyến mãi *</label>
-                        <input type="text" id="kmMaKM" required placeholder="VD: KM-XUAN2027">
+            <form id="bieu_mau_khuyen_mai" class="bieu_mau_hop_thoai">
+                <input type="hidden" id="dang_sua_ma_km">
+                <div class="hang_bieu_mau">
+                    <div class="nhom_truong_nhap">
+                        <label for="km_ma_km">Mã khuyến mãi *</label>
+                        <input type="text" id="km_ma_km" required placeholder="VD: KM-XUAN2027">
                     </div>
-                    <div class="form-group">
-                        <label for="kmPhanTram">Phần trăm giảm (%) *</label>
-                        <input type="number" id="kmPhanTram" min="0.5" max="100" step="0.5" required placeholder="VD: 15">
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="kmTenKM">Tên chương trình khuyến mãi *</label>
-                    <input type="text" id="kmTenKM" required placeholder="VD: Chào hè rực rỡ - Làm sạch không gian xe">
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="kmNgayBatDau">Ngày bắt đầu *</label>
-                        <input type="date" id="kmNgayBatDau" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="kmNgayKetThuc">Ngày kết thúc *</label>
-                        <input type="date" id="kmNgayKetThuc" required>
+                    <div class="nhom_truong_nhap">
+                        <label for="km_phan_tram">Phần trăm giảm (%) *</label>
+                        <input type="number" id="km_phan_tram" min="0.5" max="100" step="0.5" required placeholder="VD: 15">
                     </div>
                 </div>
 
-                <div class="form-group">
-                    <label for="kmTrangThai">Trạng thái</label>
-                    <select id="kmTrangThai">
+                <div class="nhom_truong_nhap">
+                    <label for="km_ten_km">Tên chương trình khuyến mãi *</label>
+                    <input type="text" id="km_ten_km" required placeholder="VD: Chào hè rực rỡ - Làm sạch không gian xe">
+                </div>
+
+                <div class="hang_bieu_mau">
+                    <div class="nhom_truong_nhap">
+                        <label for="km_ngay_bat_dau">Ngày bắt đầu *</label>
+                        <input type="date" id="km_ngay_bat_dau" required>
+                    </div>
+                    <div class="nhom_truong_nhap">
+                        <label for="km_ngay_ket_thuc">Ngày kết thúc *</label>
+                        <input type="date" id="km_ngay_ket_thuc" required>
+                    </div>
+                </div>
+
+                <div class="nhom_truong_nhap">
+                    <label for="km_trang_thai">Trạng thái</label>
+                    <select id="km_trang_thai">
                         <option value="Đang diễn ra">Đang diễn ra</option>
                         <option value="Sắp diễn ra">Sắp diễn ra</option>
                         <option value="Đã kết thúc">Đã kết thúc</option>
                     </select>
                 </div>
 
-                <div class="form-group">
-                    <label for="kmMoTa">Ghi chú / Điều kiện áp dụng</label>
-                    <textarea id="kmMoTa" rows="3" placeholder="VD: Áp dụng cho tất cả khách hàng đặt lịch trực tuyến..."></textarea>
+                <div class="nhom_truong_nhap">
+                    <label for="km_mo_ta">Ghi chú / Điều kiện áp dụng</label>
+                    <textarea id="km_mo_ta" rows="3" placeholder="VD: Áp dụng cho tất cả khách hàng đặt lịch trực tuyến..."></textarea>
                 </div>
 
-                <div class="modal-footer">
-                    <button type="button" class="btn-outline-pill" id="cancelPromoModal">Hủy</button>
-                    <button type="submit" class="btn-admin-primary">Lưu khuyến mãi</button>
+                <div class="chan_hop_thoai">
+                    <button type="button" class="nut_vien_tron" id="nut_huy_hop_thoai_khuyen_mai">Hủy</button>
+                    <button type="submit" class="nut_chinh_qt">Lưu khuyến mãi</button>
                 </div>
             </form>
         </div>
     </div>
 
     <!-- MODAL XEM CHI TIẾT KHUYẾN MÃI -->
-    <div class="modal-backdrop" id="promoDetailModal">
-        <div class="modal-box">
-            <div class="modal-header">
-                <h3 id="promoDetailTitle">Chi tiết khuyến mãi</h3>
-                <button type="button" class="modal-close" id="closePromoDetailModal" title="Đóng">
+    <div class="nen_hop_thoai" id="hop_thoai_chi_tiet_khuyen_mai">
+        <div class="khung_hop_thoai">
+            <div class="dau_hop_thoai">
+                <h3 id="tieu_de_chi_tiet_khuyen_mai">Chi tiết khuyến mãi</h3>
+                <button type="button" class="nut_dong_hop_thoai" id="nut_dong_chi_tiet_khuyen_mai" title="Đóng">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
-            <div id="promoDetailBody" class="detail-body"></div>
-            <div class="modal-footer">
-                <button type="button" class="btn-outline-pill" id="closePromoDetailFooter">Đóng</button>
+            <div id="noi_dung_chi_tiet_khuyen_mai" class="noi_dung_chi_tiet"></div>
+            <div class="chan_hop_thoai">
+                <button type="button" class="nut_vien_tron" id="nut_dong_chan_chi_tiet_km">Đóng</button>
             </div>
         </div>
     </div>

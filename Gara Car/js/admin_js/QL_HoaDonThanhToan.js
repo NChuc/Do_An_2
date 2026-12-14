@@ -1,3 +1,6 @@
+// =========================================
+// CONSTANTS & STATE
+// =========================================
 const STORAGE_INVOICES_KEY = "autogara_hoadondichvu";
 const STORAGE_SERVICES_KEY = "autogara_dichvu";
 const STORAGE_PROMOS_KEY = "autogara_khuyenmai";
@@ -85,9 +88,9 @@ const DS_HoaDonDichVu_MacDinh = [
 ];
 
 const STATUS_CLASS_MAP = {
-    "Đã thanh toán": "status-done",
-    "Chờ thanh toán": "status-waiting",
-    "Đã hủy": "status-cancelled"
+    "Đã thanh toán": "trang_thai_hoan_tat",
+    "Chờ thanh toán": "trang_thai_cho",
+    "Đã hủy": "trang_thai_da_huy"
 };
 
 let DS_HoaDonDichVu = [];
@@ -97,13 +100,16 @@ let DS_ChiTietTam = [];
 let currentStatus = "all";
 let currentDetailMaHD = "";
 
-function checkAdminAuth() {
+// =========================================
+// AUTH, HELPERS & STORAGE
+// =========================================
+function kiem_tra_dang_nhap_qt() {
     if (localStorage.getItem("isAdminLoggedIn") !== "true") {
         window.location.href = "DangNhap.html";
     }
 }
 
-function escapeHtml(value) {
+function thoat_ky_tu_html(value) {
     return String(value ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
@@ -112,20 +118,20 @@ function escapeHtml(value) {
         .replace(/'/g, "&#39;");
 }
 
-function formatPriceVND(amount) {
+function dinh_dang_tien_vnd(amount) {
     return new Intl.NumberFormat("vi-VN", {
         style: "currency",
         currency: "VND"
     }).format(Math.round(Number(amount) || 0));
 }
 
-function formatDateVN(isoDate) {
+function dinh_dang_ngay_vn(isoDate) {
     if (!isoDate || !isoDate.includes("-")) return isoDate || "-";
     const [year, month, day] = isoDate.split("-");
     return `${day}/${month}/${year}`;
 }
 
-function computeInvoiceTotals(invoice) {
+function tinh_tong_hoa_don(invoice) {
     const items = Array.isArray(invoice.chiTiet) ? invoice.chiTiet : [];
     const tamTinh = items.reduce(
         (sum, item) => sum + (Number(item.soLuong) || 0) * (Number(item.donGia) || 0),
@@ -137,15 +143,15 @@ function computeInvoiceTotals(invoice) {
     return { tamTinh, phanTram, tienGiam, tongTien };
 }
 
-function saveInvoicesStorage() {
+function luu_kho_hoa_don_thanh_toan() {
     localStorage.setItem(STORAGE_INVOICES_KEY, JSON.stringify(DS_HoaDonDichVu));
 }
 
-function initInvoicesData() {
+function khoi_tao_du_lieu_hoa_don() {
     const saved = localStorage.getItem(STORAGE_INVOICES_KEY);
     if (saved === null) {
         DS_HoaDonDichVu = [...DS_HoaDonDichVu_MacDinh];
-        saveInvoicesStorage();
+        luu_kho_hoa_don_thanh_toan();
         return;
     }
 
@@ -154,11 +160,11 @@ function initInvoicesData() {
         DS_HoaDonDichVu = Array.isArray(parsed) ? parsed : [...DS_HoaDonDichVu_MacDinh];
     } catch {
         DS_HoaDonDichVu = [...DS_HoaDonDichVu_MacDinh];
-        saveInvoicesStorage();
+        luu_kho_hoa_don_thanh_toan();
     }
 }
 
-function loadServicesCatalog() {
+function tai_danh_muc_dich_vu() {
     const saved = localStorage.getItem(STORAGE_SERVICES_KEY);
     if (saved) {
         try {
@@ -169,7 +175,7 @@ function loadServicesCatalog() {
                     tenDV: s.tenDV,
                     gia: Number(s.gia) || 0
                 }));
-                populateServicePicker();
+                do_danh_sach_chon_dich_vu();
                 return Promise.resolve();
             }
         } catch {
@@ -192,18 +198,18 @@ function loadServicesCatalog() {
             DS_DichVu = [...DS_DichVu_MacDinh];
         })
         .finally(() => {
-            populateServicePicker();
+            do_danh_sach_chon_dich_vu();
         });
 }
 
-function loadPromosCatalog() {
+function tai_danh_muc_khuyen_mai() {
     const saved = localStorage.getItem(STORAGE_PROMOS_KEY);
     if (saved) {
         try {
             const parsed = JSON.parse(saved);
             if (Array.isArray(parsed) && parsed.length > 0) {
                 DS_KhuyenMai = parsed;
-                populatePromoSelect();
+                do_danh_sach_khuyen_mai();
                 return Promise.resolve();
             }
         } catch {
@@ -222,33 +228,33 @@ function loadPromosCatalog() {
             DS_KhuyenMai = [...DS_KhuyenMai_MacDinh];
         })
         .finally(() => {
-            populatePromoSelect();
+            do_danh_sach_khuyen_mai();
         });
 }
 
-function populateServicePicker() {
-    const select = document.getElementById("servicePickerSelect");
+function do_danh_sach_chon_dich_vu() {
+    const select = document.getElementById("chon_dich_vu_hoa_don");
     if (!select) return;
 
     select.innerHTML = DS_DichVu
-        .map(s => `<option value="${escapeHtml(s.maDV)}">${escapeHtml(s.tenDV)} (${escapeHtml(formatPriceVND(s.gia))})</option>`)
+        .map(s => `<option value="${thoat_ky_tu_html(s.maDV)}">${thoat_ky_tu_html(s.tenDV)} (${thoat_ky_tu_html(dinh_dang_tien_vnd(s.gia))})</option>`)
         .join("");
 }
 
-function populatePromoSelect(selectedCode = "") {
-    const select = document.getElementById("hdMaKM");
+function do_danh_sach_khuyen_mai(selectedCode = "") {
+    const select = document.getElementById("hd_ma_km");
     if (!select) return;
 
     const options = DS_KhuyenMai
         .filter(p => p.TrangThai !== "Đã kết thúc" || p.MaKM === selectedCode)
-        .map(p => `<option value="${escapeHtml(p.MaKM)}" data-discount="${Number(p.PhanTramGiam) || 0}">${escapeHtml(p.MaKM)} - Giảm ${escapeHtml(p.PhanTramGiam)}% (${escapeHtml(p.TenKM)})</option>`)
+        .map(p => `<option value="${thoat_ky_tu_html(p.MaKM)}" data-discount="${Number(p.PhanTramGiam) || 0}">${thoat_ky_tu_html(p.MaKM)} - Giảm ${thoat_ky_tu_html(p.PhanTramGiam)}% (${thoat_ky_tu_html(p.TenKM)})</option>`)
         .join("");
 
     select.innerHTML = `<option value="" data-discount="0">-- Không áp dụng --</option>${options}`;
     select.value = selectedCode;
 }
 
-function generateNextInvoiceCode() {
+function tao_ma_hoa_don_moi() {
     let maxNum = 0;
     DS_HoaDonDichVu.forEach(item => {
         const num = parseInt(String(item.maHD || "").replace(/\D/g, ""), 10);
@@ -257,23 +263,26 @@ function generateNextInvoiceCode() {
     return `HD${String(maxNum + 1).padStart(3, "0")}`;
 }
 
-function updateInvoiceKpis() {
+// =========================================
+// RENDER, MODALS & ACTIONS
+// =========================================
+function cap_nhat_chi_so_hoa_don() {
     const total = DS_HoaDonDichVu.length;
     const paidList = DS_HoaDonDichVu.filter(inv => inv.trangThai === "Đã thanh toán");
     const unpaidCount = DS_HoaDonDichVu.filter(inv => inv.trangThai === "Chờ thanh toán").length;
-    const revenue = paidList.reduce((sum, inv) => sum + computeInvoiceTotals(inv).tongTien, 0);
+    const revenue = paidList.reduce((sum, inv) => sum + tinh_tong_hoa_don(inv).tongTien, 0);
 
-    document.getElementById("kpiTotalInvoices").textContent = String(total);
-    document.getElementById("kpiPaidInvoices").textContent = String(paidList.length);
-    document.getElementById("kpiUnpaidInvoices").textContent = String(unpaidCount);
-    document.getElementById("kpiTotalRevenue").textContent = formatPriceVND(revenue);
+    document.getElementById("chi_so_tong_hoa_don").textContent = String(total);
+    document.getElementById("chi_so_hoa_don_da_thu").textContent = String(paidList.length);
+    document.getElementById("chi_so_hoa_don_chua_thu").textContent = String(unpaidCount);
+    document.getElementById("chi_so_tong_doanh_thu").textContent = dinh_dang_tien_vnd(revenue);
 }
 
-function renderInvoicesTable() {
-    const tbody = document.getElementById("invoicesTableBody");
+function hien_thi_bang_hoa_don() {
+    const tbody = document.getElementById("than_bang_hoa_don");
     if (!tbody) return;
 
-    const keyword = (document.getElementById("dashboardSearch")?.value || "").trim().toLowerCase();
+    const keyword = (document.getElementById("o_tim_kiem_tong_quan")?.value || "").trim().toLowerCase();
 
     const filtered = DS_HoaDonDichVu.filter(inv => {
         const matchStatus = currentStatus === "all" || inv.trangThai === currentStatus;
@@ -297,65 +306,65 @@ function renderInvoicesTable() {
                 </td>
             </tr>
         `;
-        updateInvoiceKpis();
+        cap_nhat_chi_so_hoa_don();
         return;
     }
 
     tbody.innerHTML = filtered
         .map(inv => {
-            const totals = computeInvoiceTotals(inv);
+            const totals = tinh_tong_hoa_don(inv);
             const items = Array.isArray(inv.chiTiet) ? inv.chiTiet : [];
             const firstService = items[0]?.tenDV || "Chưa chọn dịch vụ";
-            const extraCount = items.length > 1 ? `<span class="sub-meta">+ ${items.length - 1} dịch vụ khác</span>` : "";
+            const extraCount = items.length > 1 ? `<span class="thong_tin_phu">+ ${items.length - 1} dịch vụ khác</span>` : "";
             const discountNote = totals.phanTram > 0
-                ? `<span class="sub-meta">Đã giảm ${totals.phanTram}% (${escapeHtml(inv.maKM)})</span>`
+                ? `<span class="thong_tin_phu">Đã giảm ${totals.phanTram}% (${thoat_ky_tu_html(inv.maKM)})</span>`
                 : "";
-            const statusClass = STATUS_CLASS_MAP[inv.trangThai] || "status-waiting";
+            const statusClass = STATUS_CLASS_MAP[inv.trangThai] || "trang_thai_cho";
             const confirmPaidBtn = inv.trangThai === "Chờ thanh toán"
-                ? `<button type="button" class="btn-icon-pill confirm" title="Xác nhận đã thanh toán" onclick="markInvoicePaid('${escapeHtml(inv.maHD)}')">
+                ? `<button type="button" class="nut_bieu_tuong_tron xac_nhan" title="Xác nhận đã thanh toán" onclick="danh_dau_da_thanh_toan('${thoat_ky_tu_html(inv.maHD)}')">
                         <i class="fas fa-check"></i>
                    </button>`
                 : "";
 
             return `
                 <tr>
-                    <td><strong>${escapeHtml(inv.maHD)}</strong></td>
+                    <td><strong>${thoat_ky_tu_html(inv.maHD)}</strong></td>
                     <td>
-                        <div class="stack-cell">
-                            <strong>${escapeHtml(inv.tenKH)}</strong>
-                            <span class="sub-meta">${escapeHtml(inv.sdt)}</span>
+                        <div class="o_xep_chong">
+                            <strong>${thoat_ky_tu_html(inv.tenKH)}</strong>
+                            <span class="thong_tin_phu">${thoat_ky_tu_html(inv.sdt)}</span>
                         </div>
                     </td>
-                    <td><strong>${escapeHtml(inv.bienSo)}</strong></td>
+                    <td><strong>${thoat_ky_tu_html(inv.bienSo)}</strong></td>
                     <td>
-                        <div class="stack-cell">
-                            <span>${escapeHtml(firstService)}</span>
+                        <div class="o_xep_chong">
+                            <span>${thoat_ky_tu_html(firstService)}</span>
                             ${extraCount}
                         </div>
                     </td>
                     <td>
-                        <div class="stack-cell">
-                            <span>${escapeHtml(formatDateVN(inv.ngayLap))}</span>
-                            <span class="sub-meta">${escapeHtml(inv.phuongThuc)}</span>
+                        <div class="o_xep_chong">
+                            <span>${thoat_ky_tu_html(dinh_dang_ngay_vn(inv.ngayLap))}</span>
+                            <span class="thong_tin_phu">${thoat_ky_tu_html(inv.phuongThuc)}</span>
                         </div>
                     </td>
                     <td>
-                        <div class="stack-cell">
-                            <span class="money-text">${escapeHtml(formatPriceVND(totals.tongTien))}</span>
+                        <div class="o_xep_chong">
+                            <span class="chu_so_tien">${thoat_ky_tu_html(dinh_dang_tien_vnd(totals.tongTien))}</span>
                             ${discountNote}
                         </div>
                     </td>
-                    <td><span class="status-badge ${statusClass}">${escapeHtml(inv.trangThai)}</span></td>
+                    <td><span class="nhan_trang_thai ${statusClass}">${thoat_ky_tu_html(inv.trangThai)}</span></td>
                     <td>
-                        <div class="row-actions">
-                            <button type="button" class="btn-icon-pill" title="Xem & in hóa đơn" onclick="viewInvoiceDetail('${escapeHtml(inv.maHD)}')">
+                        <div class="hanh_dong_hang">
+                            <button type="button" class="nut_bieu_tuong_tron" title="Xem & in hóa đơn" onclick="xem_chi_tiet_hoa_don('${thoat_ky_tu_html(inv.maHD)}')">
                                 <i class="fas fa-eye"></i>
                             </button>
                             ${confirmPaidBtn}
-                            <button type="button" class="btn-icon-pill" title="Sửa hóa đơn" onclick="editInvoice('${escapeHtml(inv.maHD)}')">
+                            <button type="button" class="nut_bieu_tuong_tron" title="Sửa hóa đơn" onclick="sua_hoa_don('${thoat_ky_tu_html(inv.maHD)}')">
                                 <i class="fas fa-pen"></i>
                             </button>
-                            <button type="button" class="btn-icon-pill delete" title="Xóa hóa đơn" onclick="deleteInvoice('${escapeHtml(inv.maHD)}')">
+                            <button type="button" class="nut_bieu_tuong_tron xoa_muc" title="Xóa hóa đơn" onclick="xoa_hoa_don('${thoat_ky_tu_html(inv.maHD)}')">
                                 <i class="fas fa-trash"></i>
                             </button>
                         </div>
@@ -365,14 +374,14 @@ function renderInvoicesTable() {
         })
         .join("");
 
-    updateInvoiceKpis();
+    cap_nhat_chi_so_hoa_don();
 }
 
 /* =========================================
    QUẢN LÝ DÒNG DỊCH VỤ TRONG MODAL
 ========================================= */
-function renderDraftItems() {
-    const tbody = document.getElementById("invoiceItemsBody");
+function hien_thi_dong_tam() {
+    const tbody = document.getElementById("than_bang_dong_hoa_don");
     if (!tbody) return;
 
     if (DS_ChiTietTam.length === 0) {
@@ -383,7 +392,7 @@ function renderDraftItems() {
                 </td>
             </tr>
         `;
-        updateModalSummary();
+        cap_nhat_tong_ket_hop_thoai();
         return;
     }
 
@@ -392,16 +401,16 @@ function renderDraftItems() {
             const lineTotal = (Number(item.soLuong) || 0) * (Number(item.donGia) || 0);
             return `
                 <tr>
-                    <td><strong>${escapeHtml(item.tenDV)}</strong></td>
+                    <td><strong>${thoat_ky_tu_html(item.tenDV)}</strong></td>
                     <td>
-                        <input type="number" class="line-input" min="1" value="${Number(item.soLuong) || 1}" onchange="updateDraftItemQty(${idx}, this.value)">
+                        <input type="number" class="o_nhap_dong" min="1" value="${Number(item.soLuong) || 1}" onchange="cap_nhat_so_luong_dong_tam(${idx}, this.value)">
                     </td>
                     <td>
-                        <input type="number" class="line-input" min="0" step="50000" value="${Number(item.donGia) || 0}" onchange="updateDraftItemPrice(${idx}, this.value)">
+                        <input type="number" class="o_nhap_dong" min="0" step="50000" value="${Number(item.donGia) || 0}" onchange="cap_nhat_don_gia_dong_tam(${idx}, this.value)">
                     </td>
-                    <td><strong class="money-text">${escapeHtml(formatPriceVND(lineTotal))}</strong></td>
+                    <td><strong class="chu_so_tien">${thoat_ky_tu_html(dinh_dang_tien_vnd(lineTotal))}</strong></td>
                     <td>
-                        <button type="button" class="btn-icon-pill delete" title="Xóa dòng" onclick="removeDraftItem(${idx})">
+                        <button type="button" class="nut_bieu_tuong_tron xoa_muc" title="Xóa dòng" onclick="xoa_dong_tam(${idx})">
                             <i class="fas fa-trash"></i>
                         </button>
                     </td>
@@ -410,113 +419,113 @@ function renderDraftItems() {
         })
         .join("");
 
-    updateModalSummary();
+    cap_nhat_tong_ket_hop_thoai();
 }
 
-function getSelectedPromoDiscount() {
-    const select = document.getElementById("hdMaKM");
+function lay_phan_tram_giam_khuyen_mai() {
+    const select = document.getElementById("hd_ma_km");
     if (!select) return 0;
     const opt = select.options[select.selectedIndex];
     return Number(opt?.dataset.discount) || 0;
 }
 
-function updateModalSummary() {
-    const phanTram = getSelectedPromoDiscount();
-    const totals = computeInvoiceTotals({ chiTiet: DS_ChiTietTam, phanTramGiam: phanTram });
+function cap_nhat_tong_ket_hop_thoai() {
+    const phanTram = lay_phan_tram_giam_khuyen_mai();
+    const totals = tinh_tong_hoa_don({ chiTiet: DS_ChiTietTam, phanTramGiam: phanTram });
 
-    document.getElementById("summarySubtotal").textContent = formatPriceVND(totals.tamTinh);
-    document.getElementById("summaryDiscountPercent").textContent = String(totals.phanTram);
-    document.getElementById("summaryDiscountAmount").textContent = `- ${formatPriceVND(totals.tienGiam)}`;
-    document.getElementById("summaryGrandTotal").textContent = formatPriceVND(totals.tongTien);
+    document.getElementById("tam_tinh_hoa_don").textContent = dinh_dang_tien_vnd(totals.tamTinh);
+    document.getElementById("phan_tram_giam_hoa_don").textContent = String(totals.phanTram);
+    document.getElementById("so_tien_giam_hoa_don").textContent = `- ${dinh_dang_tien_vnd(totals.tienGiam)}`;
+    document.getElementById("tong_thanh_toan_hoa_don").textContent = dinh_dang_tien_vnd(totals.tongTien);
 }
 
-window.updateDraftItemQty = function (index, value) {
+window.cap_nhat_so_luong_dong_tam = function (index, value) {
     if (!DS_ChiTietTam[index]) return;
     DS_ChiTietTam[index].soLuong = Math.max(1, parseInt(value, 10) || 1);
-    renderDraftItems();
+    hien_thi_dong_tam();
 };
 
-window.updateDraftItemPrice = function (index, value) {
+window.cap_nhat_don_gia_dong_tam = function (index, value) {
     if (!DS_ChiTietTam[index]) return;
     DS_ChiTietTam[index].donGia = Math.max(0, Number(value) || 0);
-    renderDraftItems();
+    hien_thi_dong_tam();
 };
 
-window.removeDraftItem = function (index) {
+window.xoa_dong_tam = function (index) {
     DS_ChiTietTam.splice(index, 1);
-    renderDraftItems();
+    hien_thi_dong_tam();
 };
 
-function openInvoiceModal(invoice = null) {
+function mo_hop_thoai_hoa_don(invoice = null) {
     const todayIso = new Date().toISOString().split("T")[0];
-    document.getElementById("invoiceModalTitle").textContent = invoice
+    document.getElementById("tieu_de_hop_thoai_hoa_don").textContent = invoice
         ? `Cập nhật hóa đơn ${invoice.maHD}`
         : "Lập hóa đơn dịch vụ mới";
-    document.getElementById("editingMaHD").value = invoice ? invoice.maHD : "";
+    document.getElementById("dang_sua_ma_hd").value = invoice ? invoice.maHD : "";
 
-    const codeInput = document.getElementById("hdMaHD");
-    codeInput.value = invoice ? invoice.maHD : generateNextInvoiceCode();
+    const codeInput = document.getElementById("hd_ma_hd");
+    codeInput.value = invoice ? invoice.maHD : tao_ma_hoa_don_moi();
     codeInput.readOnly = Boolean(invoice);
 
-    document.getElementById("hdNgayLap").value = invoice ? invoice.ngayLap : todayIso;
-    document.getElementById("hdTenKH").value = invoice ? invoice.tenKH : "";
-    document.getElementById("hdSdt").value = invoice ? invoice.sdt : "";
-    document.getElementById("hdBienSo").value = invoice ? invoice.bienSo : "";
-    document.getElementById("hdPhuongThuc").value = invoice ? invoice.phuongThuc : "Chuyển khoản";
-    document.getElementById("hdTrangThai").value = invoice ? invoice.trangThai : "Chờ thanh toán";
-    document.getElementById("hdGhiChu").value = invoice ? invoice.ghiChu || "" : "";
+    document.getElementById("hd_ngay_lap").value = invoice ? invoice.ngayLap : todayIso;
+    document.getElementById("hd_ten_kh").value = invoice ? invoice.tenKH : "";
+    document.getElementById("hd_so_dien_thoai").value = invoice ? invoice.sdt : "";
+    document.getElementById("hd_bien_so").value = invoice ? invoice.bienSo : "";
+    document.getElementById("hd_phuong_thuc").value = invoice ? invoice.phuongThuc : "Chuyển khoản";
+    document.getElementById("hd_trang_thai").value = invoice ? invoice.trangThai : "Chờ thanh toán";
+    document.getElementById("hd_ghi_chu").value = invoice ? invoice.ghiChu || "" : "";
 
-    populatePromoSelect(invoice ? invoice.maKM || "" : "");
+    do_danh_sach_khuyen_mai(invoice ? invoice.maKM || "" : "");
     DS_ChiTietTam = invoice && Array.isArray(invoice.chiTiet)
         ? invoice.chiTiet.map(item => ({ ...item }))
         : (DS_DichVu[0]
             ? [{ maDV: DS_DichVu[0].maDV, tenDV: DS_DichVu[0].tenDV, soLuong: 1, donGia: DS_DichVu[0].gia }]
             : []);
 
-    renderDraftItems();
-    document.getElementById("invoiceModal")?.classList.add("open");
+    hien_thi_dong_tam();
+    document.getElementById("hop_thoai_hoa_don")?.classList.add("dang_mo");
 }
 
-function closeInvoiceModal() {
-    document.getElementById("invoiceModal")?.classList.remove("open");
+function dong_hop_thoai_hoa_don() {
+    document.getElementById("hop_thoai_hoa_don")?.classList.remove("dang_mo");
 }
 
-function closeInvoiceDetailModal() {
-    document.getElementById("invoiceDetailModal")?.classList.remove("open");
+function dong_hop_thoai_chi_tiet_hoa_don() {
+    document.getElementById("hop_thoai_chi_tiet_hoa_don")?.classList.remove("dang_mo");
 }
 
-window.viewInvoiceDetail = function (maHD) {
+window.xem_chi_tiet_hoa_don = function (maHD) {
     const inv = DS_HoaDonDichVu.find(item => item.maHD === maHD);
     if (!inv) return;
 
     currentDetailMaHD = inv.maHD;
-    const totals = computeInvoiceTotals(inv);
-    const statusClass = STATUS_CLASS_MAP[inv.trangThai] || "status-waiting";
+    const totals = tinh_tong_hoa_don(inv);
+    const statusClass = STATUS_CLASS_MAP[inv.trangThai] || "trang_thai_cho";
     const items = Array.isArray(inv.chiTiet) ? inv.chiTiet : [];
 
-    document.getElementById("invoiceDetailTitle").textContent = `Hóa đơn dịch vụ ${inv.maHD}`;
-    document.getElementById("invoiceDetailBody").innerHTML = `
-        <div class="detail-grid">
-            <div class="detail-item">
-                <span class="detail-label">Khách hàng &amp; SĐT</span>
-                <span class="detail-value">${escapeHtml(inv.tenKH)} - ${escapeHtml(inv.sdt)}</span>
+    document.getElementById("tieu_de_chi_tiet_hoa_don").textContent = `Hóa đơn dịch vụ ${inv.maHD}`;
+    document.getElementById("noi_dung_chi_tiet_hoa_don").innerHTML = `
+        <div class="luoi_chi_tiet">
+            <div class="muc_chi_tiet">
+                <span class="nhan_chi_tiet">Khách hàng &amp; SĐT</span>
+                <span class="gia_tri_chi_tiet">${thoat_ky_tu_html(inv.tenKH)} - ${thoat_ky_tu_html(inv.sdt)}</span>
             </div>
-            <div class="detail-item">
-                <span class="detail-label">Biển số xe</span>
-                <span class="detail-value">${escapeHtml(inv.bienSo)}</span>
+            <div class="muc_chi_tiet">
+                <span class="nhan_chi_tiet">Biển số xe</span>
+                <span class="gia_tri_chi_tiet">${thoat_ky_tu_html(inv.bienSo)}</span>
             </div>
-            <div class="detail-item">
-                <span class="detail-label">Ngày lập &amp; Hình thức</span>
-                <span class="detail-value">${escapeHtml(formatDateVN(inv.ngayLap))} (${escapeHtml(inv.phuongThuc)})</span>
+            <div class="muc_chi_tiet">
+                <span class="nhan_chi_tiet">Ngày lập &amp; Hình thức</span>
+                <span class="gia_tri_chi_tiet">${thoat_ky_tu_html(dinh_dang_ngay_vn(inv.ngayLap))} (${thoat_ky_tu_html(inv.phuongThuc)})</span>
             </div>
-            <div class="detail-item">
-                <span class="detail-label">Trạng thái</span>
-                <div><span class="status-badge ${statusClass}">${escapeHtml(inv.trangThai)}</span></div>
+            <div class="muc_chi_tiet">
+                <span class="nhan_chi_tiet">Trạng thái</span>
+                <div><span class="nhan_trang_thai ${statusClass}">${thoat_ky_tu_html(inv.trangThai)}</span></div>
             </div>
         </div>
 
-        <div class="line-items-wrapper">
-            <table class="line-items-table">
+        <div class="khung_bang_chi_tiet">
+            <table class="bang_chi_tiet_dong">
                 <thead>
                     <tr>
                         <th>STT</th>
@@ -530,76 +539,79 @@ window.viewInvoiceDetail = function (maHD) {
                     ${items.map((it, idx) => `
                         <tr>
                             <td>${idx + 1}</td>
-                            <td><strong>${escapeHtml(it.tenDV)}</strong></td>
+                            <td><strong>${thoat_ky_tu_html(it.tenDV)}</strong></td>
                             <td>${Number(it.soLuong) || 1}</td>
-                            <td>${escapeHtml(formatPriceVND(it.donGia))}</td>
-                            <td><strong>${escapeHtml(formatPriceVND((Number(it.soLuong) || 1) * (Number(it.donGia) || 0)))}</strong></td>
+                            <td>${thoat_ky_tu_html(dinh_dang_tien_vnd(it.donGia))}</td>
+                            <td><strong>${thoat_ky_tu_html(dinh_dang_tien_vnd((Number(it.soLuong) || 1) * (Number(it.donGia) || 0)))}</strong></td>
                         </tr>
                     `).join("")}
                 </tbody>
             </table>
         </div>
 
-        <div class="invoice-summary-box">
-            <div class="summary-line">
+        <div class="hop_tong_ket_hoa_don">
+            <div class="dong_tong_ket">
                 <span>Tạm tính:</span>
-                <strong>${escapeHtml(formatPriceVND(totals.tamTinh))}</strong>
+                <strong>${thoat_ky_tu_html(dinh_dang_tien_vnd(totals.tamTinh))}</strong>
             </div>
-            <div class="summary-line">
-                <span>Giảm giá (${totals.phanTram}%${inv.maKM ? ` - ${escapeHtml(inv.maKM)}` : ""}):</span>
-                <strong>- ${escapeHtml(formatPriceVND(totals.tienGiam))}</strong>
+            <div class="dong_tong_ket">
+                <span>Giảm giá (${totals.phanTram}%${inv.maKM ? ` - ${thoat_ky_tu_html(inv.maKM)}` : ""}):</span>
+                <strong>- ${thoat_ky_tu_html(dinh_dang_tien_vnd(totals.tienGiam))}</strong>
             </div>
-            <div class="summary-line total">
+            <div class="dong_tong_ket tong_cong">
                 <span>Tổng thanh toán:</span>
-                <strong>${escapeHtml(formatPriceVND(totals.tongTien))}</strong>
+                <strong>${thoat_ky_tu_html(dinh_dang_tien_vnd(totals.tongTien))}</strong>
             </div>
         </div>
 
         ${inv.ghiChu ? `
-            <div class="detail-item full">
-                <span class="detail-label">Ghi chú</span>
-                <span class="detail-value">${escapeHtml(inv.ghiChu)}</span>
+            <div class="muc_chi_tiet rong_toan_bo">
+                <span class="nhan_chi_tiet">Ghi chú</span>
+                <span class="gia_tri_chi_tiet">${thoat_ky_tu_html(inv.ghiChu)}</span>
             </div>
         ` : ""}
     `;
 
-    const markPaidBtn = document.getElementById("markPaidFromDetailBtn");
+    const markPaidBtn = document.getElementById("nut_thu_tien_tu_chi_tiet");
     if (markPaidBtn) {
         markPaidBtn.style.display = inv.trangThai === "Chờ thanh toán" ? "inline-flex" : "none";
     }
 
-    document.getElementById("invoiceDetailModal")?.classList.add("open");
+    document.getElementById("hop_thoai_chi_tiet_hoa_don")?.classList.add("dang_mo");
 };
 
-window.markInvoicePaid = function (maHD) {
+window.danh_dau_da_thanh_toan = function (maHD) {
     const found = DS_HoaDonDichVu.find(item => item.maHD === maHD);
     if (!found) return;
 
     found.trangThai = "Đã thanh toán";
-    saveInvoicesStorage();
-    renderInvoicesTable();
+    luu_kho_hoa_don_thanh_toan();
+    hien_thi_bang_hoa_don();
 };
 
-window.editInvoice = function (maHD) {
+window.sua_hoa_don = function (maHD) {
     const found = DS_HoaDonDichVu.find(item => item.maHD === maHD);
-    if (found) openInvoiceModal(found);
+    if (found) mo_hop_thoai_hoa_don(found);
 };
 
-window.deleteInvoice = function (maHD) {
+window.xoa_hoa_don = function (maHD) {
     if (!confirm(`Xóa hóa đơn ${maHD}?`)) return;
     DS_HoaDonDichVu = DS_HoaDonDichVu.filter(item => item.maHD !== maHD);
-    saveInvoicesStorage();
-    renderInvoicesTable();
+    luu_kho_hoa_don_thanh_toan();
+    hien_thi_bang_hoa_don();
 };
 
 /* =========================================
    HEADER QUẢN TRỊ & KHỞI TẠO
 ========================================= */
-function initAdminHeader() {
-    const placeholder = document.getElementById("header");
-    const adminMain = document.getElementById("adminMain");
-    const sidebar = document.getElementById("adminSidebar");
-    const topbar = placeholder?.querySelector(".admin-topbar");
+// =========================================
+// ADMIN LAYOUT (SIDEBAR & TOPBAR)
+// =========================================
+function khoi_tao_dau_trang_qt() {
+    const placeholder = document.getElementById("vung_dau_trang");
+    const adminMain = document.getElementById("khung_chinh_qt");
+    const sidebar = document.getElementById("thanh_ben_qt");
+    const topbar = placeholder?.querySelector(".thanh_tren_qt");
 
     if (placeholder && adminMain && topbar) {
         adminMain.insertBefore(topbar, adminMain.firstChild);
@@ -607,19 +619,19 @@ function initAdminHeader() {
     }
 
     const currentPage = window.location.pathname.split("/").pop() || "QL_HoaDonThanhToan.html";
-    document.querySelectorAll(".sidebar-nav .nav-item[data-page]").forEach(link => {
-        link.classList.toggle("active", link.dataset.page === currentPage);
+    document.querySelectorAll(".dieu_huong_thanh_ben .muc_dieu_huong[data-page]").forEach(link => {
+        link.classList.toggle("dang_chon", link.dataset.page === currentPage);
     });
 
-    const openSidebarBtn = document.getElementById("openSidebarBtn");
-    const closeSidebarBtn = document.getElementById("closeSidebarBtn");
-    const logoutBtn = document.getElementById("logoutBtn");
-    const searchInput = document.getElementById("dashboardSearch");
-    const adminNameDisplay = document.getElementById("adminNameDisplay");
+    const openSidebarBtn = document.getElementById("nut_mo_thanh_ben");
+    const closeSidebarBtn = document.getElementById("nut_dong_thanh_ben");
+    const logoutBtn = document.getElementById("nut_dang_xuat");
+    const searchInput = document.getElementById("o_tim_kiem_tong_quan");
+    const adminNameDisplay = document.getElementById("ten_hien_thi_qt");
 
     if (searchInput) {
         searchInput.placeholder = "Tìm mã HĐ, khách hàng, SĐT, biển số, dịch vụ...";
-        searchInput.addEventListener("input", renderInvoicesTable);
+        searchInput.addEventListener("input", hien_thi_bang_hoa_don);
     }
 
     const savedAdmin = localStorage.getItem("adminUsername");
@@ -629,11 +641,11 @@ function initAdminHeader() {
 
     openSidebarBtn?.addEventListener("click", (e) => {
         e.stopPropagation();
-        document.getElementById("adminSidebar")?.classList.add("open");
+        document.getElementById("thanh_ben_qt")?.classList.add("dang_mo");
     });
 
     closeSidebarBtn?.addEventListener("click", () => {
-        document.getElementById("adminSidebar")?.classList.remove("open");
+        document.getElementById("thanh_ben_qt")?.classList.remove("dang_mo");
     });
 
     logoutBtn?.addEventListener("click", () => {
@@ -643,10 +655,10 @@ function initAdminHeader() {
     });
 }
 
-function loadAdminHeader() {
-    const placeholder = document.getElementById("header");
+function tai_dau_trang_qt() {
+    const placeholder = document.getElementById("vung_dau_trang");
     if (!placeholder) {
-        initAdminHeader();
+        khoi_tao_dau_trang_qt();
         return Promise.resolve();
     }
 
@@ -657,50 +669,53 @@ function loadAdminHeader() {
         })
         .then(html => {
             placeholder.innerHTML = html;
-            initAdminHeader();
+            khoi_tao_dau_trang_qt();
         })
         .catch(err => {
             console.error("Lỗi tải header quản trị:", err);
-            initAdminHeader();
+            khoi_tao_dau_trang_qt();
         });
 }
 
+// =========================================
+// INITIALIZATION
+// =========================================
 document.addEventListener("DOMContentLoaded", () => {
-    checkAdminAuth();
-    initInvoicesData();
-    Promise.all([loadServicesCatalog(), loadPromosCatalog()]).then(() => {
-        renderInvoicesTable();
+    kiem_tra_dang_nhap_qt();
+    khoi_tao_du_lieu_hoa_don();
+    Promise.all([tai_danh_muc_dich_vu(), tai_danh_muc_khuyen_mai()]).then(() => {
+        hien_thi_bang_hoa_don();
     });
-    loadAdminHeader();
+    tai_dau_trang_qt();
 
-    document.getElementById("openAddInvoiceBtn")?.addEventListener("click", () => openInvoiceModal());
-    document.getElementById("closeInvoiceModal")?.addEventListener("click", closeInvoiceModal);
-    document.getElementById("cancelInvoiceModal")?.addEventListener("click", closeInvoiceModal);
+    document.getElementById("nut_mo_them_hoa_don")?.addEventListener("click", () => mo_hop_thoai_hoa_don());
+    document.getElementById("nut_dong_hop_thoai_hoa_don")?.addEventListener("click", dong_hop_thoai_hoa_don);
+    document.getElementById("nut_huy_hop_thoai_hoa_don")?.addEventListener("click", dong_hop_thoai_hoa_don);
 
-    document.getElementById("closeInvoiceDetailModal")?.addEventListener("click", closeInvoiceDetailModal);
-    document.getElementById("closeInvoiceDetailFooter")?.addEventListener("click", closeInvoiceDetailModal);
-    document.getElementById("printInvoiceBtn")?.addEventListener("click", () => window.print());
-    document.getElementById("markPaidFromDetailBtn")?.addEventListener("click", () => {
+    document.getElementById("nut_dong_chi_tiet_hoa_don")?.addEventListener("click", dong_hop_thoai_chi_tiet_hoa_don);
+    document.getElementById("nut_dong_chan_chi_tiet_hd")?.addEventListener("click", dong_hop_thoai_chi_tiet_hoa_don);
+    document.getElementById("nut_in_hoa_don")?.addEventListener("click", () => window.print());
+    document.getElementById("nut_thu_tien_tu_chi_tiet")?.addEventListener("click", () => {
         if (!currentDetailMaHD) return;
-        window.markInvoicePaid(currentDetailMaHD);
-        window.viewInvoiceDetail(currentDetailMaHD);
+        window.danh_dau_da_thanh_toan(currentDetailMaHD);
+        window.xem_chi_tiet_hoa_don(currentDetailMaHD);
     });
 
-    document.getElementById("invoiceModal")?.addEventListener("click", (e) => {
-        if (e.target.id === "invoiceModal") closeInvoiceModal();
+    document.getElementById("hop_thoai_hoa_don")?.addEventListener("click", (e) => {
+        if (e.target.id === "hop_thoai_hoa_don") dong_hop_thoai_hoa_don();
     });
-    document.getElementById("invoiceDetailModal")?.addEventListener("click", (e) => {
-        if (e.target.id === "invoiceDetailModal") closeInvoiceDetailModal();
+    document.getElementById("hop_thoai_chi_tiet_hoa_don")?.addEventListener("click", (e) => {
+        if (e.target.id === "hop_thoai_chi_tiet_hoa_don") dong_hop_thoai_chi_tiet_hoa_don();
     });
 
-    document.getElementById("hdSdt")?.addEventListener("input", (e) => {
+    document.getElementById("hd_so_dien_thoai")?.addEventListener("input", (e) => {
         e.target.value = e.target.value.replace(/\D/g, "");
     });
 
-    document.getElementById("hdMaKM")?.addEventListener("change", updateModalSummary);
+    document.getElementById("hd_ma_km")?.addEventListener("change", cap_nhat_tong_ket_hop_thoai);
 
-    document.getElementById("addServiceItemBtn")?.addEventListener("click", () => {
-        const picker = document.getElementById("servicePickerSelect");
+    document.getElementById("nut_them_dong_dich_vu")?.addEventListener("click", () => {
+        const picker = document.getElementById("chon_dich_vu_hoa_don");
         const maDV = picker?.value;
         const service = DS_DichVu.find(s => s.maDV === maDV);
         if (!service) return;
@@ -716,25 +731,25 @@ document.addEventListener("DOMContentLoaded", () => {
                 donGia: Number(service.gia) || 0
             });
         }
-        renderDraftItems();
+        hien_thi_dong_tam();
     });
 
-    document.querySelectorAll("#invoiceStatusFilter .filter-pill").forEach(btn => {
+    document.querySelectorAll("#loc_trang_thai_hoa_don .nut_loc").forEach(btn => {
         btn.addEventListener("click", () => {
-            document.querySelectorAll("#invoiceStatusFilter .filter-pill").forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
+            document.querySelectorAll("#loc_trang_thai_hoa_don .nut_loc").forEach(b => b.classList.remove("dang_chon"));
+            btn.classList.add("dang_chon");
             currentStatus = btn.dataset.status || "all";
-            renderInvoicesTable();
+            hien_thi_bang_hoa_don();
         });
     });
 
-    document.getElementById("invoiceForm")?.addEventListener("submit", (e) => {
+    document.getElementById("bieu_mau_hoa_don")?.addEventListener("submit", (e) => {
         e.preventDefault();
 
-        const sdt = document.getElementById("hdSdt").value.trim();
+        const sdt = document.getElementById("hd_so_dien_thoai").value.trim();
         if (!/^0\d{9,10}$/.test(sdt)) {
             alert("Số điện thoại cần bắt đầu bằng 0 và gồm 10 - 11 chữ số.");
-            document.getElementById("hdSdt").focus();
+            document.getElementById("hd_so_dien_thoai").focus();
             return;
         }
 
@@ -743,28 +758,28 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        const editingMaHD = document.getElementById("editingMaHD").value;
-        const maHD = document.getElementById("hdMaHD").value.trim().toUpperCase();
+        const editingMaHD = document.getElementById("dang_sua_ma_hd").value;
+        const maHD = document.getElementById("hd_ma_hd").value.trim().toUpperCase();
         if (!editingMaHD && DS_HoaDonDichVu.some(inv => inv.maHD === maHD)) {
             alert(`Mã hóa đơn ${maHD} đã tồn tại.`);
             return;
         }
 
-        const maKM = document.getElementById("hdMaKM").value;
-        const phanTramGiam = getSelectedPromoDiscount();
+        const maKM = document.getElementById("hd_ma_km").value;
+        const phanTramGiam = lay_phan_tram_giam_khuyen_mai();
 
         const payload = {
             maHD,
-            tenKH: document.getElementById("hdTenKH").value.trim(),
+            tenKH: document.getElementById("hd_ten_kh").value.trim(),
             sdt,
-            bienSo: document.getElementById("hdBienSo").value.trim().toUpperCase(),
-            ngayLap: document.getElementById("hdNgayLap").value,
-            phuongThuc: document.getElementById("hdPhuongThuc").value,
+            bienSo: document.getElementById("hd_bien_so").value.trim().toUpperCase(),
+            ngayLap: document.getElementById("hd_ngay_lap").value,
+            phuongThuc: document.getElementById("hd_phuong_thuc").value,
             maKM,
             phanTramGiam,
-            trangThai: document.getElementById("hdTrangThai").value,
+            trangThai: document.getElementById("hd_trang_thai").value,
             chiTiet: DS_ChiTietTam.map(it => ({ ...it })),
-            ghiChu: document.getElementById("hdGhiChu").value.trim()
+            ghiChu: document.getElementById("hd_ghi_chu").value.trim()
         };
 
         if (editingMaHD) {
@@ -773,16 +788,16 @@ document.addEventListener("DOMContentLoaded", () => {
             DS_HoaDonDichVu.unshift(payload);
         }
 
-        saveInvoicesStorage();
-        renderInvoicesTable();
-        closeInvoiceModal();
+        luu_kho_hoa_don_thanh_toan();
+        hien_thi_bang_hoa_don();
+        dong_hop_thoai_hoa_don();
     });
 
     document.addEventListener("click", (e) => {
-        const sidebar = document.getElementById("adminSidebar");
-        const openBtn = document.getElementById("openSidebarBtn");
-        if (sidebar?.classList.contains("open") && !sidebar.contains(e.target) && !openBtn?.contains(e.target)) {
-            sidebar.classList.remove("open");
+        const sidebar = document.getElementById("thanh_ben_qt");
+        const openBtn = document.getElementById("nut_mo_thanh_ben");
+        if (sidebar?.classList.contains("dang_mo") && !sidebar.contains(e.target) && !openBtn?.contains(e.target)) {
+            sidebar.classList.remove("dang_mo");
         }
     });
 });

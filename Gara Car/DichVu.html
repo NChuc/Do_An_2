@@ -13,27 +13,27 @@
 </head>
 <body>
 
-    <div id="header"></div>
+    <div id="vung_dau_trang"></div>
 
     <main>
-        <section class="page-banner">
-            <div class="banner-content">
+        <section class="banner_trang">
+            <div class="noi_dung_banner">
                 <h1>DỊCH VỤ CHĂM SÓC XE TOÀN DIỆN</h1>
                 <p>Khám phá các giải pháp nâng cấp và làm đẹp xế yêu của bạn</p>
             </div>
         </section>
 
         <!-- lọc dịch vụ -->
-        <section class="container filter-section">
-            <div class="filter-bar">
-                <div class="filter-group">
-                    <label for="filterName"><i class="fas fa-search"></i> Tên dịch vụ</label>
-                    <input type="text" id="filterName" placeholder="Nhập tên dịch vụ (VD: kính, cửa hít...)">
+        <section class="khung_chua khu_vuc_bo_loc">
+            <div class="thanh_bo_loc">
+                <div class="nhom_bo_loc">
+                    <label for="loc_ten_dich_vu"><i class="fas fa-search"></i> Tên dịch vụ</label>
+                    <input type="text" id="loc_ten_dich_vu" placeholder="Nhập tên dịch vụ (VD: kính, cửa hít...)">
                 </div>
 
-                <div class="filter-group">
-                    <label for="filterPrice"><i class="fas fa-tag"></i> Khoảng giá</label>
-                    <select id="filterPrice">
+                <div class="nhom_bo_loc">
+                    <label for="loc_gia_dich_vu"><i class="fas fa-tag"></i> Khoảng giá</label>
+                    <select id="loc_gia_dich_vu">
                         <option value="all">-- Tất cả mức giá --</option>
                         <option value="under-1m">Dưới 1.000.000 đ</option>
                         <option value="1m-5m">1.000.000 đ - 5.000.000 đ</option>
@@ -42,52 +42,52 @@
                     </select>
                 </div>
 
-                <div class="filter-group">
-                    <label for="filterMaterial"><i class="fas fa-tools"></i> Vật tư đi kèm</label>
-                    <select id="filterMaterial">
+                <div class="nhom_bo_loc">
+                    <label for="loc_vat_tu_dich_vu"><i class="fas fa-tools"></i> Vật tư đi kèm</label>
+                    <select id="loc_vat_tu_dich_vu">
                         <option value="all">-- Tất cả vật tư --</option>
                         <!-- JS tự động lấy danh sách duy nhất từ vatTuDiKem -->
                     </select>
                 </div>
 
-                <button type="button" id="resetFilterBtn" class="btn-reset-filter" title="Xóa bộ lọc">
+                <button type="button" id="nut_dat_lai_bo_loc" class="nut_dat_lai_bo_loc" title="Xóa bộ lọc">
                     <i class="fas fa-rotate-left"></i> Đặt lại
                 </button>
             </div>
         </section>
 
-        <section class="container">
-            <div class="service-grid all-grid" id="service-list">
+        <section class="khung_chua">
+            <div class="luoi_dich_vu luoi_tat_ca" id="danh_sach_dich_vu">
                 <!-- render dich vu hien thi -->
             </div>
         </section>
 
         <!-- khung popup -->
-        <div id="serviceModal" class="modal-overlay">
-            <div class="modal-content">
-                <span class="close-modal" onclick="closeModal()">&times;</span>
+        <div id="hop_thoai_dich_vu" class="lop_phu_hop_thoai">
+            <div class="noi_dung_hop_thoai">
+                <span class="dong_hop_thoai" onclick="dong_hop_thoai_dich_vu()">&times;</span>
                 
-                <div class="modal-body">
-                    <img id="modal-img" src="" alt="Hình ảnh dịch vụ" class="modal-img-rounded">
-                    <h2 id="modal-title" class="modal-title"></h2>
-                    <p id="modal-short-desc" class="modal-short-desc"></p>
+                <div class="than_hop_thoai">
+                    <img id="anh_hop_thoai" src="" alt="Hình ảnh dịch vụ" class="anh_bo_tron_hop_thoai">
+                    <h2 id="tieu_de_hop_thoai" class="tieu_de_hop_thoai"></h2>
+                    <p id="mo_ta_ngan_hop_thoai" class="mo_ta_ngan_hop_thoai"></p>
                     
-                    <div class="modal-details">
+                    <div class="chi_tiet_hop_thoai">
                         <h4><i class="fas fa-info-circle"></i> Chi tiết dịch vụ:</h4>
-                        <p id="modal-long-desc"></p>
+                        <p id="mo_ta_chi_tiet_hop_thoai"></p>
                         
                         <h4><i class="fas fa-tools"></i> Vật tư đi kèm:</h4>
-                        <ul id="modal-materials" class="modal-materials-list"></ul>
+                        <ul id="danh_sach_vat_tu_hop_thoai" class="danh_sach_vat_tu_hop_thoai"></ul>
                     </div>
                 </div>
                 
-                <div class="modal-footer">
-                    <div class="modal-price" id="modal-price"></div>
-                    <div class="modal-actions">
-                        <a href="tel:0987654321" class="btn-call" title="Gọi tư vấn">
+                <div class="chan_hop_thoai">
+                    <div class="gia_hop_thoai" id="gia_hop_thoai"></div>
+                    <div class="hanh_dong_hop_thoai">
+                        <a href="tel:0987654321" class="nut_goi_dien" title="Gọi tư vấn">
                             <i class="fas fa-phone-volume"></i>
                         </a>
-                        <button type="button" id="modal-book-btn" class="btn-primary" onclick="bookFromModal()">
+                        <button type="button" id="nut_dat_lich_hop_thoai" class="nut_chinh" onclick="dat_lich_tu_hop_thoai()">
                             Đặt lịch ngay
                         </button>
                     </div>
@@ -96,7 +96,7 @@
         </div>
     </main>
 
-    <div id="footer"></div>
+    <div id="vung_chan_trang"></div>
 
     <script src="js/user_js/DichVu.js"></script>
 </body>

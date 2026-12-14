@@ -1,11 +1,14 @@
-.header-actions {
+/* =========================================
+   HEADER ACTIONS, TABLE & BADGES
+========================================= */
+.nhom_hanh_dong_dau_trang {
     display: flex;
     align-items: center;
     gap: 10px;
     flex-wrap: wrap;
 }
 
-.btn-outline-pill {
+.nut_vien_tron {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -22,40 +25,40 @@
     white-space: nowrap;
 }
 
-.btn-outline-pill:hover {
+.nut_vien_tron:hover {
     background-color: var(--primary-color, #A31C1B);
     color: #ffffff;
 }
 
-.stack-cell {
+.o_xep_chong {
     display: flex;
     flex-direction: column;
     gap: 2px;
 }
 
-.sub-meta {
+.thong_tin_phu {
     font-size: 12px;
     color: var(--text-muted, #666666);
 }
 
-.money-text {
+.chu_so_tien {
     color: var(--primary-color, #A31C1B);
     font-weight: 800;
     white-space: nowrap;
 }
 
-.status-out {
+.trang_thai_het_hang {
     background-color: #f3f4f6;
     color: #6b7280;
 }
 
-.row-actions {
+.hanh_dong_hang {
     display: flex;
     align-items: center;
     gap: 6px;
 }
 
-.btn-icon-pill {
+.nut_bieu_tuong_tron {
     width: 34px;
     height: 34px;
     border-radius: 50px;
@@ -70,24 +73,26 @@
     transition: all 0.2s ease;
 }
 
-.btn-icon-pill:hover {
+.nut_bieu_tuong_tron:hover {
     background-color: var(--primary-color, #A31C1B);
     border-color: var(--primary-color, #A31C1B);
     color: #ffffff;
 }
 
-.btn-icon-pill.restock:hover {
+.nut_bieu_tuong_tron.restock:hover {
     background-color: #1e7e46;
     border-color: #1e7e46;
 }
 
-.btn-icon-pill.delete:hover {
+.nut_bieu_tuong_tron.delete:hover {
     background-color: #7a1010;
     border-color: #7a1010;
 }
 
-/* MODAL */
-.modal-backdrop {
+/* =========================================
+   MODAL & FORM
+========================================= */
+.nen_hop_thoai {
     display: none;
     position: fixed;
     inset: 0;
@@ -98,11 +103,11 @@
     padding: 16px;
 }
 
-.modal-backdrop.open {
+.nen_hop_thoai.open {
     display: flex;
 }
 
-.modal-box {
+.khung_hop_thoai {
     width: 100%;
     max-width: 640px;
     background-color: #ffffff;
@@ -113,20 +118,20 @@
     overflow-y: auto;
 }
 
-.modal-header {
+.dau_hop_thoai {
     display: flex;
     align-items: center;
     justify-content: space-between;
     margin-bottom: 18px;
 }
 
-.modal-header h3 {
+.dau_hop_thoai h3 {
     font-size: 20px;
     font-weight: 800;
     color: var(--text-dark, #222222);
 }
 
-.modal-close {
+.nut_dong_hop_thoai {
     width: 38px;
     height: 38px;
     border-radius: 50px;
@@ -140,39 +145,39 @@
     transition: all 0.2s ease;
 }
 
-.modal-close:hover {
+.nut_dong_hop_thoai:hover {
     background-color: var(--primary-color, #A31C1B);
     border-color: var(--primary-color, #A31C1B);
     color: #ffffff;
 }
 
-.modal-form {
+.bieu_mau_hop_thoai {
     display: flex;
     flex-direction: column;
     gap: 14px;
 }
 
-.form-row {
+.hang_bieu_mau {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 14px;
 }
 
-.form-group {
+.nhom_truong_nhap {
     display: flex;
     flex-direction: column;
     gap: 6px;
     min-width: 0;
 }
 
-.form-group label {
+.nhom_truong_nhap label {
     font-size: 13px;
     font-weight: 700;
     color: var(--text-dark, #222222);
 }
 
-.form-group input,
-.form-group select {
+.nhom_truong_nhap input,
+.nhom_truong_nhap select {
     width: 100%;
     padding: 11px 18px;
     border-radius: 50px;
@@ -184,17 +189,17 @@
     transition: border-color 0.2s ease;
 }
 
-.form-group input[readonly] {
+.nhom_truong_nhap input[readonly] {
     background-color: #f8f8fa;
     color: var(--text-muted, #666666);
 }
 
-.form-group input:focus,
-.form-group select:focus {
+.nhom_truong_nhap input:focus,
+.nhom_truong_nhap select:focus {
     border-color: var(--primary-color, #A31C1B);
 }
 
-.modal-footer {
+.chan_hop_thoai {
     display: flex;
     justify-content: flex-end;
     gap: 10px;
@@ -202,12 +207,15 @@
     flex-wrap: wrap;
 }
 
+/* =========================================
+   RESPONSIVE
+========================================= */
 @media (max-width: 640px) {
-    .form-row {
+    .hang_bieu_mau {
         grid-template-columns: 1fr;
     }
 
-    .modal-box {
+    .khung_hop_thoai {
         padding: 20px;
     }
 }

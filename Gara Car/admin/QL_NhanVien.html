@@ -13,24 +13,24 @@
     <link rel="stylesheet" href="../css/admin_css/QL_NhanVien.css">
 </head>
 <body>
-    <div class="admin-layout" id="adminLayoutRoot">
+    <div class="bo_cuc_qt" id="khung_bo_cuc_qt">
         <!-- NẠP SIDEBAR + TOPBAR TỪ includes/header_adm.html -->
-        <div id="header"></div>
+        <div id="vung_dau_trang"></div>
 
         <!-- NỘI DUNG CHÍNH -->
-        <div class="admin-main" id="adminMain">
-            <main class="admin-content">
-                <div class="page-header">
+        <div class="khung_chinh_qt" id="khung_chinh_qt">
+            <main class="noi_dung_qt">
+                <div class="dau_trang">
                     <div>
-                        <h1 class="page-title">Nhân sự &amp; Lương</h1>
-                        <p class="page-subtitle">Quản lý hồ sơ nhân viên, phân công bộ phận, chấm công và tính lương hàng tháng</p>
+                        <h1 class="tieu_de">Nhân sự &amp; Lương</h1>
+                        <p class="phu_de">Quản lý hồ sơ nhân viên, phân công bộ phận, chấm công và tính lương hàng tháng</p>
                     </div>
-                    <div class="header-actions">
-                        <button type="button" class="btn-outline-pill" id="openPayrollBtn">
+                    <div class="nhom_hanh_dong_dau_trang">
+                        <button type="button" class="nut_vien_tron" id="nut_mo_tao_bang_luong">
                             <i class="fas fa-calculator"></i>
                             <span>Chấm công &amp; Tính lương</span>
                         </button>
-                        <button type="button" class="btn-admin-primary" id="openAddStaffBtn">
+                        <button type="button" class="nut_chinh_qt" id="nut_mo_them_nhan_vien">
                             <i class="fas fa-user-plus"></i>
                             <span>Thêm nhân viên</span>
                         </button>
@@ -38,70 +38,70 @@
                 </div>
 
                 <!-- 4 THẺ KPI -->
-                <section class="kpi-grid">
-                    <div class="kpi-card">
-                        <div class="kpi-icon">
+                <section class="luoi_chi_so">
+                    <div class="the_chi_so">
+                        <div class="bieu_tuong_chi_so">
                             <i class="fas fa-users-gear"></i>
                         </div>
-                        <div class="kpi-info">
-                            <span class="kpi-label">Tổng nhân sự</span>
-                            <strong class="kpi-value" id="kpiTotalStaff">0</strong>
-                            <span class="kpi-note">Hồ sơ đang lưu trữ</span>
+                        <div class="thong_tin_chi_so">
+                            <span class="nhan_chi_so">Tổng nhân sự</span>
+                            <strong class="gia_tri_chi_so" id="chi_so_tong_nhan_su">0</strong>
+                            <span class="ghi_chu_chi_so">Hồ sơ đang lưu trữ</span>
                         </div>
                     </div>
 
-                    <div class="kpi-card">
-                        <div class="kpi-icon">
+                    <div class="the_chi_so">
+                        <div class="bieu_tuong_chi_so">
                             <i class="fas fa-user-check"></i>
                         </div>
-                        <div class="kpi-info">
-                            <span class="kpi-label">Đang làm việc</span>
-                            <strong class="kpi-value" id="kpiActiveStaff">0</strong>
-                            <span class="kpi-note">Nhân sự hoạt động</span>
+                        <div class="thong_tin_chi_so">
+                            <span class="nhan_chi_so">Đang làm việc</span>
+                            <strong class="gia_tri_chi_so" id="chi_so_nhan_su_lam_viec">0</strong>
+                            <span class="ghi_chu_chi_so">Nhân sự hoạt động</span>
                         </div>
                     </div>
 
-                    <div class="kpi-card">
-                        <div class="kpi-icon">
+                    <div class="the_chi_so">
+                        <div class="bieu_tuong_chi_so">
                             <i class="fas fa-screwdriver-wrench"></i>
                         </div>
-                        <div class="kpi-info">
-                            <span class="kpi-label">Kỹ thuật viên</span>
-                            <strong class="kpi-value" id="kpiTechStaff">0</strong>
-                            <span class="kpi-note">Trực tiếp thi công xưởng</span>
+                        <div class="thong_tin_chi_so">
+                            <span class="nhan_chi_so">Kỹ thuật viên</span>
+                            <strong class="gia_tri_chi_so" id="chi_so_ky_thuat_vien">0</strong>
+                            <span class="ghi_chu_chi_so">Trực tiếp thi công xưởng</span>
                         </div>
                     </div>
 
-                    <div class="kpi-card">
-                        <div class="kpi-icon">
+                    <div class="the_chi_so">
+                        <div class="bieu_tuong_chi_so">
                             <i class="fas fa-money-check-dollar"></i>
                         </div>
-                        <div class="kpi-info">
-                            <span class="kpi-label">Quỹ lương tháng</span>
-                            <strong class="kpi-value" id="kpiTotalPayroll">0 đ</strong>
-                            <span class="kpi-note" id="kpiPayrollMonthNote">Thực lĩnh tháng đang chọn</span>
+                        <div class="thong_tin_chi_so">
+                            <span class="nhan_chi_so">Quỹ lương tháng</span>
+                            <strong class="gia_tri_chi_so" id="chi_so_tong_quy_luong">0 đ</strong>
+                            <span class="ghi_chu_chi_so" id="ghi_chu_thang_luong">Thực lĩnh tháng đang chọn</span>
                         </div>
                     </div>
                 </section>
 
                 <!-- BẢNG 1: DANH SÁCH NHÂN SỰ -->
-                <section class="panel-card">
-                    <div class="panel-header">
+                <section class="the_bang">
+                    <div class="dau_bang">
                         <div>
-                            <h2 class="panel-title">Danh sách nhân viên</h2>
-                            <p class="panel-desc">Tra cứu theo mã NV, họ tên, số điện thoại, chuyên môn hoặc lọc theo chức vụ</p>
+                            <h2 class="tieu_de_bang">Danh sách nhân viên</h2>
+                            <p class="mo_ta_bang">Tra cứu theo mã NV, họ tên, số điện thoại, chuyên môn hoặc lọc theo chức vụ</p>
                         </div>
-                        <div class="filter-pills" id="staffRoleFilter">
-                            <button type="button" class="filter-pill active" data-role="all">Tất cả</button>
-                            <button type="button" class="filter-pill" data-role="Quản lý">Quản lý</button>
-                            <button type="button" class="filter-pill" data-role="Kỹ thuật viên">Kỹ thuật viên</button>
-                            <button type="button" class="filter-pill" data-role="Tư vấn &amp; CSKH">Tư vấn &amp; CSKH</button>
-                            <button type="button" class="filter-pill" data-role="Nghỉ việc">Nghỉ việc</button>
+                        <div class="nhom_nut_loc" id="loc_chuc_vu_nhan_vien">
+                            <button type="button" class="nut_loc dang_chon" data-role="all">Tất cả</button>
+                            <button type="button" class="nut_loc" data-role="Quản lý">Quản lý</button>
+                            <button type="button" class="nut_loc" data-role="Kỹ thuật viên">Kỹ thuật viên</button>
+                            <button type="button" class="nut_loc" data-role="Tư vấn &amp; CSKH">Tư vấn &amp; CSKH</button>
+                            <button type="button" class="nut_loc" data-role="Nghỉ việc">Nghỉ việc</button>
                         </div>
                     </div>
 
-                    <div class="table-responsive">
-                        <table class="admin-table">
+                    <div class="khung_bang_cuon">
+                        <table class="bang_qt">
                             <thead>
                                 <tr>
                                     <th>Mã NV</th>
@@ -113,30 +113,30 @@
                                     <th>Thao tác</th>
                                 </tr>
                             </thead>
-                            <tbody id="staffTableBody"></tbody>
+                            <tbody id="than_bang_nhan_vien"></tbody>
                         </table>
                     </div>
                 </section>
 
                 <!-- BẢNG 2: BẢNG LƯƠNG HÀNG THÁNG -->
-                <section class="panel-card">
-                    <div class="panel-header">
+                <section class="the_bang">
+                    <div class="dau_bang">
                         <div>
-                            <h2 class="panel-title">Bảng chấm công &amp; Lương tháng</h2>
-                            <p class="panel-desc">Công thức thực lĩnh = Lương cơ bản × (Ngày công / 26) + Phụ cấp + Thưởng − Khấu trừ</p>
+                            <h2 class="tieu_de_bang">Bảng chấm công &amp; Lương tháng</h2>
+                            <p class="mo_ta_bang">Công thức thực lĩnh = Lương cơ bản × (Ngày công / 26) + Phụ cấp + Thưởng − Khấu trừ</p>
                         </div>
-                        <div class="payroll-controls">
-                            <input type="month" id="payrollMonthFilter" class="month-pill-input" title="Chọn tháng lương">
-                            <div class="filter-pills" id="payrollStatusFilter">
-                                <button type="button" class="filter-pill active" data-status="all">Tất cả</button>
-                                <button type="button" class="filter-pill" data-status="Đã chi trả">Đã chi trả</button>
-                                <button type="button" class="filter-pill" data-status="Chờ chi trả">Chờ chi trả</button>
+                        <div class="dieu_khien_bang_luong">
+                            <input type="month" id="loc_thang_bang_luong" class="o_chon_thang" title="Chọn tháng lương">
+                            <div class="nhom_nut_loc" id="loc_trang_thai_bang_luong">
+                                <button type="button" class="nut_loc dang_chon" data-status="all">Tất cả</button>
+                                <button type="button" class="nut_loc" data-status="Đã chi trả">Đã chi trả</button>
+                                <button type="button" class="nut_loc" data-status="Chờ chi trả">Chờ chi trả</button>
                             </div>
                         </div>
                     </div>
 
-                    <div class="table-responsive">
-                        <table class="admin-table">
+                    <div class="khung_bang_cuon">
+                        <table class="bang_qt">
                             <thead>
                                 <tr>
                                     <th>Mã phiếu</th>
@@ -149,7 +149,7 @@
                                     <th>Thao tác</th>
                                 </tr>
                             </thead>
-                            <tbody id="payrollTableBody"></tbody>
+                            <tbody id="than_bang_luong"></tbody>
                         </table>
                     </div>
                 </section>
@@ -158,24 +158,24 @@
     </div>
 
     <!-- MODAL THÊM / SỬA NHÂN VIÊN -->
-    <div class="modal-backdrop" id="staffModal">
-        <div class="modal-box">
-            <div class="modal-header">
-                <h3 id="staffModalTitle">Thêm nhân viên mới</h3>
-                <button type="button" class="modal-close" id="closeStaffModal" title="Đóng">
+    <div class="nen_hop_thoai" id="hop_thoai_nhan_vien">
+        <div class="khung_hop_thoai">
+            <div class="dau_hop_thoai">
+                <h3 id="tieu_de_hop_thoai_nhan_vien">Thêm nhân viên mới</h3>
+                <button type="button" class="nut_dong_hop_thoai" id="nut_dong_hop_thoai_nhan_vien" title="Đóng">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
-            <form id="staffForm" class="modal-form">
-                <input type="hidden" id="editingMaNV">
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="nvMaNV">Mã nhân viên *</label>
-                        <input type="text" id="nvMaNV" required placeholder="VD: NV06">
+            <form id="bieu_mau_nhan_vien" class="bieu_mau_hop_thoai">
+                <input type="hidden" id="dang_sua_ma_nv">
+                <div class="hang_bieu_mau">
+                    <div class="nhom_truong_nhap">
+                        <label for="nv_ma_nv">Mã nhân viên *</label>
+                        <input type="text" id="nv_ma_nv" required placeholder="VD: NV06">
                     </div>
-                    <div class="form-group">
-                        <label for="nvTrangThai">Trạng thái làm việc</label>
-                        <select id="nvTrangThai">
+                    <div class="nhom_truong_nhap">
+                        <label for="nv_trang_thai">Trạng thái làm việc</label>
+                        <select id="nv_trang_thai">
                             <option value="Đang làm việc">Đang làm việc</option>
                             <option value="Tạm nghỉ">Tạm nghỉ</option>
                             <option value="Nghỉ việc">Nghỉ việc</option>
@@ -183,144 +183,144 @@
                     </div>
                 </div>
 
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="nvHoTen">Họ và tên *</label>
-                        <input type="text" id="nvHoTen" required placeholder="VD: Nguyễn Văn An">
+                <div class="hang_bieu_mau">
+                    <div class="nhom_truong_nhap">
+                        <label for="nv_ho_ten">Họ và tên *</label>
+                        <input type="text" id="nv_ho_ten" required placeholder="VD: Nguyễn Văn An">
                     </div>
-                    <div class="form-group">
-                        <label for="nvSdt">Số điện thoại *</label>
-                        <input type="text" id="nvSdt" maxlength="11" inputmode="numeric" required placeholder="09xxxxxxxx">
+                    <div class="nhom_truong_nhap">
+                        <label for="nv_so_dien_thoai">Số điện thoại *</label>
+                        <input type="text" id="nv_so_dien_thoai" maxlength="11" inputmode="numeric" required placeholder="09xxxxxxxx">
                     </div>
                 </div>
 
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="nvChucVu">Chức vụ *</label>
-                        <select id="nvChucVu">
+                <div class="hang_bieu_mau">
+                    <div class="nhom_truong_nhap">
+                        <label for="nv_chuc_vu">Chức vụ *</label>
+                        <select id="nv_chuc_vu">
                             <option value="Kỹ thuật viên">Kỹ thuật viên</option>
                             <option value="Tư vấn &amp; CSKH">Tư vấn &amp; CSKH</option>
                             <option value="Quản lý">Quản lý</option>
                             <option value="Kế toán / Thu ngân">Kế toán / Thu ngân</option>
                         </select>
                     </div>
-                    <div class="form-group">
-                        <label for="nvChuyenMon">Chuyên môn / Bộ phận</label>
-                        <input type="text" id="nvChuyenMon" placeholder="VD: Dán phim &amp; Phủ Ceramic">
+                    <div class="nhom_truong_nhap">
+                        <label for="nv_chuyen_mon">Chuyên môn / Bộ phận</label>
+                        <input type="text" id="nv_chuyen_mon" placeholder="VD: Dán phim &amp; Phủ Ceramic">
                     </div>
                 </div>
 
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="nvEmail">Email</label>
-                        <input type="email" id="nvEmail" placeholder="nhanvien@autogara.vn">
+                <div class="hang_bieu_mau">
+                    <div class="nhom_truong_nhap">
+                        <label for="nv_email">Email</label>
+                        <input type="email" id="nv_email" placeholder="nhanvien@autogara.vn">
                     </div>
-                    <div class="form-group">
-                        <label for="nvNgayVaoLam">Ngày vào làm *</label>
-                        <input type="date" id="nvNgayVaoLam" required>
-                    </div>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="nvLuongCoBan">Lương cơ bản (VNĐ) *</label>
-                        <input type="number" id="nvLuongCoBan" min="0" step="100000" required placeholder="VD: 10000000">
-                    </div>
-                    <div class="form-group">
-                        <label for="nvPhuCap">Phụ cấp mặc định (VNĐ)</label>
-                        <input type="number" id="nvPhuCap" min="0" step="50000" value="800000">
+                    <div class="nhom_truong_nhap">
+                        <label for="nv_ngay_vao_lam">Ngày vào làm *</label>
+                        <input type="date" id="nv_ngay_vao_lam" required>
                     </div>
                 </div>
 
-                <div class="modal-footer">
-                    <button type="button" class="btn-outline-pill" id="cancelStaffModal">Hủy</button>
-                    <button type="submit" class="btn-admin-primary">Lưu nhân viên</button>
+                <div class="hang_bieu_mau">
+                    <div class="nhom_truong_nhap">
+                        <label for="nv_luong_co_ban">Lương cơ bản (VNĐ) *</label>
+                        <input type="number" id="nv_luong_co_ban" min="0" step="100000" required placeholder="VD: 10000000">
+                    </div>
+                    <div class="nhom_truong_nhap">
+                        <label for="nv_phu_cap">Phụ cấp mặc định (VNĐ)</label>
+                        <input type="number" id="nv_phu_cap" min="0" step="50000" value="800000">
+                    </div>
+                </div>
+
+                <div class="chan_hop_thoai">
+                    <button type="button" class="nut_vien_tron" id="nut_huy_hop_thoai_nhan_vien">Hủy</button>
+                    <button type="submit" class="nut_chinh_qt">Lưu nhân viên</button>
                 </div>
             </form>
         </div>
     </div>
 
     <!-- MODAL CHẤM CÔNG & TÍNH LƯƠNG -->
-    <div class="modal-backdrop" id="payrollModal">
-        <div class="modal-box">
-            <div class="modal-header">
-                <h3 id="payrollModalTitle">Chấm công &amp; Tính lương</h3>
-                <button type="button" class="modal-close" id="closePayrollModal" title="Đóng">
+    <div class="nen_hop_thoai" id="hop_thoai_bang_luong">
+        <div class="khung_hop_thoai">
+            <div class="dau_hop_thoai">
+                <h3 id="tieu_de_hop_thoai_bang_luong">Chấm công &amp; Tính lương</h3>
+                <button type="button" class="nut_dong_hop_thoai" id="nut_dong_hop_thoai_bang_luong" title="Đóng">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
-            <form id="payrollForm" class="modal-form">
-                <input type="hidden" id="editingMaBL">
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="blMaBL">Mã phiếu lương *</label>
-                        <input type="text" id="blMaBL" required placeholder="VD: BL006">
+            <form id="bieu_mau_bang_luong" class="bieu_mau_hop_thoai">
+                <input type="hidden" id="dang_sua_ma_bl">
+                <div class="hang_bieu_mau">
+                    <div class="nhom_truong_nhap">
+                        <label for="bl_ma_bl">Mã phiếu lương *</label>
+                        <input type="text" id="bl_ma_bl" required placeholder="VD: BL006">
                     </div>
-                    <div class="form-group">
-                        <label for="blThang">Tháng lương *</label>
-                        <input type="month" id="blThang" required>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="blMaNV">Nhân viên *</label>
-                    <select id="blMaNV" required></select>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="blNgayCong">Số ngày công (chuẩn 26) *</label>
-                        <input type="number" id="blNgayCong" min="0" max="31" step="0.5" required value="26">
-                    </div>
-                    <div class="form-group">
-                        <label for="blLuongCoBan">Lương cơ bản (VNĐ) *</label>
-                        <input type="number" id="blLuongCoBan" min="0" step="100000" required>
+                    <div class="nhom_truong_nhap">
+                        <label for="bl_thang">Tháng lương *</label>
+                        <input type="month" id="bl_thang" required>
                     </div>
                 </div>
 
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="blPhuCap">Phụ cấp (VNĐ)</label>
-                        <input type="number" id="blPhuCap" min="0" step="50000" value="0">
+                <div class="nhom_truong_nhap">
+                    <label for="bl_ma_nv">Nhân viên *</label>
+                    <select id="bl_ma_nv" required></select>
+                </div>
+
+                <div class="hang_bieu_mau">
+                    <div class="nhom_truong_nhap">
+                        <label for="bl_ngay_cong">Số ngày công (chuẩn 26) *</label>
+                        <input type="number" id="bl_ngay_cong" min="0" max="31" step="0.5" required value="26">
                     </div>
-                    <div class="form-group">
-                        <label for="blThuong">Thưởng KPI / Doanh số (VNĐ)</label>
-                        <input type="number" id="blThuong" min="0" step="50000" value="0">
+                    <div class="nhom_truong_nhap">
+                        <label for="bl_luong_co_ban">Lương cơ bản (VNĐ) *</label>
+                        <input type="number" id="bl_luong_co_ban" min="0" step="100000" required>
                     </div>
                 </div>
 
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="blKhauTru">Khấu trừ / Tạm ứng (VNĐ)</label>
-                        <input type="number" id="blKhauTru" min="0" step="50000" value="0">
+                <div class="hang_bieu_mau">
+                    <div class="nhom_truong_nhap">
+                        <label for="bl_phu_cap">Phụ cấp (VNĐ)</label>
+                        <input type="number" id="bl_phu_cap" min="0" step="50000" value="0">
                     </div>
-                    <div class="form-group">
-                        <label for="blTrangThai">Trạng thái chi trả</label>
-                        <select id="blTrangThai">
+                    <div class="nhom_truong_nhap">
+                        <label for="bl_thuong">Thưởng KPI / Doanh số (VNĐ)</label>
+                        <input type="number" id="bl_thuong" min="0" step="50000" value="0">
+                    </div>
+                </div>
+
+                <div class="hang_bieu_mau">
+                    <div class="nhom_truong_nhap">
+                        <label for="bl_khau_tru">Khấu trừ / Tạm ứng (VNĐ)</label>
+                        <input type="number" id="bl_khau_tru" min="0" step="50000" value="0">
+                    </div>
+                    <div class="nhom_truong_nhap">
+                        <label for="bl_trang_thai">Trạng thái chi trả</label>
+                        <select id="bl_trang_thai">
                             <option value="Chờ chi trả">Chờ chi trả</option>
                             <option value="Đã chi trả">Đã chi trả</option>
                         </select>
                     </div>
                 </div>
 
-                <div class="payroll-summary-box">
-                    <div class="summary-line">
+                <div class="hop_tong_ket_luong">
+                    <div class="dong_tong_ket">
                         <span>Lương theo ngày công:</span>
-                        <strong id="summaryWorkSalary">0 đ</strong>
+                        <strong id="luong_theo_ngay_cong">0 đ</strong>
                     </div>
-                    <div class="summary-line">
+                    <div class="dong_tong_ket">
                         <span>Phụ cấp + Thưởng − Khấu trừ:</span>
-                        <strong id="summaryAdjustments">0 đ</strong>
+                        <strong id="phu_cap_thuong_khau_tru">0 đ</strong>
                     </div>
-                    <div class="summary-line total">
+                    <div class="dong_tong_ket tong_cong">
                         <span>Tổng thực lĩnh:</span>
-                        <strong id="summaryNetSalary">0 đ</strong>
+                        <strong id="thuc_linh_bang_luong">0 đ</strong>
                     </div>
                 </div>
 
-                <div class="modal-footer">
-                    <button type="button" class="btn-outline-pill" id="cancelPayrollModal">Hủy</button>
-                    <button type="submit" class="btn-admin-primary">Lưu phiếu lương</button>
+                <div class="chan_hop_thoai">
+                    <button type="button" class="nut_vien_tron" id="nut_huy_hop_thoai_bang_luong">Hủy</button>
+                    <button type="submit" class="nut_chinh_qt">Lưu phiếu lương</button>
                 </div>
             </form>
         </div>

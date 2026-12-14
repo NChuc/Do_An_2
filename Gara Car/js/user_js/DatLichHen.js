@@ -1,3 +1,6 @@
+// =========================================
+// CONSTANTS & DEFAULT DATA
+// =========================================
 const STORAGE_BOOKINGS_KEY = 'autogara_lichhen';
 
 const DS_LichHen_MacDinh = [
@@ -68,7 +71,10 @@ const DS_LichHen_MacDinh = [
     }
 ];
 
-function getStoredBookings() {
+// =========================================
+// HELPERS & STORAGE
+// =========================================
+function lay_lich_hen_da_luu() {
     const saved = localStorage.getItem(STORAGE_BOOKINGS_KEY);
     if (saved === null) {
         return [...DS_LichHen_MacDinh];
@@ -82,7 +88,7 @@ function getStoredBookings() {
     }
 }
 
-function generateNextBookingCode(bookings) {
+function tao_ma_lich_hen_moi(bookings) {
     let maxNum = 0;
     bookings.forEach(item => {
         const num = parseInt(String(item.maLich || '').replace(/\D/g, ''), 10);
@@ -93,22 +99,25 @@ function generateNextBookingCode(bookings) {
     return `LH${String(maxNum + 1).padStart(3, '0')}`;
 }
 
-function getSelectedServiceName(selectEl) {
+function lay_ten_dich_vu_da_chon(selectEl) {
     if (!selectEl || !selectEl.value) return '';
     const option = selectEl.options[selectEl.selectedIndex];
     return option ? option.textContent.trim() : '';
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+// =========================================
+// LAYOUT & INITIALIZATION
+// =========================================
+function tai_bo_cuc_trang() {
     fetch('includes/header.html')
         .then(response => response.text())
         .then(data => {
-            document.getElementById('header').innerHTML = data;
-            
+            document.getElementById('vung_dau_trang').innerHTML = data;
+
             let currentFile = window.location.pathname.split('/').pop();
             if (currentFile === '') currentFile = 'index.html';
 
-            const menuLinks = document.querySelectorAll('.main-header nav a');
+            const menuLinks = document.querySelectorAll('.dau_trang_chinh nav a');
             menuLinks.forEach(link => {
                 if (link.getAttribute('href') === currentFile) {
                     link.style.color = '#A31C1B';
@@ -119,7 +128,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     fetch('includes/footer.html')
         .then(response => response.text())
-        .then(data => document.getElementById('footer').innerHTML = data);
+        .then(data => document.getElementById('vung_chan_trang').innerHTML = data);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    tai_bo_cuc_trang();
 
 
     // 3. Tải danh sách dịch vụ 1 lần duy nhất cho các ô .service-select
@@ -138,7 +151,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             });
 
-            const firstServiceSelect = document.getElementById('dichvu');
+            const firstServiceSelect = document.getElementById('dich_vu_chinh');
             if (firstServiceSelect && preselectedMaDV) {
                 firstServiceSelect.value = preselectedMaDV;
                 sessionStorage.removeItem('selectedServiceId');
@@ -147,8 +160,8 @@ document.addEventListener('DOMContentLoaded', () => {
         .catch(error => console.error('Lỗi khi tải dịch vụ:', error));
 
     // 4. Chặn nhập chữ ở ô Số điện thoại và kiểm tra khi gửi form
-    const sdtInput = document.getElementById('sdt');
-    const bookingForm = document.getElementById('bookingForm') || document.querySelector('form');
+    const sdtInput = document.getElementById('so_dien_thoai');
+    const bookingForm = document.getElementById('bieu_mau_dat_lich') || document.querySelector('form');
 
     if (sdtInput) {
         sdtInput.addEventListener('input', () => {
@@ -171,8 +184,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
 
-            const dichVuSelect = document.getElementById('dichvu');
-            const dichVuChinh = getSelectedServiceName(dichVuSelect);
+            const dichVuSelect = document.getElementById('dich_vu_chinh');
+            const dichVuChinh = lay_ten_dich_vu_da_chon(dichVuSelect);
             if (!dichVuChinh) {
                 alert('Vui lòng chọn dịch vụ muốn đặt lịch.');
                 dichVuSelect?.focus();
@@ -180,23 +193,23 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             const dichVuPhuList = [
-                getSelectedServiceName(document.getElementById('dichvu2')),
-                getSelectedServiceName(document.getElementById('dichvu3'))
+                lay_ten_dich_vu_da_chon(document.getElementById('dich_vu_phu_1')),
+                lay_ten_dich_vu_da_chon(document.getElementById('dich_vu_phu_2'))
             ].filter(Boolean);
 
-            const currentBookings = getStoredBookings();
+            const currentBookings = lay_lich_hen_da_luu();
             const newBooking = {
-                maLich: generateNextBookingCode(currentBookings),
-                hoTen: (document.getElementById('hoten')?.value || '').trim(),
+                maLich: tao_ma_lich_hen_moi(currentBookings),
+                hoTen: (document.getElementById('ho_ten')?.value || '').trim(),
                 sdt: (sdtInput?.value || '').trim(),
-                email: (document.getElementById('email')?.value || '').trim(),
-                bienSo: (document.getElementById('bienso')?.value || '').trim().toUpperCase() || 'Chưa cung cấp',
+                email: (document.getElementById('hop_thu_dien_tu')?.value || '').trim(),
+                bienSo: (document.getElementById('bien_so_xe')?.value || '').trim().toUpperCase() || 'Chưa cung cấp',
                 dichVuChinh,
                 dichVuPhu: dichVuPhuList.join(', '),
-                ngayHen: document.getElementById('ngayhen')?.value || '',
-                gioHen: document.getElementById('giohen')?.value || '',
+                ngayHen: document.getElementById('ngay_hen')?.value || '',
+                gioHen: document.getElementById('gio_hen')?.value || '',
                 trangThai: 'Chờ xác nhận',
-                ghiChu: (document.getElementById('ghichu')?.value || '').trim()
+                ghiChu: (document.getElementById('ghi_chu')?.value || '').trim()
             };
 
             currentBookings.unshift(newBooking);

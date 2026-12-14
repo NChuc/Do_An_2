@@ -1,32 +1,9 @@
-document.addEventListener('DOMContentLoaded', () => {
-    fetch('includes/header.html')
-        .then(response => response.text())
-        .then(data => {
-            document.getElementById('header').innerHTML = data;
-            
-            let currentFile = window.location.pathname.split('/').pop();
-            if (currentFile === '') currentFile = 'index.html';
-
-            const menuLinks = document.querySelectorAll('.main-header nav a');
-            menuLinks.forEach(link => {
-                if (link.getAttribute('href') === currentFile) {
-                    link.style.color = '#A31C1B';
-                    link.style.fontWeight = 'bold';
-                }
-            });
-        });
-
-    fetch('includes/footer.html')
-        .then(response => response.text())
-        .then(data => document.getElementById('footer').innerHTML = data);
-
-
-    document.getElementById('btnSearch').addEventListener('click', searchWarranty);
-});
-
-function searchWarranty() {
-    const inputVal = document.getElementById('searchInput').value.trim();
-    const resultDiv = document.getElementById('warrantyResult');
+// =========================================
+// DATA, SEARCH & RENDER
+// =========================================
+function tra_cuu_bao_hanh() {
+    const inputVal = document.getElementById('o_nhap_tra_cuu').value.trim();
+    const resultDiv = document.getElementById('ket_qua_bao_hanh');
 
     if (!inputVal) {
         alert('Vui lòng nhập số điện thoại đã đăng ký!');
@@ -38,7 +15,7 @@ function searchWarranty() {
             const warranty = data.find(item => item.Sdt.toLowerCase() === inputVal.toLowerCase());
 
             if (warranty) {
-                displayResult(warranty);
+                hien_thi_ket_qua_bao_hanh(warranty);
             } else {
                 // Nếu không tìm thấy
                 resultDiv.style.display = 'block';
@@ -53,8 +30,8 @@ function searchWarranty() {
         .catch(err => console.error('Lỗi tải dữ liệu bảo hành:', err));
 }
 
-function displayResult(warranty) {
-    const resultDiv = document.getElementById('warrantyResult');
+function hien_thi_ket_qua_bao_hanh(warranty) {
+    const resultDiv = document.getElementById('ket_qua_bao_hanh');
     resultDiv.style.display = 'block';
 
     // Đổi format ngày chuẩn SQL (YYYY-MM-DD) sang định dạng Việt Nam (DD/MM/YYYY)
@@ -63,7 +40,7 @@ function displayResult(warranty) {
         return date.toLocaleDateString('vi-VN');
     };
 
-    const statusClass = warranty.TrangThai === 'Đang hiệu lực' ? 'status-active' : 'status-expired';
+    const statusClass = warranty.TrangThai === 'Đang hiệu lực' ? 'trang_thai_hieu_luc' : 'trang_thai_het_han';
 
     let historyHTML = '';
     if (warranty.ChiTietBaoHanh && warranty.ChiTietBaoHanh.length > 0) {
@@ -76,7 +53,7 @@ function displayResult(warranty) {
         `).join('');
         
         historyHTML = `
-            <table class="history-table">
+            <table class="bang_lich_su">
                 <thead>
                     <tr>
                         <th style="width: 10%; text-align: center;">Lần</th>
@@ -92,33 +69,64 @@ function displayResult(warranty) {
     }
 
     resultDiv.innerHTML = `
-        <div class="result-header">
+        <div class="dau_ket_qua">
             <h3>Số điện thoại: ${warranty.Sdt}</h3>
-            <span class="status-badge ${statusClass}">${warranty.TrangThai}</span>
+            <span class="nhan_trang_thai ${statusClass}">${warranty.TrangThai}</span>
         </div>
 
-        <div class="info-grid">
-            <div class="info-item">
+        <div class="luoi_thong_tin">
+            <div class="muc_thong_tin">
                 <label>Gói dịch vụ (LoaiBH)</label>
                 <span>${warranty.LoaiBH}</span>
             </div>
-            <div class="info-item">
+            <div class="muc_thong_tin">
                 <label>Mã hóa đơn gốc</label>
                 <span>${warranty.MaHD_DV}</span>
             </div>
-            <div class="info-item">
+            <div class="muc_thong_tin">
                 <label>Ngày kích hoạt</label>
                 <span>${formatDate(warranty.NgayKichHoat)}</span>
             </div>
-            <div class="info-item">
+            <div class="muc_thong_tin">
                 <label>Ngày hết hạn</label>
                 <span>${formatDate(warranty.NgayHetHan)}</span>
             </div>
         </div>
 
-        <div class="history-section">
+        <div class="khu_vuc_lich_su">
             <h4 style="color: #333; border-left: 4px solid #A31C1B; padding-left: 10px; font-size: 18px;">Lịch sử sử dụng</h4>
             ${historyHTML}
         </div>
     `;
 }
+
+// =========================================
+// LAYOUT & INITIALIZATION
+// =========================================
+function tai_bo_cuc_trang() {
+    fetch('includes/header.html')
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById('vung_dau_trang').innerHTML = data;
+
+            let currentFile = window.location.pathname.split('/').pop();
+            if (currentFile === '') currentFile = 'index.html';
+
+            const menuLinks = document.querySelectorAll('.dau_trang_chinh nav a');
+            menuLinks.forEach(link => {
+                if (link.getAttribute('href') === currentFile) {
+                    link.style.color = '#A31C1B';
+                    link.style.fontWeight = 'bold';
+                }
+            });
+        });
+
+    fetch('includes/footer.html')
+        .then(response => response.text())
+        .then(data => document.getElementById('vung_chan_trang').innerHTML = data);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    tai_bo_cuc_trang();
+    document.getElementById('nut_tra_cuu').addEventListener('click', tra_cuu_bao_hanh);
+});

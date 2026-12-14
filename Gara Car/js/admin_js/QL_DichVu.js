@@ -1,3 +1,6 @@
+// =========================================
+// CONSTANTS & STATE
+// =========================================
 const STORAGE_SERVICES_KEY = "autogara_dichvu";
 
 const DS_DichVu_MacDinh = [
@@ -37,16 +40,19 @@ let DS_DichVu = [];
 let currentFilter = "all";
 let currentDetailMaDV = "";
 
+// =========================================
+// AUTH, HELPERS & STORAGE
+// =========================================
 /**
  * Kiểm tra trạng thái đăng nhập quản trị; chuyển về DangNhap.html nếu chưa đăng nhập.
  */
-function checkAdminAuth() {
+function kiem_tra_dang_nhap_qt() {
     if (localStorage.getItem("isAdminLoggedIn") !== "true") {
         window.location.href = "DangNhap.html";
     }
 }
 
-function escapeHtml(value) {
+function thoat_ky_tu_html(value) {
     return String(value ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
@@ -55,7 +61,7 @@ function escapeHtml(value) {
         .replace(/'/g, "&#39;");
 }
 
-function formatPriceVND(price) {
+function dinh_dang_tien_vnd(price) {
     return new Intl.NumberFormat("vi-VN", {
         style: "currency",
         currency: "VND"
@@ -65,14 +71,14 @@ function formatPriceVND(price) {
 /**
  * Chuyển đường dẫn ảnh tương đối từ gốc (images/...) sang ../images/... cho trang trong admin/.
  */
-function resolveAdminImagePath(path) {
+function xu_ly_duong_dan_anh_qt(path) {
     const clean = String(path || "").trim();
     if (!clean) return "../images/banner.jpg";
     if (/^(https?:\/\/|\.\.\/|\/|data:)/i.test(clean)) return clean;
     return `../${clean}`;
 }
 
-function normalizeServiceItem(item) {
+function chuan_hoa_dich_vu(item) {
     return {
         maDV: String(item.maDV || "").trim(),
         tenDV: String(item.tenDV || "").trim(),
@@ -87,20 +93,20 @@ function normalizeServiceItem(item) {
     };
 }
 
-function saveServicesStorage() {
+function luu_kho_dich_vu() {
     localStorage.setItem(STORAGE_SERVICES_KEY, JSON.stringify(DS_DichVu));
 }
 
 /**
  * Nạp danh sách dịch vụ từ localStorage hoặc khởi tạo từ ../data/dichvu.json.
  */
-function initServicesData() {
+function khoi_tao_du_lieu_dich_vu() {
     const saved = localStorage.getItem(STORAGE_SERVICES_KEY);
     if (saved !== null) {
         try {
             const parsed = JSON.parse(saved);
             if (Array.isArray(parsed)) {
-                DS_DichVu = parsed.map(normalizeServiceItem);
+                DS_DichVu = parsed.map(chuan_hoa_dich_vu);
                 return Promise.resolve();
             }
         } catch {
@@ -115,17 +121,17 @@ function initServicesData() {
         })
         .then(data => {
             DS_DichVu = Array.isArray(data) && data.length > 0
-                ? data.map(normalizeServiceItem)
-                : DS_DichVu_MacDinh.map(normalizeServiceItem);
-            saveServicesStorage();
+                ? data.map(chuan_hoa_dich_vu)
+                : DS_DichVu_MacDinh.map(chuan_hoa_dich_vu);
+            luu_kho_dich_vu();
         })
         .catch(() => {
-            DS_DichVu = DS_DichVu_MacDinh.map(normalizeServiceItem);
-            saveServicesStorage();
+            DS_DichVu = DS_DichVu_MacDinh.map(chuan_hoa_dich_vu);
+            luu_kho_dich_vu();
         });
 }
 
-function generateNextServiceCode() {
+function tao_ma_dich_vu_moi() {
     let maxNum = 0;
     DS_DichVu.forEach(item => {
         const num = parseInt(String(item.maDV || "").replace(/\D/g, ""), 10);
@@ -134,7 +140,10 @@ function generateNextServiceCode() {
     return `DV${String(maxNum + 1).padStart(2, "0")}`;
 }
 
-function updateServiceKpis() {
+// =========================================
+// RENDER, MODALS & ACTIONS
+// =========================================
+function cap_nhat_chi_so_dich_vu() {
     const total = DS_DichVu.length;
     const activeCount = DS_DichVu.filter(s => s.trangThai === "Đang cung cấp").length;
     const premiumCount = DS_DichVu.filter(s => Number(s.gia) > 5000000).length;
@@ -142,13 +151,13 @@ function updateServiceKpis() {
         ? Math.round(DS_DichVu.reduce((sum, s) => sum + (Number(s.gia) || 0), 0) / total)
         : 0;
 
-    document.getElementById("kpiTotalServices").textContent = String(total);
-    document.getElementById("kpiActiveServices").textContent = String(activeCount);
-    document.getElementById("kpiAvgPrice").textContent = formatPriceVND(avgPrice);
-    document.getElementById("kpiPremiumServices").textContent = String(premiumCount);
+    document.getElementById("chi_so_tong_dich_vu").textContent = String(total);
+    document.getElementById("chi_so_dich_vu_dang_cung_cap").textContent = String(activeCount);
+    document.getElementById("chi_so_gia_trung_binh").textContent = dinh_dang_tien_vnd(avgPrice);
+    document.getElementById("chi_so_dich_vu_cao_cap").textContent = String(premiumCount);
 }
 
-function matchesPriceOrStatusFilter(service) {
+function khop_bo_loc_gia_trang_thai(service) {
     const price = Number(service.gia) || 0;
     if (currentFilter === "under-1m") return price < 1000000;
     if (currentFilter === "1m-5m") return price >= 1000000 && price <= 5000000;
@@ -158,14 +167,14 @@ function matchesPriceOrStatusFilter(service) {
     return true;
 }
 
-function renderServicesTable() {
-    const tbody = document.getElementById("servicesTableBody");
+function hien_thi_bang_dich_vu() {
+    const tbody = document.getElementById("than_bang_dich_vu");
     if (!tbody) return;
 
-    const keyword = (document.getElementById("dashboardSearch")?.value || "").trim().toLowerCase();
+    const keyword = (document.getElementById("o_tim_kiem_tong_quan")?.value || "").trim().toLowerCase();
 
     const filtered = DS_DichVu.filter(service => {
-        if (!matchesPriceOrStatusFilter(service)) return false;
+        if (!khop_bo_loc_gia_trang_thai(service)) return false;
         if (!keyword) return true;
 
         const materialJoined = (service.vatTuDiKem || []).join(" ").toLowerCase();
@@ -185,52 +194,52 @@ function renderServicesTable() {
                 </td>
             </tr>
         `;
-        updateServiceKpis();
+        cap_nhat_chi_so_dich_vu();
         return;
     }
 
     tbody.innerHTML = filtered
         .map(service => {
-            const imgSrc = resolveAdminImagePath(service.hinhAnh);
-            const statusClass = service.trangThai === "Đang cung cấp" ? "status-done" : "status-paused";
+            const imgSrc = xu_ly_duong_dan_anh_qt(service.hinhAnh);
+            const statusClass = service.trangThai === "Đang cung cấp" ? "trang_thai_hoan_tat" : "trang_thai_tam_ngung";
             const materialsHtml = (service.vatTuDiKem || []).length > 0
                 ? service.vatTuDiKem
                     .slice(0, 3)
-                    .map(mat => `<span class="material-tag">${escapeHtml(mat)}</span>`)
+                    .map(mat => `<span class="the_vat_tu">${thoat_ky_tu_html(mat)}</span>`)
                     .join("")
-                : `<span class="sub-meta">Không kèm vật tư</span>`;
+                : `<span class="thong_tin_phu">Không kèm vật tư</span>`;
 
             const toggleTitle = service.trangThai === "Đang cung cấp" ? "Tạm ngưng dịch vụ" : "Mở lại dịch vụ";
 
             return `
                 <tr>
-                    <td><strong>${escapeHtml(service.maDV)}</strong></td>
+                    <td><strong>${thoat_ky_tu_html(service.maDV)}</strong></td>
                     <td>
-                        <div class="service-info-cell">
-                            <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(service.tenDV)}" class="service-thumb" onerror="this.src='../images/banner.jpg'">
-                            <div class="stack-cell">
-                                <strong>${escapeHtml(service.tenDV)}</strong>
-                                <span class="sub-meta service-desc-line">${escapeHtml(service.moTa)}</span>
+                        <div class="o_thong_tin_dich_vu">
+                            <img src="${thoat_ky_tu_html(imgSrc)}" alt="${thoat_ky_tu_html(service.tenDV)}" class="anh_nho_dich_vu" onerror="this.src='../images/banner.jpg'">
+                            <div class="o_xep_chong">
+                                <strong>${thoat_ky_tu_html(service.tenDV)}</strong>
+                                <span class="thong_tin_phu dong_mo_ta_dich_vu">${thoat_ky_tu_html(service.moTa)}</span>
                             </div>
                         </div>
                     </td>
                     <td>
-                        <div class="material-tags">${materialsHtml}</div>
+                        <div class="danh_sach_the_vat_tu">${materialsHtml}</div>
                     </td>
-                    <td><span class="price-text">${escapeHtml(formatPriceVND(service.gia))}</span></td>
-                    <td><span class="status-badge ${statusClass}">${escapeHtml(service.trangThai)}</span></td>
+                    <td><span class="chu_gia_tien">${thoat_ky_tu_html(dinh_dang_tien_vnd(service.gia))}</span></td>
+                    <td><span class="nhan_trang_thai ${statusClass}">${thoat_ky_tu_html(service.trangThai)}</span></td>
                     <td>
-                        <div class="row-actions">
-                            <button type="button" class="btn-icon-pill" title="Xem chi tiết" onclick="viewServiceDetail('${escapeHtml(service.maDV)}')">
+                        <div class="hanh_dong_hang">
+                            <button type="button" class="nut_bieu_tuong_tron" title="Xem chi tiết" onclick="xem_chi_tiet_dich_vu('${thoat_ky_tu_html(service.maDV)}')">
                                 <i class="fas fa-eye"></i>
                             </button>
-                            <button type="button" class="btn-icon-pill" title="Sửa dịch vụ" onclick="editService('${escapeHtml(service.maDV)}')">
+                            <button type="button" class="nut_bieu_tuong_tron" title="Sửa dịch vụ" onclick="sua_dich_vu('${thoat_ky_tu_html(service.maDV)}')">
                                 <i class="fas fa-pen"></i>
                             </button>
-                            <button type="button" class="btn-icon-pill toggle" title="${toggleTitle}" onclick="toggleServiceStatus('${escapeHtml(service.maDV)}')">
+                            <button type="button" class="nut_bieu_tuong_tron chuyen_trang_thai" title="${toggleTitle}" onclick="doi_trang_thai_dich_vu('${thoat_ky_tu_html(service.maDV)}')">
                                 <i class="fas fa-power-off"></i>
                             </button>
-                            <button type="button" class="btn-icon-pill delete" title="Xóa dịch vụ" onclick="deleteService('${escapeHtml(service.maDV)}')">
+                            <button type="button" class="nut_bieu_tuong_tron xoa_muc" title="Xóa dịch vụ" onclick="xoa_dich_vu('${thoat_ky_tu_html(service.maDV)}')">
                                 <i class="fas fa-trash"></i>
                             </button>
                         </div>
@@ -240,116 +249,119 @@ function renderServicesTable() {
         })
         .join("");
 
-    updateServiceKpis();
+    cap_nhat_chi_so_dich_vu();
 }
 
-function openServiceModal(service = null) {
-    document.getElementById("serviceModalTitle").textContent = service
+function mo_hop_thoai_them_dich_vu(service = null) {
+    document.getElementById("tieu_de_hop_thoai_dich_vu").textContent = service
         ? `Cập nhật dịch vụ ${service.maDV}`
         : "Thêm dịch vụ mới";
-    document.getElementById("editingMaDV").value = service ? service.maDV : "";
+    document.getElementById("dang_sua_ma_dv").value = service ? service.maDV : "";
 
-    const codeInput = document.getElementById("dvMaDV");
-    codeInput.value = service ? service.maDV : generateNextServiceCode();
+    const codeInput = document.getElementById("dv_ma_dv");
+    codeInput.value = service ? service.maDV : tao_ma_dich_vu_moi();
     codeInput.readOnly = Boolean(service);
 
-    document.getElementById("dvGia").value = service ? service.gia : "";
-    document.getElementById("dvTenDV").value = service ? service.tenDV : "";
-    document.getElementById("dvHinhAnh").value = service ? service.hinhAnh : "images/banner.jpg";
-    document.getElementById("dvTrangThai").value = service ? service.trangThai : "Đang cung cấp";
-    document.getElementById("dvMoTa").value = service ? service.moTa : "";
-    document.getElementById("dvVatTu").value = service ? (service.vatTuDiKem || []).join(", ") : "";
-    document.getElementById("dvChiTietMoTa").value = service ? service.chiTietMoTa : "";
+    document.getElementById("dv_gia").value = service ? service.gia : "";
+    document.getElementById("dv_ten_dv").value = service ? service.tenDV : "";
+    document.getElementById("dv_hinh_anh").value = service ? service.hinhAnh : "images/banner.jpg";
+    document.getElementById("dv_trang_thai").value = service ? service.trangThai : "Đang cung cấp";
+    document.getElementById("dv_mo_ta").value = service ? service.moTa : "";
+    document.getElementById("dv_vat_tu").value = service ? (service.vatTuDiKem || []).join(", ") : "";
+    document.getElementById("dv_chi_tiet_mo_ta").value = service ? service.chiTietMoTa : "";
 
-    document.getElementById("serviceModal")?.classList.add("open");
+    document.getElementById("hop_thoai_dich_vu")?.classList.add("dang_mo");
 }
 
-function closeServiceModal() {
-    document.getElementById("serviceModal")?.classList.remove("open");
+function dong_hop_thoai_them_dich_vu() {
+    document.getElementById("hop_thoai_dich_vu")?.classList.remove("dang_mo");
 }
 
-function closeServiceDetailModal() {
-    document.getElementById("serviceDetailModal")?.classList.remove("open");
+function dong_hop_thoai_chi_tiet_dich_vu() {
+    document.getElementById("hop_thoai_chi_tiet_dich_vu")?.classList.remove("dang_mo");
 }
 
-window.viewServiceDetail = function (maDV) {
+window.xem_chi_tiet_dich_vu = function (maDV) {
     const service = DS_DichVu.find(s => s.maDV === maDV);
     if (!service) return;
 
     currentDetailMaDV = service.maDV;
-    const statusClass = service.trangThai === "Đang cung cấp" ? "status-done" : "status-paused";
-    const imgSrc = resolveAdminImagePath(service.hinhAnh);
+    const statusClass = service.trangThai === "Đang cung cấp" ? "trang_thai_hoan_tat" : "trang_thai_tam_ngung";
+    const imgSrc = xu_ly_duong_dan_anh_qt(service.hinhAnh);
     const materialsHtml = (service.vatTuDiKem || []).length > 0
-        ? service.vatTuDiKem.map(m => `<span class="material-tag">${escapeHtml(m)}</span>`).join("")
-        : `<span class="sub-meta">Không có vật tư đi kèm</span>`;
+        ? service.vatTuDiKem.map(m => `<span class="the_vat_tu">${thoat_ky_tu_html(m)}</span>`).join("")
+        : `<span class="thong_tin_phu">Không có vật tư đi kèm</span>`;
 
-    document.getElementById("serviceDetailTitle").textContent = `Chi tiết dịch vụ ${service.maDV}`;
-    document.getElementById("serviceDetailBody").innerHTML = `
-        <div class="detail-hero">
-            <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(service.tenDV)}" onerror="this.src='../images/banner.jpg'">
-            <div class="detail-grid">
-                <div class="detail-item full">
-                    <span class="detail-label">Tên dịch vụ</span>
-                    <span class="detail-value">${escapeHtml(service.tenDV)}</span>
+    document.getElementById("tieu_de_chi_tiet_dich_vu").textContent = `Chi tiết dịch vụ ${service.maDV}`;
+    document.getElementById("noi_dung_chi_tiet_dich_vu").innerHTML = `
+        <div class="anh_chi_tiet">
+            <img src="${thoat_ky_tu_html(imgSrc)}" alt="${thoat_ky_tu_html(service.tenDV)}" onerror="this.src='../images/banner.jpg'">
+            <div class="luoi_chi_tiet">
+                <div class="muc_chi_tiet rong_toan_bo">
+                    <span class="nhan_chi_tiet">Tên dịch vụ</span>
+                    <span class="gia_tri_chi_tiet">${thoat_ky_tu_html(service.tenDV)}</span>
                 </div>
-                <div class="detail-item">
-                    <span class="detail-label">Đơn giá niêm yết</span>
-                    <span class="detail-value price-text">${escapeHtml(formatPriceVND(service.gia))}</span>
+                <div class="muc_chi_tiet">
+                    <span class="nhan_chi_tiet">Đơn giá niêm yết</span>
+                    <span class="gia_tri_chi_tiet chu_gia_tien">${thoat_ky_tu_html(dinh_dang_tien_vnd(service.gia))}</span>
                 </div>
-                <div class="detail-item">
-                    <span class="detail-label">Trạng thái</span>
-                    <div><span class="status-badge ${statusClass}">${escapeHtml(service.trangThai)}</span></div>
+                <div class="muc_chi_tiet">
+                    <span class="nhan_chi_tiet">Trạng thái</span>
+                    <div><span class="nhan_trang_thai ${statusClass}">${thoat_ky_tu_html(service.trangThai)}</span></div>
                 </div>
             </div>
         </div>
-        <div class="detail-grid">
-            <div class="detail-item full">
-                <span class="detail-label">Mô tả ngắn</span>
-                <span class="detail-value">${escapeHtml(service.moTa || "-")}</span>
+        <div class="luoi_chi_tiet">
+            <div class="muc_chi_tiet rong_toan_bo">
+                <span class="nhan_chi_tiet">Mô tả ngắn</span>
+                <span class="gia_tri_chi_tiet">${thoat_ky_tu_html(service.moTa || "-")}</span>
             </div>
-            <div class="detail-item full">
-                <span class="detail-label">Vật tư đi kèm</span>
-                <div class="material-tags" style="max-width:none;margin-top:4px;">${materialsHtml}</div>
+            <div class="muc_chi_tiet rong_toan_bo">
+                <span class="nhan_chi_tiet">Vật tư đi kèm</span>
+                <div class="danh_sach_the_vat_tu" style="max-width:none;margin-top:4px;">${materialsHtml}</div>
             </div>
-            <div class="detail-item full">
-                <span class="detail-label">Quy trình &amp; chi tiết thi công</span>
-                <span style="font-size:14px;color:#444;line-height:1.6;">${escapeHtml(service.chiTietMoTa || "Chưa cập nhật mô tả chi tiết.")}</span>
+            <div class="muc_chi_tiet rong_toan_bo">
+                <span class="nhan_chi_tiet">Quy trình &amp; chi tiết thi công</span>
+                <span style="font-size:14px;color:#444;line-height:1.6;">${thoat_ky_tu_html(service.chiTietMoTa || "Chưa cập nhật mô tả chi tiết.")}</span>
             </div>
         </div>
     `;
 
-    document.getElementById("serviceDetailModal")?.classList.add("open");
+    document.getElementById("hop_thoai_chi_tiet_dich_vu")?.classList.add("dang_mo");
 };
 
-window.editService = function (maDV) {
+window.sua_dich_vu = function (maDV) {
     const found = DS_DichVu.find(s => s.maDV === maDV);
-    if (found) openServiceModal(found);
+    if (found) mo_hop_thoai_them_dich_vu(found);
 };
 
-window.toggleServiceStatus = function (maDV) {
+window.doi_trang_thai_dich_vu = function (maDV) {
     const found = DS_DichVu.find(s => s.maDV === maDV);
     if (!found) return;
 
     found.trangThai = found.trangThai === "Đang cung cấp" ? "Tạm ngưng" : "Đang cung cấp";
-    saveServicesStorage();
-    renderServicesTable();
+    luu_kho_dich_vu();
+    hien_thi_bang_dich_vu();
 };
 
-window.deleteService = function (maDV) {
+window.xoa_dich_vu = function (maDV) {
     if (!confirm(`Xóa dịch vụ ${maDV}?`)) return;
     DS_DichVu = DS_DichVu.filter(s => s.maDV !== maDV);
-    saveServicesStorage();
-    renderServicesTable();
+    luu_kho_dich_vu();
+    hien_thi_bang_dich_vu();
 };
 
 /* =========================================
    HEADER QUẢN TRỊ & KHỞI TẠO
 ========================================= */
-function initAdminHeader() {
-    const placeholder = document.getElementById("header");
-    const adminMain = document.getElementById("adminMain");
-    const sidebar = document.getElementById("adminSidebar");
-    const topbar = placeholder?.querySelector(".admin-topbar");
+// =========================================
+// ADMIN LAYOUT (SIDEBAR & TOPBAR)
+// =========================================
+function khoi_tao_dau_trang_qt() {
+    const placeholder = document.getElementById("vung_dau_trang");
+    const adminMain = document.getElementById("khung_chinh_qt");
+    const sidebar = document.getElementById("thanh_ben_qt");
+    const topbar = placeholder?.querySelector(".thanh_tren_qt");
 
     if (placeholder && adminMain && topbar) {
         adminMain.insertBefore(topbar, adminMain.firstChild);
@@ -357,19 +369,19 @@ function initAdminHeader() {
     }
 
     const currentPage = window.location.pathname.split("/").pop() || "QL_DichVu.html";
-    document.querySelectorAll(".sidebar-nav .nav-item[data-page]").forEach(link => {
-        link.classList.toggle("active", link.dataset.page === currentPage);
+    document.querySelectorAll(".dieu_huong_thanh_ben .muc_dieu_huong[data-page]").forEach(link => {
+        link.classList.toggle("dang_chon", link.dataset.page === currentPage);
     });
 
-    const openSidebarBtn = document.getElementById("openSidebarBtn");
-    const closeSidebarBtn = document.getElementById("closeSidebarBtn");
-    const logoutBtn = document.getElementById("logoutBtn");
-    const searchInput = document.getElementById("dashboardSearch");
-    const adminNameDisplay = document.getElementById("adminNameDisplay");
+    const openSidebarBtn = document.getElementById("nut_mo_thanh_ben");
+    const closeSidebarBtn = document.getElementById("nut_dong_thanh_ben");
+    const logoutBtn = document.getElementById("nut_dang_xuat");
+    const searchInput = document.getElementById("o_tim_kiem_tong_quan");
+    const adminNameDisplay = document.getElementById("ten_hien_thi_qt");
 
     if (searchInput) {
         searchInput.placeholder = "Tìm mã DV, tên dịch vụ, mô tả, vật tư...";
-        searchInput.addEventListener("input", renderServicesTable);
+        searchInput.addEventListener("input", hien_thi_bang_dich_vu);
     }
 
     const savedAdmin = localStorage.getItem("adminUsername");
@@ -379,11 +391,11 @@ function initAdminHeader() {
 
     openSidebarBtn?.addEventListener("click", (e) => {
         e.stopPropagation();
-        document.getElementById("adminSidebar")?.classList.add("open");
+        document.getElementById("thanh_ben_qt")?.classList.add("dang_mo");
     });
 
     closeSidebarBtn?.addEventListener("click", () => {
-        document.getElementById("adminSidebar")?.classList.remove("open");
+        document.getElementById("thanh_ben_qt")?.classList.remove("dang_mo");
     });
 
     logoutBtn?.addEventListener("click", () => {
@@ -393,10 +405,10 @@ function initAdminHeader() {
     });
 }
 
-function loadAdminHeader() {
-    const placeholder = document.getElementById("header");
+function tai_dau_trang_qt() {
+    const placeholder = document.getElementById("vung_dau_trang");
     if (!placeholder) {
-        initAdminHeader();
+        khoi_tao_dau_trang_qt();
         return Promise.resolve();
     }
 
@@ -407,74 +419,77 @@ function loadAdminHeader() {
         })
         .then(html => {
             placeholder.innerHTML = html;
-            initAdminHeader();
+            khoi_tao_dau_trang_qt();
         })
         .catch(err => {
             console.error("Lỗi tải header quản trị:", err);
-            initAdminHeader();
+            khoi_tao_dau_trang_qt();
         });
 }
 
+// =========================================
+// INITIALIZATION
+// =========================================
 document.addEventListener("DOMContentLoaded", () => {
-    checkAdminAuth();
-    initServicesData().then(() => {
-        renderServicesTable();
+    kiem_tra_dang_nhap_qt();
+    khoi_tao_du_lieu_dich_vu().then(() => {
+        hien_thi_bang_dich_vu();
     });
-    loadAdminHeader();
+    tai_dau_trang_qt();
 
-    document.getElementById("openAddServiceBtn")?.addEventListener("click", () => openServiceModal());
-    document.getElementById("closeServiceModal")?.addEventListener("click", closeServiceModal);
-    document.getElementById("cancelServiceModal")?.addEventListener("click", closeServiceModal);
+    document.getElementById("nut_mo_them_dich_vu")?.addEventListener("click", () => mo_hop_thoai_them_dich_vu());
+    document.getElementById("nut_dong_hop_thoai_them_dv")?.addEventListener("click", dong_hop_thoai_them_dich_vu);
+    document.getElementById("nut_huy_hop_thoai_them_dv")?.addEventListener("click", dong_hop_thoai_them_dich_vu);
 
-    document.getElementById("closeServiceDetailModal")?.addEventListener("click", closeServiceDetailModal);
-    document.getElementById("closeServiceDetailFooter")?.addEventListener("click", closeServiceDetailModal);
-    document.getElementById("editFromDetailBtn")?.addEventListener("click", () => {
+    document.getElementById("nut_dong_chi_tiet_dich_vu")?.addEventListener("click", dong_hop_thoai_chi_tiet_dich_vu);
+    document.getElementById("nut_dong_chan_chi_tiet_dv")?.addEventListener("click", dong_hop_thoai_chi_tiet_dich_vu);
+    document.getElementById("nut_sua_tu_chi_tiet")?.addEventListener("click", () => {
         const maDV = currentDetailMaDV;
-        closeServiceDetailModal();
-        if (maDV) window.editService(maDV);
+        dong_hop_thoai_chi_tiet_dich_vu();
+        if (maDV) window.sua_dich_vu(maDV);
     });
 
-    document.getElementById("serviceModal")?.addEventListener("click", (e) => {
-        if (e.target.id === "serviceModal") closeServiceModal();
+    document.getElementById("hop_thoai_dich_vu")?.addEventListener("click", (e) => {
+        if (e.target.id === "hop_thoai_dich_vu") dong_hop_thoai_them_dich_vu();
     });
-    document.getElementById("serviceDetailModal")?.addEventListener("click", (e) => {
-        if (e.target.id === "serviceDetailModal") closeServiceDetailModal();
+    document.getElementById("hop_thoai_chi_tiet_dich_vu")?.addEventListener("click", (e) => {
+        if (e.target.id === "hop_thoai_chi_tiet_dich_vu") dong_hop_thoai_chi_tiet_dich_vu();
     });
 
-    document.querySelectorAll("#serviceFilterGroup .filter-pill").forEach(btn => {
+    document.querySelectorAll("#nhom_loc_dich_vu .nut_loc").forEach(btn => {
         btn.addEventListener("click", () => {
-            document.querySelectorAll("#serviceFilterGroup .filter-pill").forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
+            document.querySelectorAll("#nhom_loc_dich_vu .nut_loc").forEach(b => b.classList.remove("dang_chon"));
+            btn.classList.add("dang_chon");
             currentFilter = btn.dataset.filter || "all";
-            renderServicesTable();
+            hien_thi_bang_dich_vu();
         });
     });
 
-    document.getElementById("serviceForm")?.addEventListener("submit", (e) => {
+    document.getElementById("bieu_mau_dich_vu")?.addEventListener("submit", (e) => {
         e.preventDefault();
 
-        const editingMaDV = document.getElementById("editingMaDV").value;
-        const maDV = document.getElementById("dvMaDV").value.trim().toUpperCase();
+        const editingMaDV = document.getElementById("dang_sua_ma_dv").value;
+        const maDV = document.getElementById("dv_ma_dv").value.trim().toUpperCase();
         if (!editingMaDV && DS_DichVu.some(s => s.maDV === maDV)) {
             alert(`Mã dịch vụ ${maDV} đã tồn tại.`);
             return;
         }
 
-        const vatTuRaw = document.getElementById("dvVatTu").value;
+        const vatTuRaw = document.getElementById("dv_vat_tu").value;
         const vatTuDiKem = vatTuRaw
             .split(",")
             .map(item => item.trim())
             .filter(Boolean);
 
-        const payload = normalizeServiceItem({
+        const payload = chuan_hoa_dich_vu({
             maDV,
-            tenDV: document.getElementById("dvTenDV").value,
-            hinhAnh: document.getElementById("dvHinhAnh").value || "images/banner.jpg",
-            moTa: document.getElementById("dvMoTa").value,
-            chiTietMoTa: document.getElementById("dvChiTietMoTa").value,
+            tenDV: document.getElementById("dv_ten_dv").value,
+            hinhAnh: document.getElementById("dv_hinh_anh").value || "images/banner.jpg",
+            moTa: document.getElementById("dv_mo_ta").value,
+            chiTietMoTa: document.getElementById("dv_chi_tiet_mo_ta").value,
             vatTuDiKem,
-            gia: Number(document.getElementById("dvGia").value) || 0,
-            trangThai: document.getElementById("dvTrangThai").value
+            gia: Number(document.getElementById("dv_gia").value) || 0,
+            trangThai: document.getElementById("dv_trang_thai").value
         });
 
         if (editingMaDV) {
@@ -483,16 +498,16 @@ document.addEventListener("DOMContentLoaded", () => {
             DS_DichVu.unshift(payload);
         }
 
-        saveServicesStorage();
-        renderServicesTable();
-        closeServiceModal();
+        luu_kho_dich_vu();
+        hien_thi_bang_dich_vu();
+        dong_hop_thoai_them_dich_vu();
     });
 
     document.addEventListener("click", (e) => {
-        const sidebar = document.getElementById("adminSidebar");
-        const openBtn = document.getElementById("openSidebarBtn");
-        if (sidebar?.classList.contains("open") && !sidebar.contains(e.target) && !openBtn?.contains(e.target)) {
-            sidebar.classList.remove("open");
+        const sidebar = document.getElementById("thanh_ben_qt");
+        const openBtn = document.getElementById("nut_mo_thanh_ben");
+        if (sidebar?.classList.contains("dang_mo") && !sidebar.contains(e.target) && !openBtn?.contains(e.target)) {
+            sidebar.classList.remove("dang_mo");
         }
     });
 });

@@ -13,28 +13,28 @@
     <link rel="stylesheet" href="../css/admin_css/QL_VatTu.css">
 </head>
 <body>
-    <div class="admin-layout" id="adminLayoutRoot">
+    <div class="bo_cuc_qt" id="khung_bo_cuc_qt">
         <!-- NẠP SIDEBAR + TOPBAR TỪ includes/header_adm.html -->
-        <div id="header"></div>
+        <div id="vung_dau_trang"></div>
 
         <!-- NỘI DUNG CHÍNH -->
-        <div class="admin-main" id="adminMain">
-            <main class="admin-content">
-                <div class="page-header">
+        <div class="khung_chinh_qt" id="khung_chinh_qt">
+            <main class="noi_dung_qt">
+                <div class="dau_trang">
                     <div>
-                        <h1 class="page-title">Vật tư &amp; Nhà phân phối</h1>
-                        <p class="page-subtitle">Quản lý danh mục vật tư, phụ tùng tồn kho và thông tin các nhà phân phối cung ứng</p>
+                        <h1 class="tieu_de">Vật tư &amp; Nhà phân phối</h1>
+                        <p class="phu_de">Quản lý danh mục vật tư, phụ tùng tồn kho và thông tin các nhà phân phối cung ứng</p>
                     </div>
-                    <div class="header-actions">
-                        <a href="QL_HoaDonNhap.html" class="btn-outline-pill">
+                    <div class="nhom_hanh_dong_dau_trang">
+                        <a href="QL_HoaDonNhap.html" class="nut_vien_tron">
                             <i class="fas fa-receipt"></i>
                             <span>Hóa đơn nhập</span>
                         </a>
-                        <button type="button" class="btn-outline-pill" id="openAddSupplierBtn">
+                        <button type="button" class="nut_vien_tron" id="nut_mo_them_nha_phan_phoi">
                             <i class="fas fa-truck-field"></i>
                             <span>Thêm nhà phân phối</span>
                         </button>
-                        <button type="button" class="btn-admin-primary" id="openAddSupplyBtn">
+                        <button type="button" class="nut_chinh_qt" id="nut_mo_them_vat_tu">
                             <i class="fas fa-plus"></i>
                             <span>Thêm vật tư</span>
                         </button>
@@ -42,69 +42,69 @@
                 </div>
 
                 <!-- 4 THẺ KPI -->
-                <section class="kpi-grid">
-                    <div class="kpi-card">
-                        <div class="kpi-icon">
+                <section class="luoi_chi_so">
+                    <div class="the_chi_so">
+                        <div class="bieu_tuong_chi_so">
                             <i class="fas fa-boxes-stacked"></i>
                         </div>
-                        <div class="kpi-info">
-                            <span class="kpi-label">Tổng mặt hàng</span>
-                            <strong class="kpi-value" id="kpiTotalSupplies">0</strong>
-                            <span class="kpi-note">Loại vật tư đang quản lý</span>
+                        <div class="thong_tin_chi_so">
+                            <span class="nhan_chi_so">Tổng mặt hàng</span>
+                            <strong class="gia_tri_chi_so" id="chi_so_tong_vat_tu">0</strong>
+                            <span class="ghi_chu_chi_so">Loại vật tư đang quản lý</span>
                         </div>
                     </div>
 
-                    <div class="kpi-card">
-                        <div class="kpi-icon">
+                    <div class="the_chi_so">
+                        <div class="bieu_tuong_chi_so">
                             <i class="fas fa-cubes"></i>
                         </div>
-                        <div class="kpi-info">
-                            <span class="kpi-label">Tổng số lượng tồn</span>
-                            <strong class="kpi-value" id="kpiTotalStockQty">0</strong>
-                            <span class="kpi-note">Đơn vị lưu kho hiện tại</span>
+                        <div class="thong_tin_chi_so">
+                            <span class="nhan_chi_so">Tổng số lượng tồn</span>
+                            <strong class="gia_tri_chi_so" id="chi_so_tong_ton_kho">0</strong>
+                            <span class="ghi_chu_chi_so">Đơn vị lưu kho hiện tại</span>
                         </div>
                     </div>
 
-                    <div class="kpi-card">
-                        <div class="kpi-icon">
+                    <div class="the_chi_so">
+                        <div class="bieu_tuong_chi_so">
                             <i class="fas fa-triangle-exclamation"></i>
                         </div>
-                        <div class="kpi-info">
-                            <span class="kpi-label">Sắp hết / Hết hàng</span>
-                            <strong class="kpi-value" id="kpiLowStockCount">0</strong>
-                            <span class="kpi-note">Cần nhập bổ sung sớm</span>
+                        <div class="thong_tin_chi_so">
+                            <span class="nhan_chi_so">Sắp hết / Hết hàng</span>
+                            <strong class="gia_tri_chi_so" id="chi_so_vat_tu_sap_het">0</strong>
+                            <span class="ghi_chu_chi_so">Cần nhập bổ sung sớm</span>
                         </div>
                     </div>
 
-                    <div class="kpi-card">
-                        <div class="kpi-icon">
+                    <div class="the_chi_so">
+                        <div class="bieu_tuong_chi_so">
                             <i class="fas fa-truck-field"></i>
                         </div>
-                        <div class="kpi-info">
-                            <span class="kpi-label">Nhà phân phối</span>
-                            <strong class="kpi-value" id="kpiTotalSuppliers">0</strong>
-                            <span class="kpi-note">Đối tác cung cấp vật tư</span>
+                        <div class="thong_tin_chi_so">
+                            <span class="nhan_chi_so">Nhà phân phối</span>
+                            <strong class="gia_tri_chi_so" id="chi_so_tong_nha_phan_phoi">0</strong>
+                            <span class="ghi_chu_chi_so">Đối tác cung cấp vật tư</span>
                         </div>
                     </div>
                 </section>
 
                 <!-- BẢNG 1: VẬT TƯ & PHỤ TÙNG -->
-                <section class="panel-card">
-                    <div class="panel-header">
+                <section class="the_bang">
+                    <div class="dau_bang">
                         <div>
-                            <h2 class="panel-title">Danh sách vật tư &amp; phụ tùng</h2>
-                            <p class="panel-desc">Tra cứu theo mã VT, tên vật tư, nhóm hàng, nhà phân phối hoặc lọc theo tình trạng tồn kho</p>
+                            <h2 class="tieu_de_bang">Danh sách vật tư &amp; phụ tùng</h2>
+                            <p class="mo_ta_bang">Tra cứu theo mã VT, tên vật tư, nhóm hàng, nhà phân phối hoặc lọc theo tình trạng tồn kho</p>
                         </div>
-                        <div class="filter-pills" id="supplyStockFilter">
-                            <button type="button" class="filter-pill active" data-stock="all">Tất cả</button>
-                            <button type="button" class="filter-pill" data-stock="Còn hàng">Còn hàng</button>
-                            <button type="button" class="filter-pill" data-stock="Sắp hết">Sắp hết</button>
-                            <button type="button" class="filter-pill" data-stock="Hết hàng">Hết hàng</button>
+                        <div class="nhom_nut_loc" id="loc_ton_kho_vat_tu">
+                            <button type="button" class="nut_loc dang_chon" data-stock="all">Tất cả</button>
+                            <button type="button" class="nut_loc" data-stock="Còn hàng">Còn hàng</button>
+                            <button type="button" class="nut_loc" data-stock="Sắp hết">Sắp hết</button>
+                            <button type="button" class="nut_loc" data-stock="Hết hàng">Hết hàng</button>
                         </div>
                     </div>
 
-                    <div class="table-responsive">
-                        <table class="admin-table">
+                    <div class="khung_bang_cuon">
+                        <table class="bang_qt">
                             <thead>
                                 <tr>
                                     <th>Mã VT</th>
@@ -116,22 +116,22 @@
                                     <th>Thao tác</th>
                                 </tr>
                             </thead>
-                            <tbody id="suppliesTableBody"></tbody>
+                            <tbody id="than_bang_vat_tu"></tbody>
                         </table>
                     </div>
                 </section>
 
                 <!-- BẢNG 2: NHÀ PHÂN PHỐI -->
-                <section class="panel-card">
-                    <div class="panel-header">
+                <section class="the_bang">
+                    <div class="dau_bang">
                         <div>
-                            <h2 class="panel-title">Danh sách nhà phân phối</h2>
-                            <p class="panel-desc">Quản lý thông tin liên hệ, địa chỉ và trạng thái hợp tác của các nhà cung cấp</p>
+                            <h2 class="tieu_de_bang">Danh sách nhà phân phối</h2>
+                            <p class="mo_ta_bang">Quản lý thông tin liên hệ, địa chỉ và trạng thái hợp tác của các nhà cung cấp</p>
                         </div>
                     </div>
 
-                    <div class="table-responsive">
-                        <table class="admin-table">
+                    <div class="khung_bang_cuon">
+                        <table class="bang_qt">
                             <thead>
                                 <tr>
                                     <th>Mã NPP</th>
@@ -143,7 +143,7 @@
                                     <th>Thao tác</th>
                                 </tr>
                             </thead>
-                            <tbody id="suppliersTableBody"></tbody>
+                            <tbody id="than_bang_nha_phan_phoi"></tbody>
                         </table>
                     </div>
                 </section>
@@ -152,24 +152,24 @@
     </div>
 
     <!-- MODAL THÊM / SỬA VẬT TƯ -->
-    <div class="modal-backdrop" id="supplyModal">
-        <div class="modal-box">
-            <div class="modal-header">
-                <h3 id="supplyModalTitle">Thêm vật tư mới</h3>
-                <button type="button" class="modal-close" id="closeSupplyModal" title="Đóng">
+    <div class="nen_hop_thoai" id="hop_thoai_vat_tu">
+        <div class="khung_hop_thoai">
+            <div class="dau_hop_thoai">
+                <h3 id="tieu_de_hop_thoai_vat_tu">Thêm vật tư mới</h3>
+                <button type="button" class="nut_dong_hop_thoai" id="nut_dong_hop_thoai_vat_tu" title="Đóng">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
-            <form id="supplyForm" class="modal-form">
-                <input type="hidden" id="editingMaVT">
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="vtMaVT">Mã vật tư *</label>
-                        <input type="text" id="vtMaVT" required placeholder="VD: VT11">
+            <form id="bieu_mau_vat_tu" class="bieu_mau_hop_thoai">
+                <input type="hidden" id="dang_sua_ma_vt">
+                <div class="hang_bieu_mau">
+                    <div class="nhom_truong_nhap">
+                        <label for="vt_ma_vt">Mã vật tư *</label>
+                        <input type="text" id="vt_ma_vt" required placeholder="VD: VT11">
                     </div>
-                    <div class="form-group">
-                        <label for="vtNhom">Nhóm vật tư</label>
-                        <select id="vtNhom">
+                    <div class="nhom_truong_nhap">
+                        <label for="vt_nhom">Nhóm vật tư</label>
+                        <select id="vt_nhom">
                             <option value="Phim &amp; Kính">Phim &amp; Kính</option>
                             <option value="Hóa chất &amp; Sơn phủ">Hóa chất &amp; Sơn phủ</option>
                             <option value="Thiết bị điện tử">Thiết bị điện tử</option>
@@ -178,101 +178,101 @@
                     </div>
                 </div>
 
-                <div class="form-group">
-                    <label for="vtTenVT">Tên vật tư / phụ tùng *</label>
-                    <input type="text" id="vtTenVT" required placeholder="VD: Cuộn phim cách nhiệt 3M Crystalline">
+                <div class="nhom_truong_nhap">
+                    <label for="vt_ten_vt">Tên vật tư / phụ tùng *</label>
+                    <input type="text" id="vt_ten_vt" required placeholder="VD: Cuộn phim cách nhiệt 3M Crystalline">
                 </div>
 
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="vtMaNPP">Nhà phân phối *</label>
-                        <select id="vtMaNPP" required></select>
+                <div class="hang_bieu_mau">
+                    <div class="nhom_truong_nhap">
+                        <label for="vt_ma_npp">Nhà phân phối *</label>
+                        <select id="vt_ma_npp" required></select>
                     </div>
-                    <div class="form-group">
-                        <label for="vtDonVi">Đơn vị tính *</label>
-                        <input type="text" id="vtDonVi" required placeholder="VD: Cuộn, Can, Bộ, Chai...">
-                    </div>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="vtTonKho">Số lượng tồn kho *</label>
-                        <input type="number" id="vtTonKho" min="0" required placeholder="VD: 10">
-                    </div>
-                    <div class="form-group">
-                        <label for="vtMucToiThieu">Mức cảnh báo tối thiểu *</label>
-                        <input type="number" id="vtMucToiThieu" min="1" required placeholder="VD: 3">
+                    <div class="nhom_truong_nhap">
+                        <label for="vt_don_vi">Đơn vị tính *</label>
+                        <input type="text" id="vt_don_vi" required placeholder="VD: Cuộn, Can, Bộ, Chai...">
                     </div>
                 </div>
 
-                <div class="form-group">
-                    <label for="vtDonGia">Đơn giá nhập tham khảo (VNĐ) *</label>
-                    <input type="number" id="vtDonGia" min="0" step="10000" required placeholder="VD: 420000">
+                <div class="hang_bieu_mau">
+                    <div class="nhom_truong_nhap">
+                        <label for="vt_ton_kho">Số lượng tồn kho *</label>
+                        <input type="number" id="vt_ton_kho" min="0" required placeholder="VD: 10">
+                    </div>
+                    <div class="nhom_truong_nhap">
+                        <label for="vt_muc_toi_thieu">Mức cảnh báo tối thiểu *</label>
+                        <input type="number" id="vt_muc_toi_thieu" min="1" required placeholder="VD: 3">
+                    </div>
                 </div>
 
-                <div class="modal-footer">
-                    <button type="button" class="btn-outline-pill" id="cancelSupplyModal">Hủy</button>
-                    <button type="submit" class="btn-admin-primary">Lưu vật tư</button>
+                <div class="nhom_truong_nhap">
+                    <label for="vt_don_gia">Đơn giá nhập tham khảo (VNĐ) *</label>
+                    <input type="number" id="vt_don_gia" min="0" step="10000" required placeholder="VD: 420000">
+                </div>
+
+                <div class="chan_hop_thoai">
+                    <button type="button" class="nut_vien_tron" id="nut_huy_hop_thoai_vat_tu">Hủy</button>
+                    <button type="submit" class="nut_chinh_qt">Lưu vật tư</button>
                 </div>
             </form>
         </div>
     </div>
 
     <!-- MODAL THÊM / SỬA NHÀ PHÂN PHỐI -->
-    <div class="modal-backdrop" id="supplierModal">
-        <div class="modal-box">
-            <div class="modal-header">
-                <h3 id="supplierModalTitle">Thêm nhà phân phối</h3>
-                <button type="button" class="modal-close" id="closeSupplierModal" title="Đóng">
+    <div class="nen_hop_thoai" id="hop_thoai_nha_phan_phoi">
+        <div class="khung_hop_thoai">
+            <div class="dau_hop_thoai">
+                <h3 id="tieu_de_hop_thoai_nha_phan_phoi">Thêm nhà phân phối</h3>
+                <button type="button" class="nut_dong_hop_thoai" id="nut_dong_hop_thoai_nha_phan_phoi" title="Đóng">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
-            <form id="supplierForm" class="modal-form">
-                <input type="hidden" id="editingMaNPP">
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="nppMaNPP">Mã NPP *</label>
-                        <input type="text" id="nppMaNPP" required placeholder="VD: NPP06">
+            <form id="bieu_mau_nha_phan_phoi" class="bieu_mau_hop_thoai">
+                <input type="hidden" id="dang_sua_ma_npp">
+                <div class="hang_bieu_mau">
+                    <div class="nhom_truong_nhap">
+                        <label for="npp_ma_npp">Mã NPP *</label>
+                        <input type="text" id="npp_ma_npp" required placeholder="VD: NPP06">
                     </div>
-                    <div class="form-group">
-                        <label for="nppTrangThai">Trạng thái hợp tác</label>
-                        <select id="nppTrangThai">
+                    <div class="nhom_truong_nhap">
+                        <label for="npp_trang_thai">Trạng thái hợp tác</label>
+                        <select id="npp_trang_thai">
                             <option value="Đang hợp tác">Đang hợp tác</option>
                             <option value="Tạm ngưng">Tạm ngưng</option>
                         </select>
                     </div>
                 </div>
 
-                <div class="form-group">
-                    <label for="nppTen">Tên nhà phân phối *</label>
-                    <input type="text" id="nppTen" required placeholder="VD: 3M Việt Nam Auto">
+                <div class="nhom_truong_nhap">
+                    <label for="npp_ten">Tên nhà phân phối *</label>
+                    <input type="text" id="npp_ten" required placeholder="VD: 3M Việt Nam Auto">
                 </div>
 
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="nppLienHe">Người liên hệ</label>
-                        <input type="text" id="nppLienHe" placeholder="VD: Anh Đức - PKD">
+                <div class="hang_bieu_mau">
+                    <div class="nhom_truong_nhap">
+                        <label for="npp_lien_he">Người liên hệ</label>
+                        <input type="text" id="npp_lien_he" placeholder="VD: Anh Đức - PKD">
                     </div>
-                    <div class="form-group">
-                        <label for="nppSdt">Số điện thoại *</label>
-                        <input type="text" id="nppSdt" maxlength="11" inputmode="numeric" required placeholder="09xxxxxxxx">
-                    </div>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="nppEmail">Email</label>
-                        <input type="email" id="nppEmail" placeholder="kinhdoanh@npp.vn">
-                    </div>
-                    <div class="form-group">
-                        <label for="nppDiaChi">Địa chỉ</label>
-                        <input type="text" id="nppDiaChi" placeholder="Quận/Huyện, Tỉnh/Thành">
+                    <div class="nhom_truong_nhap">
+                        <label for="npp_so_dien_thoai">Số điện thoại *</label>
+                        <input type="text" id="npp_so_dien_thoai" maxlength="11" inputmode="numeric" required placeholder="09xxxxxxxx">
                     </div>
                 </div>
 
-                <div class="modal-footer">
-                    <button type="button" class="btn-outline-pill" id="cancelSupplierModal">Hủy</button>
-                    <button type="submit" class="btn-admin-primary">Lưu nhà phân phối</button>
+                <div class="hang_bieu_mau">
+                    <div class="nhom_truong_nhap">
+                        <label for="npp_email">Email</label>
+                        <input type="email" id="npp_email" placeholder="kinhdoanh@npp.vn">
+                    </div>
+                    <div class="nhom_truong_nhap">
+                        <label for="npp_dia_chi">Địa chỉ</label>
+                        <input type="text" id="npp_dia_chi" placeholder="Quận/Huyện, Tỉnh/Thành">
+                    </div>
+                </div>
+
+                <div class="chan_hop_thoai">
+                    <button type="button" class="nut_vien_tron" id="nut_huy_hop_thoai_nha_phan_phoi">Hủy</button>
+                    <button type="submit" class="nut_chinh_qt">Lưu nhà phân phối</button>
                 </div>
             </form>
         </div>

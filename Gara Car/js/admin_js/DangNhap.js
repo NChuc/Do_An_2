@@ -1,9 +1,12 @@
+// =========================================
+// INITIALIZATION & LOGIN HANDLER
+// =========================================
 document.addEventListener('DOMContentLoaded', () => {
-    const loginForm = document.getElementById('loginForm');
-    const usernameInput = document.getElementById('username');
-    const passwordInput = document.getElementById('password');
-    const togglePassword = document.getElementById('togglePassword');
-    const errorMessage = document.getElementById('errorMessage');
+    const loginForm = document.getElementById('bieu_mau_dang_nhap');
+    const usernameInput = document.getElementById('ten_dang_nhap');
+    const passwordInput = document.getElementById('mat_khau');
+    const togglePassword = document.getElementById('nut_hien_mat_khau');
+    const errorMessage = document.getElementById('thong_bao_loi_dang_nhap');
 
     togglePassword.addEventListener('click', () => {
         const isPassword = passwordInput.getAttribute('type') === 'password';

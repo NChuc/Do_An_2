@@ -1,4 +1,7 @@
 
+/* =========================================
+   RESET & BASE
+========================================= */
 * {
     margin: 0;
     padding: 0;
@@ -6,8 +9,10 @@
     font-family: 'Be Vietnam Pro', sans-serif;
 }
 
-
-.main-header {
+/* =========================================
+   HEADER CONTAINER & LOGO
+========================================= */
+.dau_trang_chinh {
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -17,7 +22,7 @@
     border-bottom: 1px solid #eaeaea;
 }
 
-.header-container {
+.khung_dau_trang {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -27,7 +32,7 @@
 }
 
 
-.logo {
+.bieu_trung {
     display: flex;
     align-items: center;
     text-decoration: none;
@@ -36,12 +41,12 @@
     margin-right: 10px;
 }
 
-.logo-black {
+.chu_logo_den {
     color: #000000;
     margin-right: 5px;
 }
 
-.logo-red {
+.chu_logo_do {
     background-color: #A31C1B;
     color: #ffffff;
     padding: 5px 12px;
@@ -49,17 +54,20 @@
 }
 
 
-.main-nav {
+/* =========================================
+   NAVIGATION MENU
+========================================= */
+.dieu_huong_chinh {
     display: flex;
 }
 
-.nav-list {
+.danh_sach_dieu_huong {
     display: flex;
     list-style: none;
     gap: 30px;
 }
 
-.nav-link {
+.lien_ket_dieu_huong {
     text-decoration: none;
     color: #000000;
     font-weight: 700;
@@ -67,26 +75,29 @@
     transition: color 0.3s ease;
 }
 
-.nav-link:hover, .nav-link.active {
+.lien_ket_dieu_huong:hover, .lien_ket_dieu_huong.active {
     color: #A31C1B; 
 }
 
 
-.header-action {
+/* =========================================
+   HEADER ACTIONS & BUTTONS
+========================================= */
+.hanh_dong_dau_trang {
     display: flex;
     align-items: center;
     gap: 25px;
 }
 
 
-.divider {
+.duong_phan_cach {
     width: 1px;
     height: 35px;
     background-color: #dddddd;
 }
 
 
-.btn-booking {
+.nut_dat_lich {
     background-color: #A31C1B;
     color: #ffffff;
     text-decoration: none;
@@ -97,13 +108,13 @@
     transition: background-color 0.3s ease, transform 0.2s;
 }
 
-.btn-booking:hover {
+.nut_dat_lich:hover {
     background-color: #A31C1B;
     transform: translateY(-2px); 
 }
 
 
-.btn-primary, .btn-book-sm {
+.nut_chinh, .nut_dat_nho {
     display: inline-block;
     background-color: var(--primary-color, #A31C1B);
     color: #fff;
@@ -112,32 +123,32 @@
     border-radius: 50px;
     transition: background-color 0.3s ease;
 }
-.btn-primary { 
+.nut_chinh { 
     padding: 15px 35px; 
     font-size: 16px; 
     margin-left: 10px;
     text-align: center;
 }
-.btn-book-sm { 
+.nut_dat_nho { 
     padding: 10px 20px; 
     font-size: 14px; 
 }
 
-.btn-primary:hover, .btn-book-sm:hover { 
+.nut_chinh:hover, .nut_dat_nho:hover { 
     background-color: var(--hover-color, #821515); 
 }
 
-.header-right-actions {
+.hanh_dong_ben_phai {
     display: flex;
     align-items: center;
     gap: 15px;
 }
 
-.nav-toggle-checkbox {
+.o_kiem_menu_di_dong {
     display: none;
 }
 
-.nav-toggle-btn {
+.nut_mo_menu_di_dong {
     display: none;
     width: 42px;
     height: 42px;
@@ -152,36 +163,39 @@
     transition: all 0.25s ease;
 }
 
-.nav-toggle-btn:hover {
+.nut_mo_menu_di_dong:hover {
     border-color: #A31C1B;
     color: #A31C1B;
 }
 
-.mobile-only-cta {
+.nut_keu_goi_di_dong {
     display: none;
 }
 
+/* =========================================
+   RESPONSIVE HEADER
+========================================= */
 /* iPad / Tablet ngang */
 @media (max-width: 1080px) {
-    .header-container {
+    .khung_dau_trang {
         padding: 14px 16px;
         gap: 12px;
     }
 
-    .logo {
+    .bieu_trung {
         font-size: 24px;
         margin-right: 0;
     }
 
-    .nav-list {
+    .danh_sach_dieu_huong {
         gap: 16px;
     }
 
-    .nav-link {
+    .lien_ket_dieu_huong {
         font-size: 15px;
     }
 
-    .header-cta-desktop {
+    .nut_keu_goi_may_tinh {
         padding: 11px 20px;
         font-size: 14px;
         margin-left: 0;
@@ -191,15 +205,18 @@
 
 /* iPad dọc & Điện thoại */
 @media (max-width: 900px) {
-    .header-container {
+    .khung_dau_trang {
         position: relative;
     }
 
-    .nav-toggle-btn {
+    .nut_mo_menu_di_dong {
         display: inline-flex;
     }
 
-    .main-nav {
+    /* =========================================
+   NAVIGATION MENU
+========================================= */
+.dieu_huong_chinh {
         display: none;
         position: absolute;
         top: 100%;
@@ -213,55 +230,58 @@
         z-index: 999;
     }
 
-    .nav-toggle-checkbox:checked ~ .main-nav {
+    .o_kiem_menu_di_dong:checked ~ /* =========================================
+   NAVIGATION MENU
+========================================= */
+.dieu_huong_chinh {
         display: block;
     }
 
-    .nav-list {
+    .danh_sach_dieu_huong {
         flex-direction: column;
         gap: 12px;
         align-items: stretch;
     }
 
-    .nav-link {
+    .lien_ket_dieu_huong {
         display: block;
         padding: 8px 12px;
         border-radius: 12px;
         font-size: 16px;
     }
 
-    .nav-link:hover {
+    .lien_ket_dieu_huong:hover {
         background-color: rgba(163, 28, 27, 0.08);
     }
 }
 
 /* Điện thoại nhỏ */
 @media (max-width: 576px) {
-    .header-cta-desktop {
+    .nut_keu_goi_may_tinh {
         display: none;
     }
 
-    .mobile-only-cta {
+    .nut_keu_goi_di_dong {
         display: block;
         margin-top: 6px;
     }
 
-    .mobile-only-cta .btn-primary {
+    .nut_keu_goi_di_dong .nut_chinh {
         width: 100%;
         margin-left: 0;
         padding: 12px 20px;
         font-size: 15px;
     }
 
-    .logo {
+    .bieu_trung {
         font-size: 22px;
     }
 
-    .logo-red {
+    .chu_logo_do {
         padding: 4px 10px;
     }
 
-    .user-login-icon {
+    .bieu_tuong_dang_nhap {
         font-size: 28px;
     }
 }

@@ -13,24 +13,24 @@
     <link rel="stylesheet" href="../css/admin_css/QL_ChamSocKhachHangvaKhieuNai.css">
 </head>
 <body>
-    <div class="admin-layout" id="adminLayoutRoot">
+    <div class="bo_cuc_qt" id="khung_bo_cuc_qt">
         <!-- NẠP SIDEBAR + TOPBAR TỪ includes/header_adm.html -->
-        <div id="header"></div>
+        <div id="vung_dau_trang"></div>
 
         <!-- NỘI DUNG CHÍNH -->
-        <div class="admin-main" id="adminMain">
-            <main class="admin-content">
-                <div class="page-header">
+        <div class="khung_chinh_qt" id="khung_chinh_qt">
+            <main class="noi_dung_qt">
+                <div class="dau_trang">
                     <div>
-                        <h1 class="page-title">Chăm sóc khách hàng &amp; Khiếu nại</h1>
-                        <p class="page-subtitle">Quản lý phiếu bảo hành, chăm sóc sau dịch vụ và tiếp nhận giải quyết khiếu nại</p>
+                        <h1 class="tieu_de">Chăm sóc khách hàng &amp; Khiếu nại</h1>
+                        <p class="phu_de">Quản lý phiếu bảo hành, chăm sóc sau dịch vụ và tiếp nhận giải quyết khiếu nại</p>
                     </div>
-                    <div class="header-actions">
-                        <button type="button" class="btn-outline-pill" id="openAddWarrantyBtn">
+                    <div class="nhom_hanh_dong_dau_trang">
+                        <button type="button" class="nut_vien_tron" id="nut_mo_them_bao_hanh">
                             <i class="fas fa-shield-halved"></i>
                             <span>Cấp phiếu bảo hành</span>
                         </button>
-                        <button type="button" class="btn-admin-primary" id="openAddComplaintBtn">
+                        <button type="button" class="nut_chinh_qt" id="nut_mo_them_khieu_nai">
                             <i class="fas fa-headset"></i>
                             <span>Tiếp nhận khiếu nại</span>
                         </button>
@@ -38,68 +38,68 @@
                 </div>
 
                 <!-- 4 THẺ KPI -->
-                <section class="kpi-grid">
-                    <div class="kpi-card">
-                        <div class="kpi-icon">
+                <section class="luoi_chi_so">
+                    <div class="the_chi_so">
+                        <div class="bieu_tuong_chi_so">
                             <i class="fas fa-shield-halved"></i>
                         </div>
-                        <div class="kpi-info">
-                            <span class="kpi-label">Bảo hành hiệu lực</span>
-                            <strong class="kpi-value" id="kpiActiveWarranties">0</strong>
-                            <span class="kpi-note">Phiếu đang được bảo hộ</span>
+                        <div class="thong_tin_chi_so">
+                            <span class="nhan_chi_so">Bảo hành hiệu lực</span>
+                            <strong class="gia_tri_chi_so" id="chi_so_bao_hanh_hieu_luc">0</strong>
+                            <span class="ghi_chu_chi_so">Phiếu đang được bảo hộ</span>
                         </div>
                     </div>
 
-                    <div class="kpi-card">
-                        <div class="kpi-icon">
+                    <div class="the_chi_so">
+                        <div class="bieu_tuong_chi_so">
                             <i class="fas fa-screwdriver-wrench"></i>
                         </div>
-                        <div class="kpi-info">
-                            <span class="kpi-label">Lượt đã bảo hành</span>
-                            <strong class="kpi-value" id="kpiWarrantyUsageCount">0</strong>
-                            <span class="kpi-note">Lần tiếp nhận xử lý lỗi</span>
+                        <div class="thong_tin_chi_so">
+                            <span class="nhan_chi_so">Lượt đã bảo hành</span>
+                            <strong class="gia_tri_chi_so" id="chi_so_luot_bao_hanh">0</strong>
+                            <span class="ghi_chu_chi_so">Lần tiếp nhận xử lý lỗi</span>
                         </div>
                     </div>
 
-                    <div class="kpi-card">
-                        <div class="kpi-icon">
+                    <div class="the_chi_so">
+                        <div class="bieu_tuong_chi_so">
                             <i class="fas fa-triangle-exclamation"></i>
                         </div>
-                        <div class="kpi-info">
-                            <span class="kpi-label">Khiếu nại chờ / đang xử lý</span>
-                            <strong class="kpi-value" id="kpiPendingComplaints">0</strong>
-                            <span class="kpi-note">Cần phản hồi khách hàng</span>
+                        <div class="thong_tin_chi_so">
+                            <span class="nhan_chi_so">Khiếu nại chờ / đang xử lý</span>
+                            <strong class="gia_tri_chi_so" id="chi_so_khieu_nai_cho_xu_ly">0</strong>
+                            <span class="ghi_chu_chi_so">Cần phản hồi khách hàng</span>
                         </div>
                     </div>
 
-                    <div class="kpi-card">
-                        <div class="kpi-icon">
+                    <div class="the_chi_so">
+                        <div class="bieu_tuong_chi_so">
                             <i class="fas fa-circle-check"></i>
                         </div>
-                        <div class="kpi-info">
-                            <span class="kpi-label">Khiếu nại đã giải quyết</span>
-                            <strong class="kpi-value" id="kpiResolvedComplaints">0</strong>
-                            <span class="kpi-note">Đã xử lý &amp; chăm sóc xong</span>
+                        <div class="thong_tin_chi_so">
+                            <span class="nhan_chi_so">Khiếu nại đã giải quyết</span>
+                            <strong class="gia_tri_chi_so" id="chi_so_khieu_nai_da_xu_ly">0</strong>
+                            <span class="ghi_chu_chi_so">Đã xử lý &amp; chăm sóc xong</span>
                         </div>
                     </div>
                 </section>
 
                 <!-- BẢNG 1: CHĂM SÓC & QUẢN LÝ BẢO HÀNH -->
-                <section class="panel-card">
-                    <div class="panel-header">
+                <section class="the_bang">
+                    <div class="dau_bang">
                         <div>
-                            <h2 class="panel-title">Chăm sóc khách hàng &amp; Phiếu bảo hành</h2>
-                            <p class="panel-desc">Theo dõi thời hạn bảo hành, lịch sử sử dụng và ghi nhận lượt bảo hành mới</p>
+                            <h2 class="tieu_de_bang">Chăm sóc khách hàng &amp; Phiếu bảo hành</h2>
+                            <p class="mo_ta_bang">Theo dõi thời hạn bảo hành, lịch sử sử dụng và ghi nhận lượt bảo hành mới</p>
                         </div>
-                        <div class="filter-pills" id="warrantyStatusFilter">
-                            <button type="button" class="filter-pill active" data-status="all">Tất cả</button>
-                            <button type="button" class="filter-pill" data-status="Đang hiệu lực">Đang hiệu lực</button>
-                            <button type="button" class="filter-pill" data-status="Hết hạn">Hết hạn</button>
+                        <div class="nhom_nut_loc" id="loc_trang_thai_bao_hanh">
+                            <button type="button" class="nut_loc dang_chon" data-status="all">Tất cả</button>
+                            <button type="button" class="nut_loc" data-status="Đang hiệu lực">Đang hiệu lực</button>
+                            <button type="button" class="nut_loc" data-status="Hết hạn">Hết hạn</button>
                         </div>
                     </div>
 
-                    <div class="table-responsive">
-                        <table class="admin-table">
+                    <div class="khung_bang_cuon">
+                        <table class="bang_qt">
                             <thead>
                                 <tr>
                                     <th>Mã BH</th>
@@ -112,28 +112,28 @@
                                     <th>Thao tác</th>
                                 </tr>
                             </thead>
-                            <tbody id="warrantiesTableBody"></tbody>
+                            <tbody id="than_bang_bao_hanh"></tbody>
                         </table>
                     </div>
                 </section>
 
                 <!-- BẢNG 2: KHIẾU NẠI KHÁCH HÀNG -->
-                <section class="panel-card">
-                    <div class="panel-header">
+                <section class="the_bang">
+                    <div class="dau_bang">
                         <div>
-                            <h2 class="panel-title">Danh sách khiếu nại khách hàng</h2>
-                            <p class="panel-desc">Tiếp nhận phản ánh về chất lượng dịch vụ, bảo hành và cập nhật phương án xử lý</p>
+                            <h2 class="tieu_de_bang">Danh sách khiếu nại khách hàng</h2>
+                            <p class="mo_ta_bang">Tiếp nhận phản ánh về chất lượng dịch vụ, bảo hành và cập nhật phương án xử lý</p>
                         </div>
-                        <div class="filter-pills" id="complaintStatusFilter">
-                            <button type="button" class="filter-pill active" data-status="all">Tất cả</button>
-                            <button type="button" class="filter-pill" data-status="Chờ xử lý">Chờ xử lý</button>
-                            <button type="button" class="filter-pill" data-status="Đang xử lý">Đang xử lý</button>
-                            <button type="button" class="filter-pill" data-status="Đã giải quyết">Đã giải quyết</button>
+                        <div class="nhom_nut_loc" id="loc_trang_thai_khieu_nai">
+                            <button type="button" class="nut_loc dang_chon" data-status="all">Tất cả</button>
+                            <button type="button" class="nut_loc" data-status="Chờ xử lý">Chờ xử lý</button>
+                            <button type="button" class="nut_loc" data-status="Đang xử lý">Đang xử lý</button>
+                            <button type="button" class="nut_loc" data-status="Đã giải quyết">Đã giải quyết</button>
                         </div>
                     </div>
 
-                    <div class="table-responsive">
-                        <table class="admin-table">
+                    <div class="khung_bang_cuon">
+                        <table class="bang_qt">
                             <thead>
                                 <tr>
                                     <th>Mã KN</th>
@@ -146,7 +146,7 @@
                                     <th>Thao tác</th>
                                 </tr>
                             </thead>
-                            <tbody id="complaintsTableBody"></tbody>
+                            <tbody id="than_bang_khieu_nai"></tbody>
                         </table>
                     </div>
                 </section>
@@ -155,123 +155,123 @@
     </div>
 
     <!-- MODAL THÊM / SỬA PHIẾU BẢO HÀNH -->
-    <div class="modal-backdrop" id="warrantyModal">
-        <div class="modal-box">
-            <div class="modal-header">
-                <h3 id="warrantyModalTitle">Cấp phiếu bảo hành mới</h3>
-                <button type="button" class="modal-close" id="closeWarrantyModal" title="Đóng">
+    <div class="nen_hop_thoai" id="hop_thoai_bao_hanh">
+        <div class="khung_hop_thoai">
+            <div class="dau_hop_thoai">
+                <h3 id="tieu_de_hop_thoai_bao_hanh">Cấp phiếu bảo hành mới</h3>
+                <button type="button" class="nut_dong_hop_thoai" id="nut_dong_hop_thoai_bao_hanh" title="Đóng">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
-            <form id="warrantyForm" class="modal-form">
-                <input type="hidden" id="editingMaBH">
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="bhMaBH">Mã bảo hành *</label>
-                        <input type="text" id="bhMaBH" required placeholder="VD: BH-3M-9022">
+            <form id="bieu_mau_bao_hanh" class="bieu_mau_hop_thoai">
+                <input type="hidden" id="dang_sua_ma_bh">
+                <div class="hang_bieu_mau">
+                    <div class="nhom_truong_nhap">
+                        <label for="bh_ma_bh">Mã bảo hành *</label>
+                        <input type="text" id="bh_ma_bh" required placeholder="VD: BH-3M-9022">
                     </div>
-                    <div class="form-group">
-                        <label for="bhMaHD">Mã hóa đơn gốc *</label>
-                        <input type="text" id="bhMaHD" required placeholder="VD: HD095">
-                    </div>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="bhTenKH">Tên khách hàng</label>
-                        <input type="text" id="bhTenKH" placeholder="VD: Trần Thu Hà">
-                    </div>
-                    <div class="form-group">
-                        <label for="bhSdt">Số điện thoại *</label>
-                        <input type="text" id="bhSdt" maxlength="11" inputmode="numeric" required placeholder="09xxxxxxxx">
+                    <div class="nhom_truong_nhap">
+                        <label for="bh_ma_hoa_don">Mã hóa đơn gốc *</label>
+                        <input type="text" id="bh_ma_hoa_don" required placeholder="VD: HD095">
                     </div>
                 </div>
 
-                <div class="form-group">
-                    <label for="bhLoaiBH">Gói bảo hành *</label>
-                    <input type="text" id="bhLoaiBH" required placeholder="VD: Điện tử 10 năm / Bảo dưỡng định kỳ 2 năm">
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="bhNgayKichHoat">Ngày kích hoạt *</label>
-                        <input type="date" id="bhNgayKichHoat" required>
+                <div class="hang_bieu_mau">
+                    <div class="nhom_truong_nhap">
+                        <label for="bh_ten_khach_hang">Tên khách hàng</label>
+                        <input type="text" id="bh_ten_khach_hang" placeholder="VD: Trần Thu Hà">
                     </div>
-                    <div class="form-group">
-                        <label for="bhNgayHetHan">Ngày hết hạn *</label>
-                        <input type="date" id="bhNgayHetHan" required>
+                    <div class="nhom_truong_nhap">
+                        <label for="bh_so_dien_thoai">Số điện thoại *</label>
+                        <input type="text" id="bh_so_dien_thoai" maxlength="11" inputmode="numeric" required placeholder="09xxxxxxxx">
                     </div>
                 </div>
 
-                <div class="form-group">
-                    <label for="bhTrangThai">Trạng thái phiếu</label>
-                    <select id="bhTrangThai">
+                <div class="nhom_truong_nhap">
+                    <label for="bh_loai_bao_hanh">Gói bảo hành *</label>
+                    <input type="text" id="bh_loai_bao_hanh" required placeholder="VD: Điện tử 10 năm / Bảo dưỡng định kỳ 2 năm">
+                </div>
+
+                <div class="hang_bieu_mau">
+                    <div class="nhom_truong_nhap">
+                        <label for="bh_ngay_kich_hoat">Ngày kích hoạt *</label>
+                        <input type="date" id="bh_ngay_kich_hoat" required>
+                    </div>
+                    <div class="nhom_truong_nhap">
+                        <label for="bh_ngay_het_han">Ngày hết hạn *</label>
+                        <input type="date" id="bh_ngay_het_han" required>
+                    </div>
+                </div>
+
+                <div class="nhom_truong_nhap">
+                    <label for="bh_trang_thai">Trạng thái phiếu</label>
+                    <select id="bh_trang_thai">
                         <option value="Đang hiệu lực">Đang hiệu lực</option>
                         <option value="Hết hạn">Hết hạn</option>
                     </select>
                 </div>
 
-                <div class="modal-footer">
-                    <button type="button" class="btn-outline-pill" id="cancelWarrantyModal">Hủy</button>
-                    <button type="submit" class="btn-admin-primary">Lưu phiếu bảo hành</button>
+                <div class="chan_hop_thoai">
+                    <button type="button" class="nut_vien_tron" id="nut_huy_hop_thoai_bao_hanh">Hủy</button>
+                    <button type="submit" class="nut_chinh_qt">Lưu phiếu bảo hành</button>
                 </div>
             </form>
         </div>
     </div>
 
     <!-- MODAL GHI NHẬN LƯỢT BẢO HÀNH -->
-    <div class="modal-backdrop" id="warrantyLogModal">
-        <div class="modal-box">
-            <div class="modal-header">
-                <h3 id="warrantyLogModalTitle">Ghi nhận lượt bảo hành</h3>
-                <button type="button" class="modal-close" id="closeWarrantyLogModal" title="Đóng">
+    <div class="nen_hop_thoai" id="hop_thoai_nhat_ky_bao_hanh">
+        <div class="khung_hop_thoai">
+            <div class="dau_hop_thoai">
+                <h3 id="tieu_de_hop_thoai_nhat_ky_bh">Ghi nhận lượt bảo hành</h3>
+                <button type="button" class="nut_dong_hop_thoai" id="nut_dong_nhat_ky_bao_hanh" title="Đóng">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
-            <form id="warrantyLogForm" class="modal-form">
-                <input type="hidden" id="logTargetMaBH">
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="logMaBHDisplay">Mã phiếu bảo hành</label>
-                        <input type="text" id="logMaBHDisplay" readonly>
+            <form id="bieu_mau_nhat_ky_bao_hanh" class="bieu_mau_hop_thoai">
+                <input type="hidden" id="nhat_ky_ma_bh_muc_tieu">
+                <div class="hang_bieu_mau">
+                    <div class="nhom_truong_nhap">
+                        <label for="nhat_ky_ma_bh_hien_thi">Mã phiếu bảo hành</label>
+                        <input type="text" id="nhat_ky_ma_bh_hien_thi" readonly>
                     </div>
-                    <div class="form-group">
-                        <label for="logNgaySuDung">Ngày xử lý *</label>
-                        <input type="date" id="logNgaySuDung" required>
+                    <div class="nhom_truong_nhap">
+                        <label for="nhat_ky_ngay_su_dung">Ngày xử lý *</label>
+                        <input type="date" id="nhat_ky_ngay_su_dung" required>
                     </div>
                 </div>
 
-                <div class="form-group">
-                    <label for="logMaCTDV">Dịch vụ liên quan *</label>
-                    <select id="logMaCTDV" required></select>
+                <div class="nhom_truong_nhap">
+                    <label for="nhat_ky_ma_dich_vu">Dịch vụ liên quan *</label>
+                    <select id="nhat_ky_ma_dich_vu" required></select>
                 </div>
 
-                <div class="form-group">
-                    <label for="logChiTietLoi">Chi tiết lỗi &amp; hướng khắc phục *</label>
-                    <textarea id="logChiTietLoi" rows="3" required placeholder="VD: Bong mép phim cửa phụ, đã tiến hành dán bảo hành lại cho khách..."></textarea>
+                <div class="nhom_truong_nhap">
+                    <label for="nhat_ky_chi_tiet_loi">Chi tiết lỗi &amp; hướng khắc phục *</label>
+                    <textarea id="nhat_ky_chi_tiet_loi" rows="3" required placeholder="VD: Bong mép phim cửa phụ, đã tiến hành dán bảo hành lại cho khách..."></textarea>
                 </div>
 
-                <div class="modal-footer">
-                    <button type="button" class="btn-outline-pill" id="cancelWarrantyLogModal">Hủy</button>
-                    <button type="submit" class="btn-admin-primary">Lưu lượt bảo hành</button>
+                <div class="chan_hop_thoai">
+                    <button type="button" class="nut_vien_tron" id="nut_huy_nhat_ky_bao_hanh">Hủy</button>
+                    <button type="submit" class="nut_chinh_qt">Lưu lượt bảo hành</button>
                 </div>
             </form>
         </div>
     </div>
 
     <!-- MODAL XEM CHI TIẾT & LỊCH SỬ BẢO HÀNH -->
-    <div class="modal-backdrop" id="warrantyDetailModal">
-        <div class="modal-box modal-box-lg">
-            <div class="modal-header">
-                <h3 id="warrantyDetailTitle">Chi tiết phiếu bảo hành</h3>
-                <button type="button" class="modal-close" id="closeWarrantyDetailModal" title="Đóng">
+    <div class="nen_hop_thoai" id="hop_thoai_chi_tiet_bao_hanh">
+        <div class="khung_hop_thoai khung_hop_thoai_lon">
+            <div class="dau_hop_thoai">
+                <h3 id="tieu_de_chi_tiet_bao_hanh">Chi tiết phiếu bảo hành</h3>
+                <button type="button" class="nut_dong_hop_thoai" id="nut_dong_chi_tiet_bao_hanh" title="Đóng">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
-            <div id="warrantyDetailBody" class="detail-body"></div>
-            <div class="modal-footer">
-                <button type="button" class="btn-outline-pill" id="closeWarrantyDetailFooter">Đóng</button>
-                <button type="button" class="btn-admin-primary" id="addLogFromDetailBtn">
+            <div id="noi_dung_chi_tiet_bao_hanh" class="noi_dung_chi_tiet"></div>
+            <div class="chan_hop_thoai">
+                <button type="button" class="nut_vien_tron" id="nut_dong_chan_chi_tiet_bh">Đóng</button>
+                <button type="button" class="nut_chinh_qt" id="nut_them_nhat_ky_tu_chi_tiet">
                     <i class="fas fa-plus"></i>
                     <span>Ghi nhận lượt bảo hành</span>
                 </button>
@@ -280,55 +280,55 @@
     </div>
 
     <!-- MODAL TIẾP NHẬN / SỬA KHIẾU NẠI -->
-    <div class="modal-backdrop" id="complaintModal">
-        <div class="modal-box">
-            <div class="modal-header">
-                <h3 id="complaintModalTitle">Tiếp nhận khiếu nại</h3>
-                <button type="button" class="modal-close" id="closeComplaintModal" title="Đóng">
+    <div class="nen_hop_thoai" id="hop_thoai_khieu_nai">
+        <div class="khung_hop_thoai">
+            <div class="dau_hop_thoai">
+                <h3 id="tieu_de_hop_thoai_khieu_nai">Tiếp nhận khiếu nại</h3>
+                <button type="button" class="nut_dong_hop_thoai" id="nut_dong_hop_thoai_khieu_nai" title="Đóng">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
-            <form id="complaintForm" class="modal-form">
-                <input type="hidden" id="editingMaKN">
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="knHoTen">Họ và tên khách hàng *</label>
-                        <input type="text" id="knHoTen" required placeholder="VD: Nguyễn Minh Tuấn">
+            <form id="bieu_mau_khieu_nai" class="bieu_mau_hop_thoai">
+                <input type="hidden" id="dang_sua_ma_kn">
+                <div class="hang_bieu_mau">
+                    <div class="nhom_truong_nhap">
+                        <label for="kn_ho_ten">Họ và tên khách hàng *</label>
+                        <input type="text" id="kn_ho_ten" required placeholder="VD: Nguyễn Minh Tuấn">
                     </div>
-                    <div class="form-group">
-                        <label for="knSdt">Số điện thoại *</label>
-                        <input type="text" id="knSdt" maxlength="11" inputmode="numeric" required placeholder="09xxxxxxxx">
-                    </div>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="knMaBH">Mã bảo hành liên quan</label>
-                        <input type="text" id="knMaBH" placeholder="VD: BH-3M-9021 (nếu có)">
-                    </div>
-                    <div class="form-group">
-                        <label for="knBienSo">Biển số xe</label>
-                        <input type="text" id="knBienSo" placeholder="VD: 30H-482.19">
+                    <div class="nhom_truong_nhap">
+                        <label for="kn_so_dien_thoai">Số điện thoại *</label>
+                        <input type="text" id="kn_so_dien_thoai" maxlength="11" inputmode="numeric" required placeholder="09xxxxxxxx">
                     </div>
                 </div>
 
-                <div class="form-group">
-                    <label for="knTieuDe">Tiêu đề khiếu nại *</label>
-                    <input type="text" id="knTieuDe" required placeholder="VD: Bọt khí ở mép phim kính lái sau 1 tuần">
+                <div class="hang_bieu_mau">
+                    <div class="nhom_truong_nhap">
+                        <label for="kn_ma_bao_hanh">Mã bảo hành liên quan</label>
+                        <input type="text" id="kn_ma_bao_hanh" placeholder="VD: BH-3M-9021 (nếu có)">
+                    </div>
+                    <div class="nhom_truong_nhap">
+                        <label for="kn_bien_so_xe">Biển số xe</label>
+                        <input type="text" id="kn_bien_so_xe" placeholder="VD: 30H-482.19">
+                    </div>
                 </div>
 
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="knMucDo">Mức độ ưu tiên</label>
-                        <select id="knMucDo">
+                <div class="nhom_truong_nhap">
+                    <label for="kn_tieu_de">Tiêu đề khiếu nại *</label>
+                    <input type="text" id="kn_tieu_de" required placeholder="VD: Bọt khí ở mép phim kính lái sau 1 tuần">
+                </div>
+
+                <div class="hang_bieu_mau">
+                    <div class="nhom_truong_nhap">
+                        <label for="kn_muc_do">Mức độ ưu tiên</label>
+                        <select id="kn_muc_do">
                             <option value="Trung bình">Trung bình</option>
                             <option value="Cao">Cao</option>
                             <option value="Thấp">Thấp</option>
                         </select>
                     </div>
-                    <div class="form-group">
-                        <label for="knTrangThai">Trạng thái xử lý</label>
-                        <select id="knTrangThai">
+                    <div class="nhom_truong_nhap">
+                        <label for="kn_trang_thai">Trạng thái xử lý</label>
+                        <select id="kn_trang_thai">
                             <option value="Chờ xử lý">Chờ xử lý</option>
                             <option value="Đang xử lý">Đang xử lý</option>
                             <option value="Đã giải quyết">Đã giải quyết</option>
@@ -336,36 +336,36 @@
                     </div>
                 </div>
 
-                <div class="form-group">
-                    <label for="knNoiDung">Nội dung phản ánh chi tiết *</label>
-                    <textarea id="knNoiDung" rows="3" required placeholder="Mô tả vấn đề khách hàng gặp phải..."></textarea>
+                <div class="nhom_truong_nhap">
+                    <label for="kn_noi_dung">Nội dung phản ánh chi tiết *</label>
+                    <textarea id="kn_noi_dung" rows="3" required placeholder="Mô tả vấn đề khách hàng gặp phải..."></textarea>
                 </div>
 
-                <div class="form-group">
-                    <label for="knHuongXuLy">Phương án xử lý / Phản hồi CSKH</label>
-                    <textarea id="knHuongXuLy" rows="2" placeholder="VD: Hẹn khách mang xe qua kiểm tra &amp; dán lại miễn phí theo bảo hành..."></textarea>
+                <div class="nhom_truong_nhap">
+                    <label for="kn_huong_xu_ly">Phương án xử lý / Phản hồi CSKH</label>
+                    <textarea id="kn_huong_xu_ly" rows="2" placeholder="VD: Hẹn khách mang xe qua kiểm tra &amp; dán lại miễn phí theo bảo hành..."></textarea>
                 </div>
 
-                <div class="modal-footer">
-                    <button type="button" class="btn-outline-pill" id="cancelComplaintModal">Hủy</button>
-                    <button type="submit" class="btn-admin-primary">Lưu khiếu nại</button>
+                <div class="chan_hop_thoai">
+                    <button type="button" class="nut_vien_tron" id="nut_huy_hop_thoai_khieu_nai">Hủy</button>
+                    <button type="submit" class="nut_chinh_qt">Lưu khiếu nại</button>
                 </div>
             </form>
         </div>
     </div>
 
     <!-- MODAL XEM CHI TIẾT & XỬ LÝ KHIẾU NẠI -->
-    <div class="modal-backdrop" id="complaintDetailModal">
-        <div class="modal-box">
-            <div class="modal-header">
-                <h3 id="complaintDetailTitle">Chi tiết khiếu nại</h3>
-                <button type="button" class="modal-close" id="closeComplaintDetailModal" title="Đóng">
+    <div class="nen_hop_thoai" id="hop_thoai_chi_tiet_khieu_nai">
+        <div class="khung_hop_thoai">
+            <div class="dau_hop_thoai">
+                <h3 id="tieu_de_chi_tiet_khieu_nai">Chi tiết khiếu nại</h3>
+                <button type="button" class="nut_dong_hop_thoai" id="nut_dong_chi_tiet_khieu_nai" title="Đóng">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
-            <div id="complaintDetailBody" class="detail-body"></div>
-            <div class="modal-footer">
-                <button type="button" class="btn-outline-pill" id="closeComplaintDetailFooter">Đóng</button>
+            <div id="noi_dung_chi_tiet_khieu_nai" class="noi_dung_chi_tiet"></div>
+            <div class="chan_hop_thoai">
+                <button type="button" class="nut_vien_tron" id="nut_dong_chan_chi_tiet_kn">Đóng</button>
             </div>
         </div>
     </div>

@@ -1,3 +1,6 @@
+// =========================================
+// CONSTANTS & SAMPLE DATA
+// =========================================
 const DS_LichHen = [
     {
         maLich: "LH001",
@@ -41,21 +44,27 @@ const DS_LichHen = [
     }
 ];
 
-function checkAdminAuth() {
+// =========================================
+// AUTH & HELPERS
+// =========================================
+function kiem_tra_dang_nhap_qt() {
     const isLoggedIn = localStorage.getItem("isAdminLoggedIn");
     if (isLoggedIn !== "true") {
         window.location.href = "DangNhap.html";
     }
 }
 
-function getStatusBadgeClass(status) {
-    if (status === "Hoàn tất") return "status-done";
-    if (status === "Đang thực hiện") return "status-doing";
-    return "status-waiting";
+function lay_class_nhan_trang_thai(status) {
+    if (status === "Hoàn tất") return "trang_thai_hoan_tat";
+    if (status === "Đang thực hiện") return "trang_thai_dang_lam";
+    return "trang_thai_cho";
 }
 
-function renderRecentBookings(list) {
-    const tbody = document.getElementById("recentBookingsBody");
+// =========================================
+// RENDER
+// =========================================
+function hien_thi_lich_hen_gan_day(list) {
+    const tbody = document.getElementById("than_bang_lich_hen_gan_day");
     if (!tbody) return;
 
     if (!list || list.length === 0) {
@@ -76,16 +85,67 @@ function renderRecentBookings(list) {
             <td>${item.bienSo}</td>
             <td>${item.dichVu}</td>
             <td>${item.thoiGian}</td>
-            <td><span class="status-badge ${getStatusBadgeClass(item.trangThai)}">${item.trangThai}</span></td>
+            <td><span class="nhan_trang_thai ${lay_class_nhan_trang_thai(item.trangThai)}">${item.trangThai}</span></td>
         </tr>
     `).join("");
 }
 
 
-function loadAdminHeader() {
-    const placeholder = document.getElementById("header");
+// =========================================
+// ADMIN LAYOUT (SIDEBAR & TOPBAR)
+// =========================================
+function khoi_tao_dau_trang_qt() {
+    const placeholder = document.getElementById("vung_dau_trang");
+    const adminMain = document.getElementById("khung_chinh_qt");
+    const sidebar = document.getElementById("thanh_ben_qt");
+    const topbar = placeholder?.querySelector(".thanh_tren_qt");
+
+    // Đặt sidebar và phần nội dung chính (#adminMain) đúng thứ tự trong .admin-layout
+    if (placeholder && adminMain && topbar) {
+        adminMain.insertBefore(topbar, adminMain.firstChild);
+        placeholder.replaceWith(sidebar);
+    }
+
+    const currentPage = window.location.pathname.split("/").pop() || "dashboard.html";
+    document.querySelectorAll(".dieu_huong_thanh_ben .muc_dieu_huong[data-page]").forEach(link => {
+        link.classList.toggle("dang_chon", link.dataset.page === currentPage);
+    });
+
+    const openSidebarBtn = document.getElementById("nut_mo_thanh_ben");
+    const closeSidebarBtn = document.getElementById("nut_dong_thanh_ben");
+    const logoutBtn = document.getElementById("nut_dang_xuat");
+    const searchInput = document.getElementById("o_tim_kiem_tong_quan");
+    const adminNameDisplay = document.getElementById("ten_hien_thi_qt");
+
+    const savedAdmin = localStorage.getItem("adminUsername");
+    if (adminNameDisplay && savedAdmin) {
+        adminNameDisplay.textContent = savedAdmin;
+    }
+
+    openSidebarBtn?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        sidebar?.classList.add("dang_mo");
+    });
+
+    closeSidebarBtn?.addEventListener("click", () => {
+        sidebar?.classList.remove("dang_mo");
+    });
+
+    logoutBtn?.addEventListener("click", () => {
+        localStorage.removeItem("isAdminLoggedIn");
+        localStorage.removeItem("adminUsername");
+        window.location.href = "DangNhap.html";
+    });
+
+    if (searchInput && typeof window.xu_ly_loc_tong_quan === "function") {
+        searchInput.addEventListener("input", window.xu_ly_loc_tong_quan);
+    }
+}
+
+function tai_dau_trang_qt() {
+    const placeholder = document.getElementById("vung_dau_trang");
     if (!placeholder) {
-        initAdminHeader();
+        khoi_tao_dau_trang_qt();
         return Promise.resolve();
     }
 
@@ -98,32 +158,32 @@ function loadAdminHeader() {
         })
         .then(html => {
             placeholder.innerHTML = html;
-            initAdminHeader();
+            khoi_tao_dau_trang_qt();
         })
         .catch(error => {
             console.error("Lỗi tải header quản trị:", error);
-            initAdminHeader();
+            khoi_tao_dau_trang_qt();
         });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    checkAdminAuth();
+    kiem_tra_dang_nhap_qt();
 
-    const sidebar = document.getElementById("adminSidebar");
-    const closeSidebarBtn = document.getElementById("closeSidebarBtn");
-    const logoutBtn = document.getElementById("logoutBtn");
-    const filterButtons = document.querySelectorAll("#statusFilterGroup .filter-pill");
+    const sidebar = document.getElementById("thanh_ben_qt");
+    const closeSidebarBtn = document.getElementById("nut_dong_thanh_ben");
+    const logoutBtn = document.getElementById("nut_dang_xuat");
+    const filterButtons = document.querySelectorAll("#nhom_loc_trang_thai .nut_loc");
 
     closeSidebarBtn?.addEventListener("click", () => {
-        sidebar?.classList.remove("open");
+        sidebar?.classList.remove("dang_mo");
     });
 
     // Đóng sidebar khi bấm ra ngoài trên màn hình nhỏ
     document.addEventListener("click", (e) => {
-        if (!sidebar || !sidebar.classList.contains("open")) return;
-        const openBtn = document.getElementById("openSidebarBtn");
+        if (!sidebar || !sidebar.classList.contains("dang_mo")) return;
+        const openBtn = document.getElementById("nut_mo_thanh_ben");
         if (!sidebar.contains(e.target) && !openBtn?.contains(e.target)) {
-            sidebar.classList.remove("open");
+            sidebar.classList.remove("dang_mo");
         }
     });
 
@@ -135,8 +195,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let currentStatus = "all";
 
-    function filterDashboardBookings() {
-        const searchInput = document.getElementById("dashboardSearch");
+    function loc_lich_hen_tong_quan() {
+        const searchInput = document.getElementById("o_tim_kiem_tong_quan");
         const keyword = (searchInput?.value || "").trim().toLowerCase();
 
         const filtered = DS_LichHen.filter(item => {
@@ -151,68 +211,20 @@ document.addEventListener("DOMContentLoaded", () => {
             return matchStatus && matchKeyword;
         });
 
-        renderRecentBookings(filtered);
+        hien_thi_lich_hen_gan_day(filtered);
     }
 
-    window.onDashboardFilter = filterDashboardBookings;
+    window.xu_ly_loc_tong_quan = loc_lich_hen_tong_quan;
 
     filterButtons.forEach(btn => {
         btn.addEventListener("click", () => {
-            filterButtons.forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
+            filterButtons.forEach(b => b.classList.remove("dang_chon"));
+            btn.classList.add("dang_chon");
             currentStatus = btn.dataset.status || "all";
-            filterDashboardBookings();
+            loc_lich_hen_tong_quan();
         });
     });
 
-    renderRecentBookings(DS_LichHen);
-    loadAdminHeader();
+    hien_thi_lich_hen_gan_day(DS_LichHen);
+    tai_dau_trang_qt();
 });
-
-function initAdminHeader() {
-    const placeholder = document.getElementById("header");
-    const adminMain = document.getElementById("adminMain");
-    const sidebar = document.getElementById("adminSidebar");
-    const topbar = placeholder?.querySelector(".admin-topbar");
-
-    // Đặt sidebar và phần nội dung chính (#adminMain) đúng thứ tự trong .admin-layout
-    if (placeholder && adminMain && topbar) {
-        adminMain.insertBefore(topbar, adminMain.firstChild);
-        placeholder.replaceWith(sidebar);
-    }
-
-    const currentPage = window.location.pathname.split("/").pop() || "dashboard.html";
-    document.querySelectorAll(".sidebar-nav .nav-item[data-page]").forEach(link => {
-        link.classList.toggle("active", link.dataset.page === currentPage);
-    });
-
-    const openSidebarBtn = document.getElementById("openSidebarBtn");
-    const closeSidebarBtn = document.getElementById("closeSidebarBtn");
-    const logoutBtn = document.getElementById("logoutBtn");
-    const searchInput = document.getElementById("dashboardSearch");
-    const adminNameDisplay = document.getElementById("adminNameDisplay");
-
-    const savedAdmin = localStorage.getItem("adminUsername");
-    if (adminNameDisplay && savedAdmin) {
-        adminNameDisplay.textContent = savedAdmin;
-    }
-
-    openSidebarBtn?.addEventListener("click", (e) => {
-        e.stopPropagation();
-        sidebar?.classList.add("open");
-    });
-
-    closeSidebarBtn?.addEventListener("click", () => {
-        sidebar?.classList.remove("open");
-    });
-
-    logoutBtn?.addEventListener("click", () => {
-        localStorage.removeItem("isAdminLoggedIn");
-        localStorage.removeItem("adminUsername");
-        window.location.href = "DangNhap.html";
-    });
-
-    if (searchInput && typeof window.onDashboardFilter === "function") {
-        searchInput.addEventListener("input", window.onDashboardFilter);
-    }
-}

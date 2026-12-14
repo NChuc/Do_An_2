@@ -1,5 +1,8 @@
 
-.contact-banner {
+/* =========================================
+   BANNER
+========================================= */
+.banner_lien_he {
     background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../../images/banner.jpg') center/cover;
     height: 350px;
     display: flex;
@@ -11,13 +14,16 @@
     margin-bottom: 50px;
 }
 
-.contact-banner h1 {
+.banner_lien_he h1 {
     font-size: 36px;
     margin-bottom: 15px;
 }
 
 
-.contact-list {
+/* =========================================
+   CONTACT LIST & CARDS
+========================================= */
+.danh_sach_lien_he {
     display: flex;
     flex-direction: column;
     gap: 40px; 
@@ -25,7 +31,7 @@
 }
 
 
-.contact-card {
+.the_lien_he {
     display: flex;
     background: #fff;
     border-radius: 50px; 
@@ -34,13 +40,13 @@
     transition: transform 0.3s ease;
 }
 
-.contact-card:hover {
+.the_lien_he:hover {
     transform: translateY(-5px);
     box-shadow: 0 15px 35px rgba(163, 28, 27, 0.15); 
 }
 
 
-.contact-info {
+.thong_tin_lien_he {
     flex: 1;
     padding: 40px 50px;
     display: flex;
@@ -48,14 +54,14 @@
     justify-content: center;
 }
 
-.contact-info h3 {
+.thong_tin_lien_he h3 {
     color: #A31C1B;
     font-size: 26px;
     margin-bottom: 25px;
     font-weight: 800;
 }
 
-.contact-info p {
+.thong_tin_lien_he p {
     font-size: 16px;
     color: #444;
     margin-bottom: 18px;
@@ -64,19 +70,19 @@
     line-height: 1.5;
 }
 
-.contact-info i {
+.thong_tin_lien_he i {
     color: #A31C1B;
     font-size: 20px;
     width: 35px;
 }
 
 
-.contact-map {
+.ban_do_lien_he {
     flex: 1.2;
     padding: 20px;
 }
 
-.contact-map iframe {
+.ban_do_lien_he iframe {
     width: 100%;
     height: 100%;
     min-height: 350px;
@@ -85,31 +91,37 @@
 }
 
 
+/* =========================================
+   RESPONSIVE
+========================================= */
 /* iPad / Tablet */
 @media (max-width: 1024px) {
-    .contact-banner {
+    /* =========================================
+   BANNER
+========================================= */
+.banner_lien_he {
         height: 260px;
         margin-bottom: 30px;
     }
 
-    .contact-banner h1 {
+    .banner_lien_he h1 {
         font-size: 30px;
     }
 
-    .contact-card {
+    .the_lien_he {
         flex-direction: column;
         border-radius: 32px;
     }
 
-    .contact-info {
+    .thong_tin_lien_he {
         padding: 32px 36px;
     }
 
-    .contact-map {
+    .ban_do_lien_he {
         padding: 0 24px 24px 24px;
     }
 
-    .contact-map iframe {
+    .ban_do_lien_he iframe {
         min-height: 280px;
         border-radius: 24px;
     }
@@ -117,56 +129,62 @@
 
 /* Điện thoại */
 @media (max-width: 768px) {
-    .contact-banner {
+    /* =========================================
+   BANNER
+========================================= */
+.banner_lien_he {
         height: 210px;
         margin-bottom: 20px;
     }
 
-    .contact-banner h1 {
+    .banner_lien_he h1 {
         font-size: 24px;
         margin-bottom: 10px;
     }
 
-    .contact-banner p {
+    .banner_lien_he p {
         font-size: 15px;
     }
 
-    .contact-list {
+    /* =========================================
+   CONTACT LIST & CARDS
+========================================= */
+.danh_sach_lien_he {
         gap: 24px;
         margin-bottom: 36px;
     }
 
-    .contact-card {
+    .the_lien_he {
         border-radius: 24px;
     }
 
-    .contact-info {
+    .thong_tin_lien_he {
         padding: 22px 18px;
     }
 
-    .contact-info h3 {
+    .thong_tin_lien_he h3 {
         font-size: 21px;
         margin-bottom: 16px;
     }
 
-    .contact-info p {
+    .thong_tin_lien_he p {
         font-size: 14px;
         align-items: flex-start;
         margin-bottom: 14px;
     }
 
-    .contact-info i {
+    .thong_tin_lien_he i {
         font-size: 17px;
         width: 28px;
         flex-shrink: 0;
         margin-top: 2px;
     }
 
-    .contact-map {
+    .ban_do_lien_he {
         padding: 0 16px 16px 16px;
     }
 
-    .contact-map iframe {
+    .ban_do_lien_he iframe {
         height: 240px;
         min-height: 240px;
         border-radius: 20px;

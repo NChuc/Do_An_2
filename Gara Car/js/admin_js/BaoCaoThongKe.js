@@ -1,3 +1,6 @@
+// =========================================
+// CONSTANTS & SAMPLE DATA
+// =========================================
 const STORAGE_KEYS = {
     invoices: "autogara_hoadondichvu",
     purchases: "autogara_hoadonnhap",
@@ -109,13 +112,16 @@ const FALLBACK_DATA = {
 let currentCashflowFilter = "all";
 let DS_ThuChi = [];
 
-function checkAdminAuth() {
+// =========================================
+// AUTH, HELPERS & AGGREGATION
+// =========================================
+function kiem_tra_dang_nhap_qt() {
     if (localStorage.getItem("isAdminLoggedIn") !== "true") {
         window.location.href = "DangNhap.html";
     }
 }
 
-function escapeHtml(value) {
+function thoat_ky_tu_html(value) {
     return String(value ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
@@ -124,14 +130,14 @@ function escapeHtml(value) {
         .replace(/'/g, "&#39;");
 }
 
-function formatPriceVND(amount) {
+function dinh_dang_tien_vnd(amount) {
     return new Intl.NumberFormat("vi-VN", {
         style: "currency",
         currency: "VND"
     }).format(Math.round(Number(amount) || 0));
 }
 
-function formatCompactMillions(amount) {
+function dinh_dang_trieu_gon(amount) {
     const val = Number(amount) || 0;
     if (val === 0) return "0";
     if (val >= 1000000) {
@@ -140,14 +146,14 @@ function formatCompactMillions(amount) {
     return `${Math.round(val / 1000)}k`;
 }
 
-function formatDateVN(isoDate) {
+function dinh_dang_ngay_vn(isoDate) {
     if (!isoDate || !isoDate.includes("-")) return isoDate || "-";
     const parts = isoDate.split("-");
     if (parts.length === 2) return `${parts[1]}/${parts[0]}`;
     return `${parts[2]}/${parts[1]}/${parts[0]}`;
 }
 
-function readStorageArray(key, fallback) {
+function doc_mang_luu_tru(key, fallback) {
     const raw = localStorage.getItem(key);
     if (raw === null) return fallback;
     try {
@@ -158,26 +164,26 @@ function readStorageArray(key, fallback) {
     }
 }
 
-function computeInvoiceNetTotal(inv) {
+function tinh_thanh_tien_hoa_don(inv) {
     const items = Array.isArray(inv.chiTiet) ? inv.chiTiet : [];
     const sub = items.reduce((s, it) => s + (Number(it.soLuong) || 0) * (Number(it.donGia) || 0), 0);
     const discount = Math.min(100, Math.max(0, Number(inv.phanTramGiam) || 0));
     return Math.max(0, sub - Math.round((sub * discount) / 100));
 }
 
-function computePurchaseTotal(purchase) {
+function tinh_tong_phieu_nhap(purchase) {
     const items = Array.isArray(purchase.chiTiet) ? purchase.chiTiet : [];
     return items.reduce((s, it) => s + (Number(it.soLuong) || 0) * (Number(it.donGiaNhap) || 0), 0);
 }
 
-function computePayrollNet(bl) {
+function tinh_thuc_linh_luong(bl) {
     const base = Number(bl.luongCoBan) || 0;
     const days = Math.max(0, Number(bl.ngayCong) || 0);
     const workSalary = Math.round((base * days) / 26);
     return Math.max(0, workSalary + (Number(bl.phuCap) || 0) + (Number(bl.thuong) || 0) - (Number(bl.khauTru) || 0));
 }
 
-function matchesPeriod(dateOrMonthStr, period) {
+function khop_ky_thong_ke(dateOrMonthStr, period) {
     if (!period || period === "all") return true;
     const monthStr = String(dateOrMonthStr || "").slice(0, 7);
     if (!monthStr) return false;
@@ -187,28 +193,31 @@ function matchesPeriod(dateOrMonthStr, period) {
     return true;
 }
 
-function loadReportState() {
-    const period = document.getElementById("reportPeriodSelect")?.value || "all";
-    const invoices = readStorageArray(STORAGE_KEYS.invoices, FALLBACK_DATA.invoices).filter(i => matchesPeriod(i.ngayLap, period));
-    const purchases = readStorageArray(STORAGE_KEYS.purchases, FALLBACK_DATA.purchases).filter(p => matchesPeriod(p.ngayNhap, period));
-    const payroll = readStorageArray(STORAGE_KEYS.payroll, FALLBACK_DATA.payroll).filter(b => matchesPeriod(b.thang, period));
-    const staff = readStorageArray(STORAGE_KEYS.staff, FALLBACK_DATA.staff);
-    const bookings = readStorageArray(STORAGE_KEYS.bookings, FALLBACK_DATA.bookings).filter(b => matchesPeriod(b.ngayHen, period));
-    const supplies = readStorageArray(STORAGE_KEYS.supplies, FALLBACK_DATA.supplies);
-    const complaints = readStorageArray(STORAGE_KEYS.complaints, FALLBACK_DATA.complaints);
+function tai_du_lieu_bao_cao() {
+    const period = document.getElementById("chon_ky_bao_cao")?.value || "all";
+    const invoices = doc_mang_luu_tru(STORAGE_KEYS.invoices, FALLBACK_DATA.invoices).filter(i => khop_ky_thong_ke(i.ngayLap, period));
+    const purchases = doc_mang_luu_tru(STORAGE_KEYS.purchases, FALLBACK_DATA.purchases).filter(p => khop_ky_thong_ke(p.ngayNhap, period));
+    const payroll = doc_mang_luu_tru(STORAGE_KEYS.payroll, FALLBACK_DATA.payroll).filter(b => khop_ky_thong_ke(b.thang, period));
+    const staff = doc_mang_luu_tru(STORAGE_KEYS.staff, FALLBACK_DATA.staff);
+    const bookings = doc_mang_luu_tru(STORAGE_KEYS.bookings, FALLBACK_DATA.bookings).filter(b => khop_ky_thong_ke(b.ngayHen, period));
+    const supplies = doc_mang_luu_tru(STORAGE_KEYS.supplies, FALLBACK_DATA.supplies);
+    const complaints = doc_mang_luu_tru(STORAGE_KEYS.complaints, FALLBACK_DATA.complaints);
 
     return { invoices, purchases, payroll, staff, bookings, supplies, complaints };
 }
 
-function renderKpis(state) {
+// =========================================
+// RENDER & EXPORT
+// =========================================
+function hien_thi_chi_so_bao_cao(state) {
     const paidInvoices = state.invoices.filter(i => i.trangThai === "Đã thanh toán");
-    const revenue = paidInvoices.reduce((s, i) => s + computeInvoiceNetTotal(i), 0);
+    const revenue = paidInvoices.reduce((s, i) => s + tinh_thanh_tien_hoa_don(i), 0);
 
     const completedPurchases = state.purchases.filter(p => p.trangThai === "Đã nhập kho");
-    const purchaseCost = completedPurchases.reduce((s, p) => s + computePurchaseTotal(p), 0);
+    const purchaseCost = completedPurchases.reduce((s, p) => s + tinh_tong_phieu_nhap(p), 0);
 
     const paidPayroll = state.payroll.filter(b => b.trangThai === "Đã chi trả");
-    const payrollCost = paidPayroll.reduce((s, b) => s + computePayrollNet(b), 0);
+    const payrollCost = paidPayroll.reduce((s, b) => s + tinh_thuc_linh_luong(b), 0);
 
     const totalCost = purchaseCost + payrollCost;
     const profit = revenue - totalCost;
@@ -218,18 +227,18 @@ function renderKpis(state) {
     const doneBookings = state.bookings.filter(b => b.trangThai === "Hoàn tất").length;
     const completionRate = totalBookings > 0 ? Math.round((doneBookings / totalBookings) * 100) : 0;
 
-    document.getElementById("kpiRevenue").textContent = formatPriceVND(revenue);
-    document.getElementById("kpiRevenueNote").textContent = `${paidInvoices.length} hóa đơn đã thanh toán`;
-    document.getElementById("kpiTotalCost").textContent = formatPriceVND(totalCost);
-    document.getElementById("kpiCostNote").textContent = `Nhập: ${formatCompactMillions(purchaseCost)} • Lương: ${formatCompactMillions(payrollCost)}`;
-    document.getElementById("kpiProfit").textContent = formatPriceVND(profit);
-    document.getElementById("kpiProfitMargin").textContent = `Biên lợi nhuận: ${margin}%`;
-    document.getElementById("kpiCompletionRate").textContent = `${completionRate}%`;
-    document.getElementById("kpiBookingNote").textContent = `${doneBookings} / ${totalBookings} lịch hẹn hoàn tất`;
+    document.getElementById("chi_so_doanh_thu").textContent = dinh_dang_tien_vnd(revenue);
+    document.getElementById("ghi_chu_doanh_thu").textContent = `${paidInvoices.length} hóa đơn đã thanh toán`;
+    document.getElementById("chi_so_tong_chi_phi").textContent = dinh_dang_tien_vnd(totalCost);
+    document.getElementById("ghi_chu_chi_phi").textContent = `Nhập: ${dinh_dang_trieu_gon(purchaseCost)} • Lương: ${dinh_dang_trieu_gon(payrollCost)}`;
+    document.getElementById("chi_so_loi_nhuan").textContent = dinh_dang_tien_vnd(profit);
+    document.getElementById("chi_so_ty_suat_loi_nhuan").textContent = `Biên lợi nhuận: ${margin}%`;
+    document.getElementById("chi_so_ty_le_hoan_tat").textContent = `${completionRate}%`;
+    document.getElementById("ghi_chu_lich_hen").textContent = `${doneBookings} / ${totalBookings} lịch hẹn hoàn tất`;
 }
 
-function renderMonthlyChart(state) {
-    const container = document.getElementById("monthlyChartContainer");
+function hien_thi_bieu_do_thang(state) {
+    const container = document.getElementById("khung_bieu_do_thang");
     if (!container) return;
 
     const monthMap = new Map();
@@ -243,21 +252,21 @@ function renderMonthlyChart(state) {
         .filter(i => i.trangThai === "Đã thanh toán")
         .forEach(i => {
             const bucket = ensureMonth(String(i.ngayLap || "").slice(0, 7));
-            if (bucket) bucket.rev += computeInvoiceNetTotal(i);
+            if (bucket) bucket.rev += tinh_thanh_tien_hoa_don(i);
         });
 
     state.purchases
         .filter(p => p.trangThai === "Đã nhập kho")
         .forEach(p => {
             const bucket = ensureMonth(String(p.ngayNhap || "").slice(0, 7));
-            if (bucket) bucket.cost += computePurchaseTotal(p);
+            if (bucket) bucket.cost += tinh_tong_phieu_nhap(p);
         });
 
     state.payroll
         .filter(b => b.trangThai === "Đã chi trả")
         .forEach(b => {
             const bucket = ensureMonth(String(b.thang || "").slice(0, 7));
-            if (bucket) bucket.cost += computePayrollNet(b);
+            if (bucket) bucket.cost += tinh_thuc_linh_luong(b);
         });
 
     const sortedMonths = Array.from(monthMap.keys()).sort().slice(-6);
@@ -279,42 +288,42 @@ function renderMonthlyChart(state) {
             const [year, month] = m.split("-");
 
             return `
-                <div class="chart-col-group">
-                    <div class="chart-bars">
-                        <div class="chart-bar-item" title="Doanh thu: ${escapeHtml(formatPriceVND(rev))}">
-                            <span class="chart-bar-val">${escapeHtml(formatCompactMillions(rev))}</span>
-                            <div class="chart-bar rev" style="height:${revHeight}px"></div>
+                <div class="nhom_cot_thang">
+                    <div class="nhom_cot_bieu_do">
+                        <div class="muc_cot_bieu_do" title="Doanh thu: ${thoat_ky_tu_html(dinh_dang_tien_vnd(rev))}">
+                            <span class="gia_tri_cot">${thoat_ky_tu_html(dinh_dang_trieu_gon(rev))}</span>
+                            <div class="cot_bieu_do doanh_thu" style="height:${revHeight}px"></div>
                         </div>
-                        <div class="chart-bar-item" title="Chi phí: ${escapeHtml(formatPriceVND(cost))}">
-                            <span class="chart-bar-val">${escapeHtml(formatCompactMillions(cost))}</span>
-                            <div class="chart-bar cost" style="height:${costHeight}px"></div>
+                        <div class="muc_cot_bieu_do" title="Chi phí: ${thoat_ky_tu_html(dinh_dang_tien_vnd(cost))}">
+                            <span class="gia_tri_cot">${thoat_ky_tu_html(dinh_dang_trieu_gon(cost))}</span>
+                            <div class="cot_bieu_do chi_phi" style="height:${costHeight}px"></div>
                         </div>
                     </div>
-                    <span class="chart-month-label">T${month}/${year.slice(2)}</span>
+                    <span class="nhan_thang_bieu_do">T${month}/${year.slice(2)}</span>
                 </div>
             `;
         })
         .join("");
 }
 
-function renderOperationsBreakdown(state) {
-    const wrap = document.getElementById("operationsBreakdown");
+function hien_thi_phan_tich_van_hanh(state) {
+    const wrap = document.getElementById("phan_tich_van_hanh");
     if (!wrap) return;
 
     const totalB = state.bookings.length || 1;
     const bookingRows = [
-        { label: "Hoàn tất", count: state.bookings.filter(b => b.trangThai === "Hoàn tất").length, cls: "green" },
+        { label: "Hoàn tất", count: state.bookings.filter(b => b.trangThai === "Hoàn tất").length, cls: "mau_xanh_la" },
         { label: "Đang thực hiện", count: state.bookings.filter(b => b.trangThai === "Đang thực hiện").length, cls: "" },
-        { label: "Chờ xác nhận", count: state.bookings.filter(b => b.trangThai === "Chờ xác nhận").length, cls: "amber" },
-        { label: "Đã hủy", count: state.bookings.filter(b => b.trangThai === "Đã hủy").length, cls: "gray" }
+        { label: "Chờ xác nhận", count: state.bookings.filter(b => b.trangThai === "Chờ xác nhận").length, cls: "mau_vang_cam" },
+        { label: "Đã hủy", count: state.bookings.filter(b => b.trangThai === "Đã hủy").length, cls: "mau_xam" }
     ];
 
     const paidInvoices = state.invoices.filter(i => i.trangThai === "Đã thanh toán");
     const totalPay = paidInvoices.length || 1;
     const payMethods = [
-        { label: "Chuyển khoản", count: paidInvoices.filter(i => i.phuongThuc === "Chuyển khoản").length, cls: "blue" },
-        { label: "Tiền mặt", count: paidInvoices.filter(i => i.phuongThuc === "Tiền mặt").length, cls: "green" },
-        { label: "Thẻ / POS", count: paidInvoices.filter(i => i.phuongThuc === "Thẻ / POS").length, cls: "amber" }
+        { label: "Chuyển khoản", count: paidInvoices.filter(i => i.phuongThuc === "Chuyển khoản").length, cls: "mau_xanh_duong" },
+        { label: "Tiền mặt", count: paidInvoices.filter(i => i.phuongThuc === "Tiền mặt").length, cls: "mau_xanh_la" },
+        { label: "Thẻ / POS", count: paidInvoices.filter(i => i.phuongThuc === "Thẻ / POS").length, cls: "mau_vang_cam" }
     ];
 
     const lowStock = state.supplies.filter(s => (Number(s.tonKho) || 0) <= (Number(s.mucToiThieu) || 1)).length;
@@ -322,17 +331,17 @@ function renderOperationsBreakdown(state) {
 
     wrap.innerHTML = `
         <div>
-            <div class="breakdown-section-title">Trạng thái lịch hẹn (${state.bookings.length})</div>
+            <div class="tieu_de_phan_tich">Trạng thái lịch hẹn (${state.bookings.length})</div>
             ${bookingRows.map(r => {
                 const pct = state.bookings.length > 0 ? Math.round((r.count / totalB) * 100) : 0;
                 return `
-                    <div class="progress-row">
-                        <div class="progress-meta">
+                    <div class="hang_tien_do">
+                        <div class="thong_tin_tien_do">
                             <span>${r.label}</span>
                             <span>${r.count} (${pct}%)</span>
                         </div>
-                        <div class="progress-track">
-                            <div class="progress-fill ${r.cls}" style="width:${pct}%"></div>
+                        <div class="nen_thanh_tien_do">
+                            <div class="thanh_tien_do_day ${r.cls}" style="width:${pct}%"></div>
                         </div>
                     </div>
                 `;
@@ -340,29 +349,29 @@ function renderOperationsBreakdown(state) {
         </div>
 
         <div>
-            <div class="breakdown-section-title">Phương thức thanh toán (${paidInvoices.length} HĐ)</div>
+            <div class="tieu_de_phan_tich">Phương thức thanh toán (${paidInvoices.length} HĐ)</div>
             ${payMethods.map(p => {
                 const pct = paidInvoices.length > 0 ? Math.round((p.count / totalPay) * 100) : 0;
                 return `
-                    <div class="progress-row">
-                        <div class="progress-meta">
+                    <div class="hang_tien_do">
+                        <div class="thong_tin_tien_do">
                             <span>${p.label}</span>
                             <span>${p.count} (${pct}%)</span>
                         </div>
-                        <div class="progress-track">
-                            <div class="progress-fill ${p.cls}" style="width:${pct}%"></div>
+                        <div class="nen_thanh_tien_do">
+                            <div class="thanh_tien_do_day ${p.cls}" style="width:${pct}%"></div>
                         </div>
                     </div>
                 `;
             }).join("")}
         </div>
 
-        <div class="ops-mini-cards">
-            <div class="ops-mini-card">
+        <div class="nhom_the_van_hanh">
+            <div class="the_nho_van_hanh">
                 <span>Vật tư sắp hết / hết</span>
                 <strong>${lowStock} mặt hàng</strong>
             </div>
-            <div class="ops-mini-card">
+            <div class="the_nho_van_hanh">
                 <span>Khiếu nại chưa khép</span>
                 <strong>${openComplaints} phiếu</strong>
             </div>
@@ -370,8 +379,8 @@ function renderOperationsBreakdown(state) {
     `;
 }
 
-function renderTopServices(state, keyword) {
-    const tbody = document.getElementById("topServicesBody");
+function hien_thi_dich_vu_noi_bat(state, keyword) {
+    const tbody = document.getElementById("than_bang_dich_vu_noi_bat");
     if (!tbody) return;
 
     const serviceMap = new Map();
@@ -407,15 +416,15 @@ function renderTopServices(state, keyword) {
             const pct = totalGross > 0 ? ((r.revenue / totalGross) * 100).toFixed(1) : "0.0";
             return `
                 <tr>
-                    <td><span class="rank-pill">#${idx + 1}</span></td>
-                    <td><strong>${escapeHtml(r.maDV)}</strong></td>
-                    <td><strong>${escapeHtml(r.tenDV)}</strong></td>
+                    <td><span class="nhan_thu_hang">#${idx + 1}</span></td>
+                    <td><strong>${thoat_ky_tu_html(r.maDV)}</strong></td>
+                    <td><strong>${thoat_ky_tu_html(r.tenDV)}</strong></td>
                     <td>${r.count} lượt</td>
-                    <td><strong class="amount-in">${escapeHtml(formatPriceVND(r.revenue))}</strong></td>
+                    <td><strong class="tien_thu">${thoat_ky_tu_html(dinh_dang_tien_vnd(r.revenue))}</strong></td>
                     <td>
-                        <div class="share-cell">
-                            <div class="progress-track">
-                                <div class="progress-fill" style="width:${pct}%"></div>
+                        <div class="o_ty_trong">
+                            <div class="nen_thanh_tien_do">
+                                <div class="thanh_tien_do_day" style="width:${pct}%"></div>
                             </div>
                             <span>${pct}%</span>
                         </div>
@@ -426,8 +435,8 @@ function renderTopServices(state, keyword) {
         .join("");
 }
 
-function renderCashflowTable(state, keyword) {
-    const tbody = document.getElementById("cashflowTableBody");
+function hien_thi_bang_dong_tien(state, keyword) {
+    const tbody = document.getElementById("than_bang_dong_tien");
     if (!tbody) return;
 
     const staffNameMap = new Map(state.staff.map(nv => [nv.maNV, nv.hoTen]));
@@ -440,10 +449,10 @@ function renderCashflowTable(state, keyword) {
                 code: inv.maHD,
                 flow: "in",
                 typeLabel: "Thu dịch vụ",
-                typeClass: "type-in",
+                typeClass: "loai_phieu_thu",
                 subject: `${inv.tenKH} (${inv.bienSo})`,
                 date: inv.ngayLap,
-                amount: computeInvoiceNetTotal(inv),
+                amount: tinh_thanh_tien_hoa_don(inv),
                 status: inv.trangThai
             });
         });
@@ -455,10 +464,10 @@ function renderCashflowTable(state, keyword) {
                 code: p.maHDN,
                 flow: "out",
                 typeLabel: "Chi nhập hàng",
-                typeClass: "type-purchase",
+                typeClass: "loai_phieu_nhap",
                 subject: p.nhaCungCap,
                 date: p.ngayNhap,
-                amount: computePurchaseTotal(p),
+                amount: tinh_tong_phieu_nhap(p),
                 status: p.trangThai
             });
         });
@@ -468,10 +477,10 @@ function renderCashflowTable(state, keyword) {
             code: b.maBL,
             flow: "out",
             typeLabel: "Chi lương NV",
-            typeClass: "type-payroll",
-            subject: `${staffNameMap.get(b.maNV) || b.maNV} (Tháng ${formatDateVN(b.thang)})`,
+            typeClass: "loai_phieu_luong",
+            subject: `${staffNameMap.get(b.maNV) || b.maNV} (Tháng ${dinh_dang_ngay_vn(b.thang)})`,
             date: `${b.thang}-28`,
-            amount: computePayrollNet(b),
+            amount: tinh_thuc_linh_luong(b),
             status: b.trangThai
         });
     });
@@ -500,37 +509,37 @@ function renderCashflowTable(state, keyword) {
         .map(row => {
             const isPositive = row.flow === "in";
             const isDone = ["Đã thanh toán", "Đã nhập kho", "Đã chi trả"].includes(row.status);
-            const statusClass = isDone ? "status-done" : "status-waiting";
+            const statusClass = isDone ? "trang_thai_hoan_tat" : "trang_thai_cho";
             return `
                 <tr>
-                    <td><strong>${escapeHtml(row.code)}</strong></td>
-                    <td><span class="type-badge ${row.typeClass}">${escapeHtml(row.typeLabel)}</span></td>
-                    <td>${escapeHtml(row.subject)}</td>
-                    <td>${escapeHtml(formatDateVN(row.date))}</td>
+                    <td><strong>${thoat_ky_tu_html(row.code)}</strong></td>
+                    <td><span class="nhan_loai_phieu ${row.typeClass}">${thoat_ky_tu_html(row.typeLabel)}</span></td>
+                    <td>${thoat_ky_tu_html(row.subject)}</td>
+                    <td>${thoat_ky_tu_html(dinh_dang_ngay_vn(row.date))}</td>
                     <td>
-                        <span class="${isPositive ? "amount-in" : "amount-out"}">
-                            ${isPositive ? "+" : "-"} ${escapeHtml(formatPriceVND(row.amount))}
+                        <span class="${isPositive ? "tien_thu" : "tien_chi"}">
+                            ${isPositive ? "+" : "-"} ${thoat_ky_tu_html(dinh_dang_tien_vnd(row.amount))}
                         </span>
                     </td>
-                    <td><span class="status-badge ${statusClass}">${escapeHtml(row.status)}</span></td>
+                    <td><span class="nhan_trang_thai ${statusClass}">${thoat_ky_tu_html(row.status)}</span></td>
                 </tr>
             `;
         })
         .join("");
 }
 
-function renderReport() {
-    const keyword = (document.getElementById("dashboardSearch")?.value || "").trim().toLowerCase();
-    const state = loadReportState();
+function hien_thi_bao_cao() {
+    const keyword = (document.getElementById("o_tim_kiem_tong_quan")?.value || "").trim().toLowerCase();
+    const state = tai_du_lieu_bao_cao();
 
-    renderKpis(state);
-    renderMonthlyChart(state);
-    renderOperationsBreakdown(state);
-    renderTopServices(state, keyword);
-    renderCashflowTable(state, keyword);
+    hien_thi_chi_so_bao_cao(state);
+    hien_thi_bieu_do_thang(state);
+    hien_thi_phan_tich_van_hanh(state);
+    hien_thi_dich_vu_noi_bat(state, keyword);
+    hien_thi_bang_dong_tien(state, keyword);
 }
 
-function exportCashflowCsv() {
+function xuat_csv_dong_tien() {
     const headers = ["Mã chứng từ", "Phân loại", "Đối tượng", "Ngày ghi nhận", "Dòng tiền", "Số tiền (VND)", "Trạng thái"];
     const escapeCsv = (val) => `"${String(val ?? "").replace(/"/g, '""')}"`;
 
@@ -540,7 +549,7 @@ function exportCashflowCsv() {
             r.code,
             r.typeLabel,
             r.subject,
-            formatDateVN(r.date),
+            dinh_dang_ngay_vn(r.date),
             r.flow === "in" ? "Thu" : "Chi",
             r.amount,
             r.status
@@ -561,11 +570,14 @@ function exportCashflowCsv() {
 /* =========================================
    HEADER QUẢN TRỊ & KHỞI TẠO
 ========================================= */
-function initAdminHeader() {
-    const placeholder = document.getElementById("header");
-    const adminMain = document.getElementById("adminMain");
-    const sidebar = document.getElementById("adminSidebar");
-    const topbar = placeholder?.querySelector(".admin-topbar");
+// =========================================
+// ADMIN LAYOUT (SIDEBAR & TOPBAR)
+// =========================================
+function khoi_tao_dau_trang_qt() {
+    const placeholder = document.getElementById("vung_dau_trang");
+    const adminMain = document.getElementById("khung_chinh_qt");
+    const sidebar = document.getElementById("thanh_ben_qt");
+    const topbar = placeholder?.querySelector(".thanh_tren_qt");
 
     if (placeholder && adminMain && topbar) {
         adminMain.insertBefore(topbar, adminMain.firstChild);
@@ -573,19 +585,19 @@ function initAdminHeader() {
     }
 
     const currentPage = window.location.pathname.split("/").pop() || "BaoCaoThongKe.html";
-    document.querySelectorAll(".sidebar-nav .nav-item[data-page]").forEach(link => {
-        link.classList.toggle("active", link.dataset.page === currentPage);
+    document.querySelectorAll(".dieu_huong_thanh_ben .muc_dieu_huong[data-page]").forEach(link => {
+        link.classList.toggle("dang_chon", link.dataset.page === currentPage);
     });
 
-    const openSidebarBtn = document.getElementById("openSidebarBtn");
-    const closeSidebarBtn = document.getElementById("closeSidebarBtn");
-    const logoutBtn = document.getElementById("logoutBtn");
-    const searchInput = document.getElementById("dashboardSearch");
-    const adminNameDisplay = document.getElementById("adminNameDisplay");
+    const openSidebarBtn = document.getElementById("nut_mo_thanh_ben");
+    const closeSidebarBtn = document.getElementById("nut_dong_thanh_ben");
+    const logoutBtn = document.getElementById("nut_dang_xuat");
+    const searchInput = document.getElementById("o_tim_kiem_tong_quan");
+    const adminNameDisplay = document.getElementById("ten_hien_thi_qt");
 
     if (searchInput) {
         searchInput.placeholder = "Tìm dịch vụ, mã chứng từ, khách hàng, nhà phân phối...";
-        searchInput.addEventListener("input", renderReport);
+        searchInput.addEventListener("input", hien_thi_bao_cao);
     }
 
     const savedAdmin = localStorage.getItem("adminUsername");
@@ -595,11 +607,11 @@ function initAdminHeader() {
 
     openSidebarBtn?.addEventListener("click", (e) => {
         e.stopPropagation();
-        document.getElementById("adminSidebar")?.classList.add("open");
+        document.getElementById("thanh_ben_qt")?.classList.add("dang_mo");
     });
 
     closeSidebarBtn?.addEventListener("click", () => {
-        document.getElementById("adminSidebar")?.classList.remove("open");
+        document.getElementById("thanh_ben_qt")?.classList.remove("dang_mo");
     });
 
     logoutBtn?.addEventListener("click", () => {
@@ -609,10 +621,10 @@ function initAdminHeader() {
     });
 }
 
-function loadAdminHeader() {
-    const placeholder = document.getElementById("header");
+function tai_dau_trang_qt() {
+    const placeholder = document.getElementById("vung_dau_trang");
     if (!placeholder) {
-        initAdminHeader();
+        khoi_tao_dau_trang_qt();
         return Promise.resolve();
     }
 
@@ -623,37 +635,40 @@ function loadAdminHeader() {
         })
         .then(html => {
             placeholder.innerHTML = html;
-            initAdminHeader();
+            khoi_tao_dau_trang_qt();
         })
         .catch(err => {
             console.error("Lỗi tải header quản trị:", err);
-            initAdminHeader();
+            khoi_tao_dau_trang_qt();
         });
 }
 
+// =========================================
+// INITIALIZATION
+// =========================================
 document.addEventListener("DOMContentLoaded", () => {
-    checkAdminAuth();
-    renderReport();
-    loadAdminHeader();
+    kiem_tra_dang_nhap_qt();
+    hien_thi_bao_cao();
+    tai_dau_trang_qt();
 
-    document.getElementById("reportPeriodSelect")?.addEventListener("change", renderReport);
-    document.getElementById("printReportBtn")?.addEventListener("click", () => window.print());
-    document.getElementById("exportCsvBtn")?.addEventListener("click", exportCashflowCsv);
+    document.getElementById("chon_ky_bao_cao")?.addEventListener("change", hien_thi_bao_cao);
+    document.getElementById("nut_in_bao_cao")?.addEventListener("click", () => window.print());
+    document.getElementById("nut_xuat_csv")?.addEventListener("click", xuat_csv_dong_tien);
 
-    document.querySelectorAll("#cashflowFilterGroup .filter-pill").forEach(btn => {
+    document.querySelectorAll("#nhom_loc_dong_tien .nut_loc").forEach(btn => {
         btn.addEventListener("click", () => {
-            document.querySelectorAll("#cashflowFilterGroup .filter-pill").forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
+            document.querySelectorAll("#nhom_loc_dong_tien .nut_loc").forEach(b => b.classList.remove("dang_chon"));
+            btn.classList.add("dang_chon");
             currentCashflowFilter = btn.dataset.flow || "all";
-            renderReport();
+            hien_thi_bao_cao();
         });
     });
 
     document.addEventListener("click", (e) => {
-        const sidebar = document.getElementById("adminSidebar");
-        const openBtn = document.getElementById("openSidebarBtn");
-        if (sidebar?.classList.contains("open") && !sidebar.contains(e.target) && !openBtn?.contains(e.target)) {
-            sidebar.classList.remove("open");
+        const sidebar = document.getElementById("thanh_ben_qt");
+        const openBtn = document.getElementById("nut_mo_thanh_ben");
+        if (sidebar?.classList.contains("dang_mo") && !sidebar.contains(e.target) && !openBtn?.contains(e.target)) {
+            sidebar.classList.remove("dang_mo");
         }
     });
 });

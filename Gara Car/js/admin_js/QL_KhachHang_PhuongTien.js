@@ -1,3 +1,6 @@
+// =========================================
+// CONSTANTS & STATE
+// =========================================
 const STORAGE_CUSTOMERS_KEY = "autogara_khachhang";
 const STORAGE_VEHICLES_KEY = "autogara_phuongtien";
 
@@ -65,11 +68,14 @@ let DS_KhachHang = [];
 let DS_PhuongTien = [];
 let currentTier = "all";
 
+// =========================================
+// AUTH, HELPERS & STORAGE
+// =========================================
 /**
  * Nhiệm vụ: Kiểm tra trạng thái đăng nhập quản trị trong localStorage;
  * nếu chưa đăng nhập thì chuyển hướng về trang login.html.
  */
-function checkAdminAuth() {
+function kiem_tra_dang_nhap_qt() {
     if (localStorage.getItem("isAdminLoggedIn") !== "true") {
         window.location.href = "DangNhap.html";
     }
@@ -79,7 +85,7 @@ function checkAdminAuth() {
  * Nhiệm vụ: Đọc dữ liệu khách hàng và phương tiện từ localStorage,
  * khởi tạo dữ liệu mẫu mặc định nếu chưa có hoặc dữ liệu bị lỗi.
  */
-function loadStorageData() {
+function tai_du_lieu_bo_nho() {
     const savedKH = localStorage.getItem(STORAGE_CUSTOMERS_KEY);
     const savedXe = localStorage.getItem(STORAGE_VEHICLES_KEY);
 
@@ -109,7 +115,7 @@ function loadStorageData() {
 /**
  * Nhiệm vụ: Lưu mảng dữ liệu khách hàng và phương tiện hiện tại vào localStorage.
  */
-function saveStorageData() {
+function luu_du_lieu_bo_nho() {
     localStorage.setItem(STORAGE_CUSTOMERS_KEY, JSON.stringify(DS_KhachHang));
     localStorage.setItem(STORAGE_VEHICLES_KEY, JSON.stringify(DS_PhuongTien));
 }
@@ -118,7 +124,7 @@ function saveStorageData() {
  * Nhiệm vụ: Tự động sinh mã tiếp theo theo tiền tố (VD: KH004, XE004)
  * dựa trên mã lớn nhất hiện có trong danh sách.
  */
-function generateNextCode(prefix, list, field) {
+function tao_ma_tiep_theo(prefix, list, field) {
     let maxNum = 0;
     list.forEach(item => {
         const match = String(item[field] || "").match(/\d+$/);
@@ -133,39 +139,42 @@ function generateNextCode(prefix, list, field) {
 /**
  * Nhiệm vụ: Trả về HTML badge hiển thị hạng khách hàng (VIP, Thân thiết, Mới).
  */
-function getTierBadge(tier) {
-    if (tier === "VIP") return `<span class="tier-badge tier-vip">VIP</span>`;
-    if (tier === "Thân thiết") return `<span class="tier-badge tier-loyal">Thân thiết</span>`;
-    return `<span class="tier-badge tier-new">Mới</span>`;
+function lay_nhan_hang_khach(tier) {
+    if (tier === "VIP") return `<span class="nhan_hang_khach hang_vip">VIP</span>`;
+    if (tier === "Thân thiết") return `<span class="nhan_hang_khach hang_than_thiet">Thân thiết</span>`;
+    return `<span class="nhan_hang_khach hang_moi">Mới</span>`;
 }
 
 /**
  * Nhiệm vụ: Trả về HTML badge trạng thái của phương tiện (Đang bảo dưỡng / Sẵn sàng).
  */
-function getVehicleStatusBadge(status) {
+function lay_nhan_trang_thai_xe(status) {
     if (status === "Đang bảo dưỡng") {
-        return `<span class="status-badge status-doing">Đang bảo dưỡng</span>`;
+        return `<span class="nhan_trang_thai trang_thai_dang_lam">Đang bảo dưỡng</span>`;
     }
-    return `<span class="status-badge status-done">Sẵn sàng</span>`;
+    return `<span class="nhan_trang_thai trang_thai_hoan_tat">Sẵn sàng</span>`;
 }
 
 /**
  * Nhiệm vụ: Cập nhật các con số thống kê trên 4 thẻ KPI ở đầu trang.
  */
-function updateKpis() {
-    document.getElementById("totalCustomersCount").textContent = DS_KhachHang.length;
-    document.getElementById("totalVehiclesCount").textContent = DS_PhuongTien.length;
-    document.getElementById("vipCustomersCount").textContent =
+// =========================================
+// RENDER, MODALS & ACTIONS
+// =========================================
+function cap_nhat_chi_so() {
+    document.getElementById("tong_so_khach_hang").textContent = DS_KhachHang.length;
+    document.getElementById("tong_so_phuong_tien").textContent = DS_PhuongTien.length;
+    document.getElementById("so_khach_hang_vip").textContent =
         DS_KhachHang.filter(c => c.hangKH === "VIP" || c.hangKH === "Thân thiết").length;
-    document.getElementById("activeVehiclesCount").textContent =
+    document.getElementById("so_phuong_tien_hoat_dong").textContent =
         DS_PhuongTien.filter(v => v.trangThai === "Đang bảo dưỡng").length;
 }
 
 /**
  * Nhiệm vụ: Đổ danh sách khách hàng vào thẻ <select> chọn chủ xe trong modal phương tiện.
  */
-function populateCustomerSelect(selectedMaKH = "") {
-    const select = document.getElementById("xeMaKH");
+function do_danh_sach_khach_hang(selectedMaKH = "") {
+    const select = document.getElementById("xe_ma_kh");
     if (!select) return;
 
     select.innerHTML = DS_KhachHang
@@ -177,8 +186,8 @@ function populateCustomerSelect(selectedMaKH = "") {
  * Nhiệm vụ: Lọc theo từ khóa/hạng khách hàng và render lại cả hai bảng
  * Khách hàng và Phương tiện, đồng thời cập nhật KPI.
  */
-function renderTables() {
-    const keyword = (document.getElementById("dashboardSearch")?.value || "").trim().toLowerCase();
+function hien_thi_cac_bang() {
+    const keyword = (document.getElementById("o_tim_kiem_tong_quan")?.value || "").trim().toLowerCase();
 
     const filteredCustomers = DS_KhachHang.filter(c => {
         const matchTier = currentTier === "all" || c.hangKH === currentTier;
@@ -191,7 +200,7 @@ function renderTables() {
         return matchTier && matchKey;
     });
 
-    const customersBody = document.getElementById("customersTableBody");
+    const customersBody = document.getElementById("than_bang_khach_hang");
     if (customersBody) {
         if (filteredCustomers.length === 0) {
             customersBody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:24px;color:#666;">Không có khách hàng phù hợp.</td></tr>`;
@@ -205,14 +214,14 @@ function renderTables() {
                             <td>${c.hoTen}</td>
                             <td>${c.sdt}</td>
                             <td>${c.email || "-"}</td>
-                            <td>${getTierBadge(c.hangKH)}</td>
+                            <td>${lay_nhan_hang_khach(c.hangKH)}</td>
                             <td>${carCount} xe</td>
                             <td>
-                                <div class="row-actions">
-                                    <button type="button" class="btn-icon-pill" title="Sửa" onclick="editCustomer('${c.maKH}')">
+                                <div class="hanh_dong_hang">
+                                    <button type="button" class="nut_bieu_tuong_tron" title="Sửa" onclick="sua_khach_hang('${c.maKH}')">
                                         <i class="fas fa-pen"></i>
                                     </button>
-                                    <button type="button" class="btn-icon-pill delete" title="Xóa" onclick="deleteCustomer('${c.maKH}')">
+                                    <button type="button" class="nut_bieu_tuong_tron xoa_muc" title="Xóa" onclick="xoa_khach_hang('${c.maKH}')">
                                         <i class="fas fa-trash"></i>
                                     </button>
                                 </div>
@@ -237,7 +246,7 @@ function renderTables() {
         );
     });
 
-    const vehiclesBody = document.getElementById("vehiclesTableBody");
+    const vehiclesBody = document.getElementById("than_bang_phuong_tien");
     if (vehiclesBody) {
         if (filteredVehicles.length === 0) {
             vehiclesBody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:24px;color:#666;">Không có phương tiện phù hợp.</td></tr>`;
@@ -253,13 +262,13 @@ function renderTables() {
                             <td>${v.hangXe} ${v.dongXe}</td>
                             <td>${v.mauSon || "-"} / ${v.namSX || "-"}</td>
                             <td>${ownerLabel}</td>
-                            <td>${getVehicleStatusBadge(v.trangThai)}</td>
+                            <td>${lay_nhan_trang_thai_xe(v.trangThai)}</td>
                             <td>
-                                <div class="row-actions">
-                                    <button type="button" class="btn-icon-pill" title="Sửa" onclick="editVehicle('${v.maXe}')">
+                                <div class="hanh_dong_hang">
+                                    <button type="button" class="nut_bieu_tuong_tron" title="Sửa" onclick="sua_phuong_tien('${v.maXe}')">
                                         <i class="fas fa-pen"></i>
                                     </button>
-                                    <button type="button" class="btn-icon-pill delete" title="Xóa" onclick="deleteVehicle('${v.maXe}')">
+                                    <button type="button" class="nut_bieu_tuong_tron xoa_muc" title="Xóa" onclick="xoa_phuong_tien('${v.maXe}')">
                                         <i class="fas fa-trash"></i>
                                     </button>
                                 </div>
@@ -271,71 +280,71 @@ function renderTables() {
         }
     }
 
-    updateKpis();
+    cap_nhat_chi_so();
 }
 
 /**
  * Nhiệm vụ: Mở modal thêm mới hoặc chỉnh sửa thông tin khách hàng.
  */
-function openCustomerModal(customer = null) {
-    const modal = document.getElementById("customerModal");
-    document.getElementById("customerModalTitle").textContent = customer ? "Cập nhật khách hàng" : "Thêm khách hàng";
-    document.getElementById("editingCustomerMaKH").value = customer ? customer.maKH : "";
-    document.getElementById("khHoTen").value = customer ? customer.hoTen : "";
-    document.getElementById("khSdt").value = customer ? customer.sdt : "";
-    document.getElementById("khEmail").value = customer ? customer.email || "" : "";
-    document.getElementById("khHang").value = customer ? customer.hangKH : "Mới";
-    document.getElementById("khDiaChi").value = customer ? customer.diaChi || "" : "";
-    modal.classList.add("open");
+function mo_hop_thoai_khach_hang(customer = null) {
+    const modal = document.getElementById("hop_thoai_khach_hang");
+    document.getElementById("tieu_de_hop_thoai_khach_hang").textContent = customer ? "Cập nhật khách hàng" : "Thêm khách hàng";
+    document.getElementById("dang_sua_ma_kh").value = customer ? customer.maKH : "";
+    document.getElementById("kh_ho_ten").value = customer ? customer.hoTen : "";
+    document.getElementById("kh_so_dien_thoai").value = customer ? customer.sdt : "";
+    document.getElementById("kh_email").value = customer ? customer.email || "" : "";
+    document.getElementById("kh_hang").value = customer ? customer.hangKH : "Mới";
+    document.getElementById("kh_dia_chi").value = customer ? customer.diaChi || "" : "";
+    modal.classList.add("dang_mo");
 }
 
 /**
  * Nhiệm vụ: Đóng modal khách hàng.
  */
-function closeCustomerModal() {
-    document.getElementById("customerModal")?.classList.remove("open");
+function dong_hop_thoai_khach_hang() {
+    document.getElementById("hop_thoai_khach_hang")?.classList.remove("dang_mo");
 }
 
 /**
  * Nhiệm vụ: Mở modal thêm mới hoặc chỉnh sửa phương tiện.
  */
-function openVehicleModal(vehicle = null) {
+function mo_hop_thoai_phuong_tien(vehicle = null) {
     if (DS_KhachHang.length === 0) {
         alert("Vui lòng thêm ít nhất 1 khách hàng trước khi thêm phương tiện.");
         return;
     }
-    const modal = document.getElementById("vehicleModal");
-    document.getElementById("vehicleModalTitle").textContent = vehicle ? "Cập nhật phương tiện" : "Thêm phương tiện";
-    document.getElementById("editingVehicleMaXe").value = vehicle ? vehicle.maXe : "";
-    populateCustomerSelect(vehicle ? vehicle.maKH : DS_KhachHang[0].maKH);
-    document.getElementById("xeBienSo").value = vehicle ? vehicle.bienSo : "";
-    document.getElementById("xeHangXe").value = vehicle ? vehicle.hangXe : "";
-    document.getElementById("xeDongXe").value = vehicle ? vehicle.dongXe : "";
-    document.getElementById("xeMauSon").value = vehicle ? vehicle.mauSon || "" : "";
-    document.getElementById("xeNamSX").value = vehicle ? vehicle.namSX || 2024 : 2024;
-    document.getElementById("xeTrangThai").value = vehicle ? vehicle.trangThai : "Sẵn sàng";
-    modal.classList.add("open");
+    const modal = document.getElementById("hop_thoai_phuong_tien");
+    document.getElementById("tieu_de_hop_thoai_phuong_tien").textContent = vehicle ? "Cập nhật phương tiện" : "Thêm phương tiện";
+    document.getElementById("dang_sua_ma_xe").value = vehicle ? vehicle.maXe : "";
+    do_danh_sach_khach_hang(vehicle ? vehicle.maKH : DS_KhachHang[0].maKH);
+    document.getElementById("xe_bien_so").value = vehicle ? vehicle.bienSo : "";
+    document.getElementById("xe_hang_xe").value = vehicle ? vehicle.hangXe : "";
+    document.getElementById("xe_dong_xe").value = vehicle ? vehicle.dongXe : "";
+    document.getElementById("xe_mau_son").value = vehicle ? vehicle.mauSon || "" : "";
+    document.getElementById("xe_nam_sx").value = vehicle ? vehicle.namSX || 2024 : 2024;
+    document.getElementById("xe_trang_thai").value = vehicle ? vehicle.trangThai : "Sẵn sàng";
+    modal.classList.add("dang_mo");
 }
 
 /**
  * Nhiệm vụ: Đóng modal phương tiện.
  */
-function closeVehicleModal() {
-    document.getElementById("vehicleModal")?.classList.remove("open");
+function dong_hop_thoai_phuong_tien() {
+    document.getElementById("hop_thoai_phuong_tien")?.classList.remove("dang_mo");
 }
 
 /**
  * Nhiệm vụ: Tìm khách hàng theo mã và mở modal để sửa.
  */
-window.editCustomer = function (maKH) {
+window.sua_khach_hang = function (maKH) {
     const found = DS_KhachHang.find(c => c.maKH === maKH);
-    if (found) openCustomerModal(found);
+    if (found) mo_hop_thoai_khach_hang(found);
 };
 
 /**
  * Nhiệm vụ: Xóa khách hàng nếu không còn phương tiện liên kết và lưu lại thay đổi.
  */
-window.deleteCustomer = function (maKH) {
+window.xoa_khach_hang = function (maKH) {
     const hasCars = DS_PhuongTien.some(v => v.maKH === maKH);
     if (hasCars) {
         alert("Khách hàng này đang có phương tiện liên kết. Hãy xóa hoặc chuyển chủ xe trước.");
@@ -343,37 +352,40 @@ window.deleteCustomer = function (maKH) {
     }
     if (!confirm(`Xóa khách hàng ${maKH}?`)) return;
     DS_KhachHang = DS_KhachHang.filter(c => c.maKH !== maKH);
-    saveStorageData();
-    renderTables();
+    luu_du_lieu_bo_nho();
+    hien_thi_cac_bang();
 };
 
 /**
  * Nhiệm vụ: Tìm phương tiện theo mã và mở modal để sửa.
  */
-window.editVehicle = function (maXe) {
+window.sua_phuong_tien = function (maXe) {
     const found = DS_PhuongTien.find(v => v.maXe === maXe);
-    if (found) openVehicleModal(found);
+    if (found) mo_hop_thoai_phuong_tien(found);
 };
 
 /**
  * Nhiệm vụ: Xóa phương tiện theo mã xe và cập nhật lại giao diện/localStorage.
  */
-window.deleteVehicle = function (maXe) {
+window.xoa_phuong_tien = function (maXe) {
     if (!confirm(`Xóa phương tiện ${maXe}?`)) return;
     DS_PhuongTien = DS_PhuongTien.filter(v => v.maXe !== maXe);
-    saveStorageData();
-    renderTables();
+    luu_du_lieu_bo_nho();
+    hien_thi_cac_bang();
 };
 
 /**
  * Nhiệm vụ: Sắp xếp lại sidebar và topbar sau khi nạp layout, đánh dấu menu active
  * và gắn sự kiện tìm kiếm, mở/đóng sidebar, đăng xuất.
  */
-function initAdminHeader() {
-    const placeholder = document.getElementById("header");
-    const adminMain = document.getElementById("adminMain");
-    const sidebar = document.getElementById("adminSidebar");
-    const topbar = placeholder?.querySelector(".admin-topbar");
+// =========================================
+// ADMIN LAYOUT (SIDEBAR & TOPBAR)
+// =========================================
+function khoi_tao_dau_trang_qt() {
+    const placeholder = document.getElementById("vung_dau_trang");
+    const adminMain = document.getElementById("khung_chinh_qt");
+    const sidebar = document.getElementById("thanh_ben_qt");
+    const topbar = placeholder?.querySelector(".thanh_tren_qt");
 
     if (placeholder && adminMain && topbar) {
         adminMain.insertBefore(topbar, adminMain.firstChild);
@@ -381,19 +393,19 @@ function initAdminHeader() {
     }
 
     const currentPage = window.location.pathname.split("/").pop() || "QL_KhachHangvaPhuongTien.html";
-    document.querySelectorAll(".sidebar-nav .nav-item[data-page]").forEach(link => {
-        link.classList.toggle("active", link.dataset.page === currentPage);
+    document.querySelectorAll(".dieu_huong_thanh_ben .muc_dieu_huong[data-page]").forEach(link => {
+        link.classList.toggle("dang_chon", link.dataset.page === currentPage);
     });
 
-    const openSidebarBtn = document.getElementById("openSidebarBtn");
-    const closeSidebarBtn = document.getElementById("closeSidebarBtn");
-    const logoutBtn = document.getElementById("logoutBtn");
-    const searchInput = document.getElementById("dashboardSearch");
-    const adminNameDisplay = document.getElementById("adminNameDisplay");
+    const openSidebarBtn = document.getElementById("nut_mo_thanh_ben");
+    const closeSidebarBtn = document.getElementById("nut_dong_thanh_ben");
+    const logoutBtn = document.getElementById("nut_dang_xuat");
+    const searchInput = document.getElementById("o_tim_kiem_tong_quan");
+    const adminNameDisplay = document.getElementById("ten_hien_thi_qt");
 
     if (searchInput) {
         searchInput.placeholder = "Tìm mã KH, tên, SĐT, biển số, dòng xe...";
-        searchInput.addEventListener("input", renderTables);
+        searchInput.addEventListener("input", hien_thi_cac_bang);
     }
 
     const savedAdmin = localStorage.getItem("adminUsername");
@@ -403,11 +415,11 @@ function initAdminHeader() {
 
     openSidebarBtn?.addEventListener("click", (e) => {
         e.stopPropagation();
-        document.getElementById("adminSidebar")?.classList.add("open");
+        document.getElementById("thanh_ben_qt")?.classList.add("dang_mo");
     });
 
     closeSidebarBtn?.addEventListener("click", () => {
-        document.getElementById("adminSidebar")?.classList.remove("open");
+        document.getElementById("thanh_ben_qt")?.classList.remove("dang_mo");
     });
 
     logoutBtn?.addEventListener("click", () => {
@@ -418,12 +430,12 @@ function initAdminHeader() {
 }
 
 /**
- * Nhiệm vụ: Tải layout quản trị từ ../includes/header_adm.html và gọi initAdminHeader().
+ * Nhiệm vụ: Tải layout quản trị từ ../includes/header_adm.html và gọi khoi_tao_dau_trang_qt().
  */
-function loadAdminHeader() {
-    const placeholder = document.getElementById("header");
+function tai_dau_trang_qt() {
+    const placeholder = document.getElementById("vung_dau_trang");
     if (!placeholder) {
-        initAdminHeader();
+        khoi_tao_dau_trang_qt();
         return Promise.resolve();
     }
 
@@ -434,11 +446,11 @@ function loadAdminHeader() {
         })
         .then(html => {
             placeholder.innerHTML = html;
-            initAdminHeader();
+            khoi_tao_dau_trang_qt();
         })
         .catch(err => {
             console.error(err);
-            initAdminHeader();
+            khoi_tao_dau_trang_qt();
         });
 }
 
@@ -446,49 +458,52 @@ function loadAdminHeader() {
  * Nhiệm vụ: Khởi tạo toàn bộ dữ liệu, bảng hiển thị, layout và các sự kiện form/bộ lọc
  * khi trang tải xong.
  */
+// =========================================
+// INITIALIZATION
+// =========================================
 document.addEventListener("DOMContentLoaded", () => {
-    checkAdminAuth();
-    loadStorageData();
-    renderTables();
-    loadAdminHeader();
+    kiem_tra_dang_nhap_qt();
+    tai_du_lieu_bo_nho();
+    hien_thi_cac_bang();
+    tai_dau_trang_qt();
 
-    document.getElementById("openAddCustomerBtn")?.addEventListener("click", () => openCustomerModal());
-    document.getElementById("closeCustomerModal")?.addEventListener("click", closeCustomerModal);
-    document.getElementById("cancelCustomerModal")?.addEventListener("click", closeCustomerModal);
+    document.getElementById("nut_mo_them_khach_hang")?.addEventListener("click", () => mo_hop_thoai_khach_hang());
+    document.getElementById("nut_dong_hop_thoai_khach_hang")?.addEventListener("click", dong_hop_thoai_khach_hang);
+    document.getElementById("nut_huy_hop_thoai_khach_hang")?.addEventListener("click", dong_hop_thoai_khach_hang);
 
-    document.getElementById("openAddVehicleBtn")?.addEventListener("click", () => openVehicleModal());
-    document.getElementById("closeVehicleModal")?.addEventListener("click", closeVehicleModal);
-    document.getElementById("cancelVehicleModal")?.addEventListener("click", closeVehicleModal);
+    document.getElementById("nut_mo_them_phuong_tien")?.addEventListener("click", () => mo_hop_thoai_phuong_tien());
+    document.getElementById("nut_dong_hop_thoai_phuong_tien")?.addEventListener("click", dong_hop_thoai_phuong_tien);
+    document.getElementById("nut_huy_hop_thoai_phuong_tien")?.addEventListener("click", dong_hop_thoai_phuong_tien);
 
-    document.getElementById("khSdt")?.addEventListener("input", (e) => {
+    document.getElementById("kh_so_dien_thoai")?.addEventListener("input", (e) => {
         e.target.value = e.target.value.replace(/\D/g, "");
     });
 
-    document.querySelectorAll("#customerTierFilter .filter-pill").forEach(btn => {
+    document.querySelectorAll("#loc_hang_khach_hang .nut_loc").forEach(btn => {
         btn.addEventListener("click", () => {
-            document.querySelectorAll("#customerTierFilter .filter-pill").forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
+            document.querySelectorAll("#loc_hang_khach_hang .nut_loc").forEach(b => b.classList.remove("dang_chon"));
+            btn.classList.add("dang_chon");
             currentTier = btn.dataset.tier || "all";
-            renderTables();
+            hien_thi_cac_bang();
         });
     });
 
-    document.getElementById("customerForm")?.addEventListener("submit", (e) => {
+    document.getElementById("bieu_mau_khach_hang")?.addEventListener("submit", (e) => {
         e.preventDefault();
-        const sdt = document.getElementById("khSdt").value.trim();
+        const sdt = document.getElementById("kh_so_dien_thoai").value.trim();
         if (!/^0\d{9,10}$/.test(sdt)) {
             alert("Số điện thoại cần bắt đầu bằng 0 và gồm 10 - 11 chữ số.");
             return;
         }
 
-        const editingMaKH = document.getElementById("editingCustomerMaKH").value;
+        const editingMaKH = document.getElementById("dang_sua_ma_kh").value;
         const payload = {
-            maKH: editingMaKH || generateNextCode("KH", DS_KhachHang, "maKH"),
-            hoTen: document.getElementById("khHoTen").value.trim(),
+            maKH: editingMaKH || tao_ma_tiep_theo("KH", DS_KhachHang, "maKH"),
+            hoTen: document.getElementById("kh_ho_ten").value.trim(),
             sdt,
-            email: document.getElementById("khEmail").value.trim(),
-            hangKH: document.getElementById("khHang").value,
-            diaChi: document.getElementById("khDiaChi").value.trim()
+            email: document.getElementById("kh_email").value.trim(),
+            hangKH: document.getElementById("kh_hang").value,
+            diaChi: document.getElementById("kh_dia_chi").value.trim()
         };
 
         if (editingMaKH) {
@@ -497,23 +512,23 @@ document.addEventListener("DOMContentLoaded", () => {
             DS_KhachHang.push(payload);
         }
 
-        saveStorageData();
-        renderTables();
-        closeCustomerModal();
+        luu_du_lieu_bo_nho();
+        hien_thi_cac_bang();
+        dong_hop_thoai_khach_hang();
     });
 
-    document.getElementById("vehicleForm")?.addEventListener("submit", (e) => {
+    document.getElementById("bieu_mau_phuong_tien")?.addEventListener("submit", (e) => {
         e.preventDefault();
-        const editingMaXe = document.getElementById("editingVehicleMaXe").value;
+        const editingMaXe = document.getElementById("dang_sua_ma_xe").value;
         const payload = {
-            maXe: editingMaXe || generateNextCode("XE", DS_PhuongTien, "maXe"),
-            bienSo: document.getElementById("xeBienSo").value.trim().toUpperCase(),
-            hangXe: document.getElementById("xeHangXe").value.trim(),
-            dongXe: document.getElementById("xeDongXe").value.trim(),
-            mauSon: document.getElementById("xeMauSon").value.trim(),
-            namSX: parseInt(document.getElementById("xeNamSX").value, 10) || 2024,
-            maKH: document.getElementById("xeMaKH").value,
-            trangThai: document.getElementById("xeTrangThai").value
+            maXe: editingMaXe || tao_ma_tiep_theo("XE", DS_PhuongTien, "maXe"),
+            bienSo: document.getElementById("xe_bien_so").value.trim().toUpperCase(),
+            hangXe: document.getElementById("xe_hang_xe").value.trim(),
+            dongXe: document.getElementById("xe_dong_xe").value.trim(),
+            mauSon: document.getElementById("xe_mau_son").value.trim(),
+            namSX: parseInt(document.getElementById("xe_nam_sx").value, 10) || 2024,
+            maKH: document.getElementById("xe_ma_kh").value,
+            trangThai: document.getElementById("xe_trang_thai").value
         };
 
         if (editingMaXe) {
@@ -522,16 +537,16 @@ document.addEventListener("DOMContentLoaded", () => {
             DS_PhuongTien.push(payload);
         }
 
-        saveStorageData();
-        renderTables();
-        closeVehicleModal();
+        luu_du_lieu_bo_nho();
+        hien_thi_cac_bang();
+        dong_hop_thoai_phuong_tien();
     });
 
     document.addEventListener("click", (e) => {
-        const sidebar = document.getElementById("adminSidebar");
-        const openBtn = document.getElementById("openSidebarBtn");
-        if (sidebar?.classList.contains("open") && !sidebar.contains(e.target) && !openBtn?.contains(e.target)) {
-            sidebar.classList.remove("open");
+        const sidebar = document.getElementById("thanh_ben_qt");
+        const openBtn = document.getElementById("nut_mo_thanh_ben");
+        if (sidebar?.classList.contains("dang_mo") && !sidebar.contains(e.target) && !openBtn?.contains(e.target)) {
+            sidebar.classList.remove("dang_mo");
         }
     });
 });

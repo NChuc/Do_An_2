@@ -1,5 +1,7 @@
-/* Banner Tin tức */
-.news-banner {
+/* =========================================
+   BANNER
+========================================= */
+.banner_tin_tuc {
     background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('../../images/banner.jpg') center/cover;
     height: 350px;
     display: flex;
@@ -11,13 +13,15 @@
     margin-bottom: 50px;
 }
 
-.news-banner h1 {
+.banner_tin_tuc h1 {
     font-size: 36px;
     margin-bottom: 15px;
 }
 
-/* Lưới Tin tức */
-.news-grid {
+/* =========================================
+   NEWS GRID & CARDS
+========================================= */
+.luoi_tin_tuc {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
     gap: 30px;
@@ -25,7 +29,7 @@
 }
 
 /* Thẻ Tin tức */
-.news-card {
+.the_tin_tuc {
     background: #fff;
     border-radius: 50px; 
     overflow: hidden;
@@ -35,38 +39,38 @@
     flex-direction: column;
 }
 
-.news-card:hover {
+.the_tin_tuc:hover {
     transform: translateY(-5px);
     box-shadow: 0 10px 25px rgba(163, 28, 27, 0.15); 
 }
 
 
-.news-img-box {
+.khung_anh_tin_tuc {
     width: 100%;
     height: 220px;
     overflow: hidden;
 }
 
-.news-img {
+.anh_tin_tuc {
     width: 100%;
     height: 100%;
     object-fit: cover;
     transition: transform 0.5s ease;
 }
 
-.news-card:hover .news-img {
+.the_tin_tuc:hover .anh_tin_tuc {
     transform: scale(1.1);
 }
 
 
-.news-content {
+.noi_dung_tin_tuc {
     padding: 25px 30px;
     display: flex;
     flex-direction: column;
     flex-grow: 1;
 }
 
-.news-meta {
+.thong_tin_tin_tuc {
     font-size: 13px;
     color: #888;
     margin-bottom: 12px;
@@ -74,12 +78,12 @@
     justify-content: space-between;
 }
 
-.news-meta i {
+.thong_tin_tin_tuc i {
     color: #A31C1B;
     margin-right: 5px;
 }
 
-.news-title {
+.tieu_de_tin_tuc {
     font-size: 18px;
     color: #333;
     line-height: 1.4;
@@ -88,11 +92,11 @@
     transition: color 0.3s;
 }
 
-.news-title:hover {
+.tieu_de_tin_tuc:hover {
     color: #A31C1B;
 }
 
-.news-summary {
+.tom_tat_tin_tuc {
     font-size: 14px;
     color: #666;
     line-height: 1.6;
@@ -100,7 +104,7 @@
     flex-grow: 1;
 }
 
-.btn-readmore {
+.nut_xem_them {
     align-self: flex-start;
     color: #A31C1B;
     font-weight: bold;
@@ -112,23 +116,26 @@
     transition: all 0.3s ease;
 }
 
-.btn-readmore:hover {
+.nut_xem_them:hover {
     background-color: #A31C1B;
     color: #fff;
 }
 
+/* =========================================
+   RESPONSIVE
+========================================= */
 /* iPad / Tablet */
 @media (max-width: 1024px) {
-    .news-banner {
+    .banner_tin_tuc {
         height: 260px;
         margin-bottom: 30px;
     }
 
-    .news-banner h1 {
+    .banner_tin_tuc h1 {
         font-size: 30px;
     }
 
-    .news-grid {
+    .luoi_tin_tuc {
         grid-template-columns: repeat(2, 1fr);
         gap: 20px;
     }
@@ -136,39 +143,39 @@
 
 /* Điện thoại */
 @media (max-width: 768px) {
-    .news-banner {
+    .banner_tin_tuc {
         height: 210px;
         margin-bottom: 20px;
     }
 
-    .news-banner h1 {
+    .banner_tin_tuc h1 {
         font-size: 24px;
         margin-bottom: 10px;
     }
 
-    .news-banner p {
+    .banner_tin_tuc p {
         font-size: 15px;
     }
 
-    .news-grid {
+    .luoi_tin_tuc {
         grid-template-columns: 1fr;
         gap: 20px;
         margin-bottom: 36px;
     }
 
-    .news-card {
+    .the_tin_tuc {
         border-radius: 28px;
     }
 
-    .news-img-box {
+    .khung_anh_tin_tuc {
         height: 190px;
     }
 
-    .news-content {
+    .noi_dung_tin_tuc {
         padding: 20px;
     }
 
-    .news-meta {
+    .thong_tin_tin_tuc {
         flex-wrap: wrap;
         gap: 6px;
     }
