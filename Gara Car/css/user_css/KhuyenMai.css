@@ -1,10 +1,5 @@
-
-/* =========================================
-   BANNER
-========================================= */
 .banner_khuyen_mai {
-
-    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0,0,0,0.8)), url('../../images/banner.jpg') center/cover;
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), url('../../images/banner.jpg') center/cover;
     height: 300px;
     display: flex;
     align-items: center;
@@ -26,22 +21,18 @@
     font-size: 18px;
 }
 
-/* =========================================
-   PROMOTION GRID & CARDS
-========================================= */
 .luoi_khuyen_mai {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(4, 1fr);
     gap: 30px;
-    margin-bottom: 60px;
+    margin-bottom: 50px;
 }
-
 
 .the_khuyen_mai {
     background: #fff;
-    border-radius: 50px; 
+    border-radius: 50px;
     padding: 30px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
     display: flex;
     flex-direction: column;
     border: 2px solid transparent;
@@ -52,7 +43,6 @@
     transform: translateY(-5px);
 }
 
-
 .nhan_khuyen_mai {
     align-self: flex-start;
     padding: 8px 20px;
@@ -62,21 +52,30 @@
     color: #fff;
     margin-bottom: 20px;
 }
-.nhan_dang_dien_ra { background-color: #A31C1B; } 
-.nhan_sap_dien_ra { background-color: #e67e22; } 
+
+.nhan_dang_dien_ra {
+    background-color: #A31C1B;
+}
+
+.nhan_sap_dien_ra {
+    background-color: #e67e22;
+}
+
+.nhan_da_ket_thuc {
+    background-color: #e1848c;
+}
 
 .tieu_de_khuyen_mai {
     font-size: 20px;
     color: #333;
-    line-height: 1.4;
+    line-height: 1.2;
     margin-bottom: 15px;
     flex-grow: 1;
 }
 
 .muc_giam_gia {
-    font-size: 26px;
+    font-size: 24px;
     font-weight: 900;
-    
     color: #A31C1B;
     margin-bottom: 20px;
 }
@@ -88,7 +87,6 @@
     padding-top: 15px;
     margin-bottom: 25px;
 }
-
 
 .nut_khuyen_mai {
     text-align: center;
@@ -105,62 +103,49 @@
     background-color: #821515;
 }
 
-/* =========================================
-   RESPONSIVE
-========================================= */
-/* iPad / Tablet */
+.nut_khuyen_mai_het_han,
+.nut_khuyen_mai_het_han:hover {
+    background-color: #e1848c;
+    cursor: not-allowed;
+}
+
 @media (max-width: 1024px) {
-    /* =========================================
-   BANNER
-========================================= */
-.banner_khuyen_mai {
+    .banner_khuyen_mai {
         height: 250px;
         margin-bottom: 30px;
     }
-
     .banner_khuyen_mai h1 {
         font-size: 30px;
     }
-
     .luoi_khuyen_mai {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(3, 1fr);
         gap: 20px;
     }
 }
 
-/* Điện thoại */
 @media (max-width: 768px) {
-    /* =========================================
-   BANNER
-========================================= */
-.banner_khuyen_mai {
+    .banner_khuyen_mai {
         height: 210px;
         margin-bottom: 20px;
     }
-
     .banner_khuyen_mai h1 {
         font-size: 24px;
     }
-
     .banner_khuyen_mai p {
         font-size: 15px;
     }
-
     .luoi_khuyen_mai {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr);
         gap: 18px;
         margin-bottom: 36px;
     }
-
     .the_khuyen_mai {
         border-radius: 28px;
         padding: 22px;
     }
-
     .tieu_de_khuyen_mai {
         font-size: 18px;
     }
-
     .muc_giam_gia {
         font-size: 22px;
         margin-bottom: 15px;

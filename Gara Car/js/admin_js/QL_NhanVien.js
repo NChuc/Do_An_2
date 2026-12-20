@@ -1,137 +1,118 @@
-// =========================================
-// CONSTANTS & STATE
-// =========================================
-const STORAGE_STAFF_KEY = "autogara_nhanvien";
-const STORAGE_PAYROLL_KEY = "autogara_bangluong";
-const STANDARD_WORK_DAYS = 26;
-const CURRENT_MONTH = new Date().toISOString().slice(0, 7);
 
-const DS_NhanVien_MacDinh = [
+
+
+const KHOA_LUU_NHAN_SU = "autogara_nhanvien";
+const KHOA_LUU_BANG_LUONG = "autogara_bangluong";
+const THANG_HIEN_TAI = new Date().toISOString().slice(0, 7);
+const THANG_MAU = Number(THANG_HIEN_TAI.slice(5, 7));
+const NAM_MAU = Number(THANG_HIEN_TAI.slice(0, 4));
+
+const danh_sach_nhan_vien_mac_dinh = [
     {
-        maNV: "NV01",
-        hoTen: "Nguyễn Thành Đạt",
-        sdt: "0911223344",
-        email: "dat.nguyen@autogara.vn",
-        chucVu: "Quản lý",
-        chuyenMon: "Điều phối xưởng & Chất lượng",
-        ngayVaoLam: "2023-03-15",
-        luongCoBan: 18000000,
-        phuCap: 2000000,
-        trangThai: "Đang làm việc"
+        MaNS: "NS01",
+        HoTen: "Nguyễn Thành Đạt",
+        SDT: "0911223344",
+        Email: "dat.nguyen@autogara.vn",
+        ChucVu: "Quản lý",
+        TaiKhoan: "dat.nguyen",
+        TrangThai: "Đang làm việc"
     },
     {
-        maNV: "NV02",
-        hoTen: "Trần Văn Kiên",
-        sdt: "0988776655",
-        email: "kien.tran@autogara.vn",
-        chucVu: "Kỹ thuật viên",
-        chuyenMon: "Dán phim cách nhiệt & PPF",
-        ngayVaoLam: "2024-01-10",
-        luongCoBan: 12000000,
-        phuCap: 1000000,
-        trangThai: "Đang làm việc"
+        MaNS: "NS02",
+        HoTen: "Trần Văn Kiên",
+        SDT: "0988776655",
+        Email: "kien.tran@autogara.vn",
+        ChucVu: "Kỹ thuật viên",
+        TaiKhoan: "van.kien",
+        TrangThai: "Đang làm việc"
     },
     {
-        maNV: "NV03",
-        hoTen: "Lê Minh Quân",
-        sdt: "0905667788",
-        email: "quan.le@autogara.vn",
-        chucVu: "Kỹ thuật viên",
-        chuyenMon: "Điện nội thất, màn hình & bi LED",
-        ngayVaoLam: "2024-06-01",
-        luongCoBan: 12500000,
-        phuCap: 1200000,
-        trangThai: "Đang làm việc"
+        MaNS: "NS03",
+        HoTen: "Lê Minh Quân",
+        SDT: "0905667788",
+        Email: "quan.le@autogara.vn",
+        ChucVu: "Kỹ thuật viên",
+        TaiKhoan: "minh.quan",
+        TrangThai: "Đang làm việc"
     },
     {
-        maNV: "NV04",
-        hoTen: "Phạm Ngọc Mai",
-        sdt: "0977889911",
-        email: "mai.pham@autogara.vn",
-        chucVu: "Tư vấn & CSKH",
-        chuyenMon: "Đặt lịch, bảo hành & CSKH",
-        ngayVaoLam: "2024-09-20",
-        luongCoBan: 9500000,
-        phuCap: 800000,
-        trangThai: "Đang làm việc"
+        MaNS: "NS04",
+        HoTen: "Phạm Ngọc Mai",
+        SDT: "0977889911",
+        Email: "mai.pham@autogara.vn",
+        ChucVu: "Tư vấn & CSKH",
+        TaiKhoan: "ngoc.mai",
+        TrangThai: "Đang làm việc"
     },
     {
-        maNV: "NV05",
-        hoTen: "Đặng Hữu Phước",
-        sdt: "0933445566",
-        email: "phuoc.dang@autogara.vn",
-        chucVu: "Kỹ thuật viên",
-        chuyenMon: "Phủ Ceramic & Detailing",
-        ngayVaoLam: "2023-11-05",
-        luongCoBan: 11000000,
-        phuCap: 900000,
-        trangThai: "Tạm nghỉ"
+        MaNS: "NS05",
+        HoTen: "Đặng Hữu Phước",
+        SDT: "0933445566",
+        Email: "phuoc.dang@autogara.vn",
+        ChucVu: "Kỹ thuật viên",
+        TaiKhoan: "huu.phuoc",
+        TrangThai: "Tạm nghỉ"
     }
 ];
 
-const DS_BangLuong_MacDinh = [
+const danh_sach_bang_luong_mac_dinh = [
     {
-        maBL: "BL001",
-        thang: CURRENT_MONTH,
-        maNV: "NV01",
-        ngayCong: 26,
-        luongCoBan: 18000000,
-        phuCap: 2000000,
-        thuong: 1500000,
-        khauTru: 0,
-        trangThai: "Đã chi trả"
+        MaLuong: "LUONG001",
+        MaNS: "NS01",
+        Thang: THANG_MAU,
+        Nam: NAM_MAU,
+        LuongCoBan: 18000000,
+        Thuong: 1500000,
+        KhauTru: 0,
+        TongLinh: 19500000
     },
     {
-        maBL: "BL002",
-        thang: CURRENT_MONTH,
-        maNV: "NV02",
-        ngayCong: 25,
-        luongCoBan: 12000000,
-        phuCap: 1000000,
-        thuong: 1200000,
-        khauTru: 0,
-        trangThai: "Chờ chi trả"
+        MaLuong: "LUONG002",
+        MaNS: "NS02",
+        Thang: THANG_MAU,
+        Nam: NAM_MAU,
+        LuongCoBan: 12000000,
+        Thuong: 1200000,
+        KhauTru: 0,
+        TongLinh: 13200000
     },
     {
-        maBL: "BL003",
-        thang: CURRENT_MONTH,
-        maNV: "NV03",
-        ngayCong: 26,
-        luongCoBan: 12500000,
-        phuCap: 1200000,
-        thuong: 900000,
-        khauTru: 500000,
-        trangThai: "Chờ chi trả"
+        MaLuong: "LUONG003",
+        MaNS: "NS03",
+        Thang: THANG_MAU,
+        Nam: NAM_MAU,
+        LuongCoBan: 12500000,
+        Thuong: 900000,
+        KhauTru: 500000,
+        TongLinh: 12900000
     },
     {
-        maBL: "BL004",
-        thang: CURRENT_MONTH,
-        maNV: "NV04",
-        ngayCong: 24.5,
-        luongCoBan: 9500000,
-        phuCap: 800000,
-        thuong: 600000,
-        khauTru: 0,
-        trangThai: "Đã chi trả"
+        MaLuong: "LUONG004",
+        MaNS: "NS04",
+        Thang: THANG_MAU,
+        Nam: NAM_MAU,
+        LuongCoBan: 9500000,
+        Thuong: 600000,
+        KhauTru: 0,
+        TongLinh: 10100000
     }
 ];
 
-let DS_NhanVien = [];
-let DS_BangLuong = [];
-let currentRoleFilter = "all";
-let currentPayrollStatus = "all";
+let danh_sach_nhan_vien = [];
+let danh_sach_bang_luong = [];
+let bo_loc_chuc_vu = "all";
 
-// =========================================
-// AUTH, HELPERS & STORAGE
-// =========================================
+
+
+
 function kiem_tra_dang_nhap_qt() {
     if (localStorage.getItem("isAdminLoggedIn") !== "true") {
         window.location.href = "DangNhap.html";
     }
 }
 
-function thoat_ky_tu_html(value) {
-    return String(value ?? "")
+function thoat_ky_tu_html(gia_tri_dang_xu_ly) {
+    return String(gia_tri_dang_xu_ly === null || gia_tri_dang_xu_ly === undefined ? "" : gia_tri_dang_xu_ly)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
@@ -139,184 +120,203 @@ function thoat_ky_tu_html(value) {
         .replace(/'/g, "&#39;");
 }
 
-function dinh_dang_tien_vnd(amount) {
+function dinh_dang_tien_vnd(so_tien) {
     return new Intl.NumberFormat("vi-VN", {
         style: "currency",
         currency: "VND"
-    }).format(Math.round(Number(amount) || 0));
+    }).format(Math.round(Number(so_tien) || 0));
 }
 
-function dinh_dang_ngay_vn(isoDate) {
-    if (!isoDate || !isoDate.includes("-")) return isoDate || "-";
-    const [year, month, day] = isoDate.split("-");
+function dinh_dang_ngay_vn(chuoi_ngay_iso) {
+    if (!chuoi_ngay_iso || !chuoi_ngay_iso.includes("-")) return chuoi_ngay_iso || "-";
+    const [year, month, day] = chuoi_ngay_iso.split("-");
     return `${day}/${month}/${year}`;
 }
 
-function tinh_chi_tiet_luong(record) {
-    const base = Number(record.luongCoBan) || 0;
-    const days = Math.max(0, Number(record.ngayCong) || 0);
-    const allowance = Number(record.phuCap) || 0;
-    const bonus = Number(record.thuong) || 0;
-    const deduction = Number(record.khauTru) || 0;
-
-    const workSalary = Math.round((base * days) / STANDARD_WORK_DAYS);
-    const adjustments = allowance + bonus - deduction;
-    const netSalary = Math.max(0, workSalary + adjustments);
-    return { workSalary, adjustments, netSalary };
+function tinh_tong_linh(du_lieu_luong) {
+    const luong_co_ban = Number(du_lieu_luong.LuongCoBan) || 0;
+    const tien_thuong = Number(du_lieu_luong.Thuong) || 0;
+    const khau_tru = Number(du_lieu_luong.KhauTru) || 0;
+    return Math.max(0, luong_co_ban + tien_thuong - khau_tru);
 }
 
 function luu_du_lieu_bo_nho() {
-    localStorage.setItem(STORAGE_STAFF_KEY, JSON.stringify(DS_NhanVien));
-    localStorage.setItem(STORAGE_PAYROLL_KEY, JSON.stringify(DS_BangLuong));
+    localStorage.setItem(KHOA_LUU_NHAN_SU, JSON.stringify(danh_sach_nhan_vien));
+    localStorage.setItem(KHOA_LUU_BANG_LUONG, JSON.stringify(danh_sach_bang_luong));
 }
 
 function tai_du_lieu_bo_nho() {
-    const savedStaff = localStorage.getItem(STORAGE_STAFF_KEY);
-    const savedPayroll = localStorage.getItem(STORAGE_PAYROLL_KEY);
+    const nhan_su_da_luu = localStorage.getItem(KHOA_LUU_NHAN_SU);
+    const bang_luong_da_luu = localStorage.getItem(KHOA_LUU_BANG_LUONG);
 
-    if (savedStaff === null) {
-        DS_NhanVien = [...DS_NhanVien_MacDinh];
+    if (nhan_su_da_luu === null) {
+        danh_sach_nhan_vien = danh_sach_nhan_vien_mac_dinh.slice();
     } else {
         try {
-            const parsed = JSON.parse(savedStaff);
-            DS_NhanVien = Array.isArray(parsed) ? parsed : [...DS_NhanVien_MacDinh];
+            const du_lieu_nhan_su = JSON.parse(nhan_su_da_luu);
+            danh_sach_nhan_vien = Array.isArray(du_lieu_nhan_su) ? du_lieu_nhan_su.map(nhan_su => ({
+                MaNS: nhan_su.MaNS || nhan_su.maNV || "",
+                HoTen: nhan_su.HoTen || nhan_su.hoTen || "",
+                SDT: nhan_su.SDT || nhan_su.sdt || "",
+                Email: nhan_su.Email || nhan_su.email || "",
+                ChucVu: nhan_su.ChucVu || nhan_su.chucVu || "",
+                TrangThai: nhan_su.TrangThai || nhan_su.trangThai || "Đang làm việc",
+                TaiKhoan: nhan_su.TaiKhoan || nhan_su.taiKhoan || ""
+            })) : danh_sach_nhan_vien_mac_dinh.slice();
         } catch {
-            DS_NhanVien = [...DS_NhanVien_MacDinh];
+            danh_sach_nhan_vien = danh_sach_nhan_vien_mac_dinh.slice();
         }
     }
 
-    if (savedPayroll === null) {
-        DS_BangLuong = [...DS_BangLuong_MacDinh];
+    if (bang_luong_da_luu === null) {
+        danh_sach_bang_luong = danh_sach_bang_luong_mac_dinh.slice();
     } else {
         try {
-            const parsed = JSON.parse(savedPayroll);
-            DS_BangLuong = Array.isArray(parsed) ? parsed : [...DS_BangLuong_MacDinh];
+            const du_lieu_bang_luong = JSON.parse(bang_luong_da_luu);
+            danh_sach_bang_luong = Array.isArray(du_lieu_bang_luong) ? du_lieu_bang_luong.map(bang_luong => {
+                const thang_cu = String(bang_luong.Thang || bang_luong.thang || "");
+                const cac_phan_ngay = thang_cu.split("-");
+                const du_lieu_chuan = {
+                    MaLuong: bang_luong.MaLuong || bang_luong.maBL || "",
+                    MaNS: bang_luong.MaNS || bang_luong.maNV || "",
+                    Thang: Number(bang_luong.Thang || bang_luong.thang || cac_phan_ngay[1]) || THANG_MAU,
+                    Nam: Number(bang_luong.Nam || bang_luong.nam || cac_phan_ngay[0]) || NAM_MAU,
+                    LuongCoBan: Number(bang_luong.LuongCoBan || bang_luong.luongCoBan) || 0,
+                    Thuong: Number(bang_luong.Thuong || bang_luong.thuong) || 0,
+                    KhauTru: Number(bang_luong.KhauTru || bang_luong.khauTru) || 0
+                };
+                du_lieu_chuan.TongLinh = Number(bang_luong.TongLinh) || tinh_tong_linh(du_lieu_chuan);
+                return du_lieu_chuan;
+            }) : danh_sach_bang_luong_mac_dinh.slice();
         } catch {
-            DS_BangLuong = [...DS_BangLuong_MacDinh];
+            danh_sach_bang_luong = danh_sach_bang_luong_mac_dinh.slice();
         }
     }
 
     luu_du_lieu_bo_nho();
 }
 
-function tao_ma_tiep_theo(prefix, list, keyField, padLength = 2) {
-    let maxNum = 0;
-    list.forEach(item => {
-        const num = parseInt(String(item[keyField] || "").replace(/\D/g, ""), 10);
-        if (!Number.isNaN(num) && num > maxNum) maxNum = num;
-    });
-    return `${prefix}${String(maxNum + 1).padStart(padLength, "0")}`;
+function tao_ma_tiep_theo(tien_to_ma, cac_muc_hien_thi, ten_truong_ma, do_dai_ma = 2) {
+    let so_ma_lon_nhat = 0;
+    for (let i = 0; i < cac_muc_hien_thi.length; i++) {
+        const muc_du_lieu_hien_tai = cac_muc_hien_thi[i];
+        const so_hien_tai = parseInt(String(muc_du_lieu_hien_tai[ten_truong_ma] || "").replace(/\D/g, ""), 10);
+        if (!Number.isNaN(so_hien_tai) && so_hien_tai > so_ma_lon_nhat) so_ma_lon_nhat = so_hien_tai;
+    }
+    return `${tien_to_ma}${String(so_ma_lon_nhat + 1).padStart(do_dai_ma, "0")}`;
 }
 
-function lay_nhan_trang_thai_nhan_vien(status) {
-    if (status === "Đang làm việc") return `<span class="nhan_trang_thai trang_thai_hoan_tat">${thoat_ky_tu_html(status)}</span>`;
-    if (status === "Tạm nghỉ") return `<span class="nhan_trang_thai trang_thai_cho">${thoat_ky_tu_html(status)}</span>`;
-    return `<span class="nhan_trang_thai trang_thai_ngung">${thoat_ky_tu_html(status)}</span>`;
+function lay_nhan_trang_thai_nhan_vien(trang_thai_xu_ly) {
+    if (trang_thai_xu_ly === "Đang làm việc") return `<span class="nhan_trang_thai trang_thai_hoan_tat">${thoat_ky_tu_html(trang_thai_xu_ly)}</span>`;
+    if (trang_thai_xu_ly === "Tạm nghỉ") return `<span class="nhan_trang_thai trang_thai_cho">${thoat_ky_tu_html(trang_thai_xu_ly)}</span>`;
+    return `<span class="nhan_trang_thai trang_thai_ngung">${thoat_ky_tu_html(trang_thai_xu_ly)}</span>`;
 }
 
-function lay_thong_tin_nhan_vien(maNV) {
-    return DS_NhanVien.find(nv => nv.maNV === maNV) || null;
+function lay_thong_tin_nhan_vien(ma_ns) {
+    return danh_sach_nhan_vien.find(nhan_su => nhan_su.MaNS === ma_ns) || null;
 }
 
 function lay_thang_da_chon() {
-    return document.getElementById("loc_thang_bang_luong")?.value || CURRENT_MONTH;
+    const o_chon_thang = document.getElementById("loc_thang_bang_luong");
+    return o_chon_thang ? o_chon_thang.value || THANG_HIEN_TAI : THANG_HIEN_TAI;
 }
 
-// =========================================
-// RENDER, MODALS & ACTIONS
-// =========================================
+function dung_thang_nam(du_lieu_luong, thang_duoc_chon) {
+    if (!thang_duoc_chon) return true;
+    const [nam, thang] = thang_duoc_chon.split("-").map(Number);
+    return du_lieu_luong.Thang === thang && du_lieu_luong.Nam === nam;
+}
+
+
+
+
 function cap_nhat_chi_so() {
-    const selectedMonth = lay_thang_da_chon();
-    const activeCount = DS_NhanVien.filter(nv => nv.trangThai === "Đang làm việc").length;
-    const techCount = DS_NhanVien.filter(
-        nv => nv.chucVu === "Kỹ thuật viên" && nv.trangThai !== "Nghỉ việc"
-    ).length;
+    const thang_duoc_chon = lay_thang_da_chon();
+    let so_nhan_su_dang_lam = 0;
+    let so_ky_thuat_vien = 0;
+    for (let i = 0; i < danh_sach_nhan_vien.length; i++) {
+        const nhan_su = danh_sach_nhan_vien[i];
+        if (nhan_su.TrangThai === "Đang làm việc") so_nhan_su_dang_lam++;
+        if (nhan_su.ChucVu === "Kỹ thuật viên" && nhan_su.TrangThai !== "Nghỉ việc") {
+            so_ky_thuat_vien++;
+        }
+    }
 
-    const monthPayrolls = DS_BangLuong.filter(bl => !selectedMonth || bl.thang === selectedMonth);
-    const totalMonthPayroll = monthPayrolls.reduce(
-        (sum, bl) => sum + tinh_chi_tiet_luong(bl).netSalary,
-        0
-    );
+    let tong_quy_luong = 0;
+    for (let i = 0; i < danh_sach_bang_luong.length; i++) {
+        const bang_luong = danh_sach_bang_luong[i];
+        if (dung_thang_nam(bang_luong, thang_duoc_chon)) {
+            tong_quy_luong += tinh_tong_linh(bang_luong);
+        }
+    }
 
-    document.getElementById("chi_so_tong_nhan_su").textContent = String(DS_NhanVien.length);
-    document.getElementById("chi_so_nhan_su_lam_viec").textContent = String(activeCount);
-    document.getElementById("chi_so_ky_thuat_vien").textContent = String(techCount);
-    document.getElementById("chi_so_tong_quy_luong").textContent = dinh_dang_tien_vnd(totalMonthPayroll);
+    document.getElementById("chi_so_tong_nhan_su").textContent = String(danh_sach_nhan_vien.length);
+    document.getElementById("chi_so_nhan_su_lam_viec").textContent = String(so_nhan_su_dang_lam);
+    document.getElementById("chi_so_ky_thuat_vien").textContent = String(so_ky_thuat_vien);
+    document.getElementById("chi_so_tong_quy_luong").textContent = dinh_dang_tien_vnd(tong_quy_luong);
 
-    const monthNote = document.getElementById("ghi_chu_thang_luong");
-    if (monthNote && selectedMonth) {
-        const [y, m] = selectedMonth.split("-");
-        monthNote.textContent = `Tổng thực lĩnh tháng ${m}/${y}`;
+    const ghi_chu_thang = document.getElementById("ghi_chu_thang_luong");
+    if (ghi_chu_thang && thang_duoc_chon) {
+        const [nam, thang] = thang_duoc_chon.split("-");
+        ghi_chu_thang.textContent = `Tổng thực lĩnh tháng ${thang}/${nam}`;
     }
 }
 
 function hien_thi_cac_bang() {
-    const keyword = (document.getElementById("o_tim_kiem_tong_quan")?.value || "").trim().toLowerCase();
-    hien_thi_bang_nhan_vien(keyword);
-    hien_thi_bang_luong(keyword);
+    const o_tim_kiem = document.getElementById("o_tim_kiem_tong_quan");
+    const tu_khoa_dang_loc = (o_tim_kiem ? o_tim_kiem.value : "").trim().toLowerCase();
+    hien_thi_bang_nhan_vien(tu_khoa_dang_loc);
+    hien_thi_bang_luong(tu_khoa_dang_loc);
     cap_nhat_chi_so();
 }
 
-function hien_thi_bang_nhan_vien(keyword) {
-    const tbody = document.getElementById("than_bang_nhan_vien");
-    if (!tbody) return;
+function hien_thi_bang_nhan_vien(tu_khoa_dang_loc) {
+    const than_bang_hien_tai = document.getElementById("than_bang_nhan_vien");
+    if (!than_bang_hien_tai) return;
 
-    const filtered = DS_NhanVien.filter(nv => {
-        const matchRole =
-            currentRoleFilter === "all" ||
-            (currentRoleFilter === "Nghỉ việc"
-                ? nv.trangThai === "Nghỉ việc"
-                : nv.chucVu === currentRoleFilter);
+    const ket_qua_da_loc = danh_sach_nhan_vien.filter(nv => {
+        const dung_chuc_vu =
+            bo_loc_chuc_vu === "all" ||
+            (bo_loc_chuc_vu === "Nghỉ việc"
+                ? nv.TrangThai === "Nghỉ việc"
+                : nv.ChucVu === bo_loc_chuc_vu);
 
-        const matchKeyword =
-            !keyword ||
-            (nv.maNV || "").toLowerCase().includes(keyword) ||
-            (nv.hoTen || "").toLowerCase().includes(keyword) ||
-            (nv.sdt || "").toLowerCase().includes(keyword) ||
-            (nv.chucVu || "").toLowerCase().includes(keyword) ||
-            (nv.chuyenMon || "").toLowerCase().includes(keyword);
+        const dung_tu_khoa =
+            !tu_khoa_dang_loc ||
+            (nv.MaNS || "").toLowerCase().includes(tu_khoa_dang_loc) ||
+            (nv.HoTen || "").toLowerCase().includes(tu_khoa_dang_loc) ||
+            (nv.SDT || "").toLowerCase().includes(tu_khoa_dang_loc) ||
+            (nv.ChucVu || "").toLowerCase().includes(tu_khoa_dang_loc) ||
+            (nv.Email || "").toLowerCase().includes(tu_khoa_dang_loc) ||
+            (nv.TaiKhoan || "").toLowerCase().includes(tu_khoa_dang_loc);
 
-        return matchRole && matchKeyword;
+        return dung_chuc_vu && dung_tu_khoa;
     });
 
-    if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:24px;color:#666;">Không có nhân viên phù hợp.</td></tr>`;
+    if (ket_qua_da_loc.length === 0) {
+        than_bang_hien_tai.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:24px;color:#666;">Không có nhân viên phù hợp.</td></tr>`;
         return;
     }
 
-    tbody.innerHTML = filtered
+    than_bang_hien_tai.innerHTML = ket_qua_da_loc
         .map(nv => `
             <tr>
-                <td><strong>${thoat_ky_tu_html(nv.maNV)}</strong></td>
-                <td>
-                    <div class="o_xep_chong">
-                        <strong>${thoat_ky_tu_html(nv.hoTen)}</strong>
-                        <span class="thong_tin_phu">${thoat_ky_tu_html(nv.sdt)}${nv.email ? ` • ${thoat_ky_tu_html(nv.email)}` : ""}</span>
-                    </div>
-                </td>
-                <td>
-                    <div class="o_xep_chong">
-                        <strong>${thoat_ky_tu_html(nv.chucVu)}</strong>
-                        <span class="thong_tin_phu">${thoat_ky_tu_html(nv.chuyenMon || "-")}</span>
-                    </div>
-                </td>
-                <td>${thoat_ky_tu_html(dinh_dang_ngay_vn(nv.ngayVaoLam))}</td>
-                <td>
-                    <div class="o_xep_chong">
-                        <span class="chu_so_tien">${thoat_ky_tu_html(dinh_dang_tien_vnd(nv.luongCoBan))}</span>
-                        <span class="thong_tin_phu">Phụ cấp: ${thoat_ky_tu_html(dinh_dang_tien_vnd(nv.phuCap))}</span>
-                    </div>
-                </td>
-                <td>${lay_nhan_trang_thai_nhan_vien(nv.trangThai)}</td>
+                <td><strong>${thoat_ky_tu_html(nv.MaNS)}</strong></td>
+                <td>${thoat_ky_tu_html(nv.HoTen)}</td>
+                <td>${thoat_ky_tu_html(nv.SDT || "-")}</td>
+                <td>${thoat_ky_tu_html(nv.Email || "-")}</td>
+                <td>${thoat_ky_tu_html(nv.ChucVu || "-")}</td>
+                <td>${lay_nhan_trang_thai_nhan_vien(nv.TrangThai)}</td>
+                <td>${thoat_ky_tu_html(nv.TaiKhoan || "-")}</td>
                 <td>
                     <div class="hanh_dong_hang">
-                        <button type="button" class="nut_bieu_tuong_tron xac_nhan" title="Lập phiếu lương tháng này" onclick="mo_bang_luong_cho_nhan_vien('${thoat_ky_tu_html(nv.maNV)}')">
+                        <button type="button" class="nut_bieu_tuong_tron xac_nhan" title="Lập phiếu lương tháng này" onclick="mo_bang_luong_cho_nhan_vien('${thoat_ky_tu_html(nv.MaNS)}')">
                             <i class="fas fa-calculator"></i>
                         </button>
-                        <button type="button" class="nut_bieu_tuong_tron" title="Sửa nhân viên" onclick="sua_nhan_vien('${thoat_ky_tu_html(nv.maNV)}')">
+                        <button type="button" class="nut_bieu_tuong_tron" title="Sửa nhân viên" onclick="sua_nhan_vien('${thoat_ky_tu_html(nv.MaNS)}')">
                             <i class="fas fa-pen"></i>
                         </button>
-                        <button type="button" class="nut_bieu_tuong_tron xoa_muc" title="Xóa nhân viên" onclick="xoa_nhan_vien('${thoat_ky_tu_html(nv.maNV)}')">
+                        <button type="button" class="nut_bieu_tuong_tron xoa_muc" title="Xóa nhân viên" onclick="xoa_nhan_vien('${thoat_ky_tu_html(nv.MaNS)}')">
                             <i class="fas fa-trash"></i>
                         </button>
                     </div>
@@ -326,76 +326,51 @@ function hien_thi_bang_nhan_vien(keyword) {
         .join("");
 }
 
-function hien_thi_bang_luong(keyword) {
-    const tbody = document.getElementById("than_bang_luong");
-    if (!tbody) return;
+function hien_thi_bang_luong(tu_khoa_dang_loc) {
+    const than_bang_hien_tai = document.getElementById("than_bang_luong");
+    if (!than_bang_hien_tai) return;
 
-    const selectedMonth = lay_thang_da_chon();
+    const thang_duoc_chon = lay_thang_da_chon();
 
-    const filtered = DS_BangLuong.filter(bl => {
-        const staff = lay_thong_tin_nhan_vien(bl.maNV);
-        const staffName = (staff?.hoTen || "").toLowerCase();
-        const staffRole = (staff?.chucVu || "").toLowerCase();
-        const matchMonth = !selectedMonth || bl.thang === selectedMonth;
-        const matchStatus = currentPayrollStatus === "all" || bl.trangThai === currentPayrollStatus;
-        const matchKeyword =
-            !keyword ||
-            (bl.maBL || "").toLowerCase().includes(keyword) ||
-            (bl.maNV || "").toLowerCase().includes(keyword) ||
-            staffName.includes(keyword) ||
-            staffRole.includes(keyword);
+    const ket_qua_da_loc = danh_sach_bang_luong.filter(bl => {
+        const nhan_su_hien_tai = lay_thong_tin_nhan_vien(bl.MaNS);
+        const ten_nhan_su = (nhan_su_hien_tai ? nhan_su_hien_tai.HoTen || "" : "").toLowerCase();
+        const chuc_vu = (nhan_su_hien_tai ? nhan_su_hien_tai.ChucVu || "" : "").toLowerCase();
+        const dung_ky_luong = dung_thang_nam(bl, thang_duoc_chon);
+        const dung_tu_khoa =
+            !tu_khoa_dang_loc ||
+            (bl.MaLuong || "").toLowerCase().includes(tu_khoa_dang_loc) ||
+            (bl.MaNS || "").toLowerCase().includes(tu_khoa_dang_loc) ||
+            ten_nhan_su.includes(tu_khoa_dang_loc) ||
+            chuc_vu.includes(tu_khoa_dang_loc);
 
-        return matchMonth && matchStatus && matchKeyword;
+        return dung_ky_luong && dung_tu_khoa;
     });
 
-    if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:24px;color:#666;">Chưa có phiếu lương phù hợp trong tháng đã chọn.</td></tr>`;
+    if (ket_qua_da_loc.length === 0) {
+        than_bang_hien_tai.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:24px;color:#666;">Chưa có phiếu lương phù hợp trong tháng đã chọn.</td></tr>`;
         return;
     }
 
-    tbody.innerHTML = filtered
+    than_bang_hien_tai.innerHTML = ket_qua_da_loc
         .map(bl => {
-            const staff = lay_thong_tin_nhan_vien(bl.maNV);
-            const { netSalary } = tinh_chi_tiet_luong(bl);
-            const isPaid = bl.trangThai === "Đã chi trả";
-            const statusClass = isPaid ? "trang_thai_hoan_tat" : "trang_thai_cho";
-            const payBtn = !isPaid
-                ? `<button type="button" class="nut_bieu_tuong_tron xac_nhan" title="Xác nhận đã chi trả" onclick="danh_dau_da_tra_luong('${thoat_ky_tu_html(bl.maBL)}')">
-                        <i class="fas fa-check"></i>
-                   </button>`
-                : "";
+            const nhan_su = lay_thong_tin_nhan_vien(bl.MaNS);
 
             return `
                 <tr>
-                    <td><strong>${thoat_ky_tu_html(bl.maBL)}</strong></td>
-                    <td>
-                        <div class="o_xep_chong">
-                            <strong>${thoat_ky_tu_html(staff ? staff.hoTen : bl.maNV)}</strong>
-                            <span class="thong_tin_phu">${thoat_ky_tu_html(bl.maNV)}${staff ? ` • ${thoat_ky_tu_html(staff.chucVu)}` : ""}</span>
-                        </div>
-                    </td>
-                    <td>
-                        <div class="o_xep_chong">
-                            <strong>${thoat_ky_tu_html(bl.ngayCong)} / ${STANDARD_WORK_DAYS} ngày</strong>
-                            <span class="thong_tin_phu">LCB: ${thoat_ky_tu_html(dinh_dang_tien_vnd(bl.luongCoBan))}</span>
-                        </div>
-                    </td>
-                    <td>
-                        <div class="o_xep_chong">
-                            <span>PC: ${thoat_ky_tu_html(dinh_dang_tien_vnd(bl.phuCap))}</span>
-                            <span class="thong_tin_phu">Thưởng: ${thoat_ky_tu_html(dinh_dang_tien_vnd(bl.thuong))}</span>
-                        </div>
-                    </td>
-                    <td>${thoat_ky_tu_html(dinh_dang_tien_vnd(bl.khauTru))}</td>
-                    <td><span class="chu_so_tien">${thoat_ky_tu_html(dinh_dang_tien_vnd(netSalary))}</span></td>
-                    <td><span class="nhan_trang_thai ${statusClass}">${thoat_ky_tu_html(bl.trangThai)}</span></td>
+                    <td><strong>${thoat_ky_tu_html(bl.MaLuong)}</strong></td>
+                    <td>${thoat_ky_tu_html(bl.MaNS)}${nhan_su ? ` - ${thoat_ky_tu_html(nhan_su.HoTen)}` : ""}</td>
+                    <td>${thoat_ky_tu_html(bl.Thang)} / ${thoat_ky_tu_html(bl.Nam)}</td>
+                    <td>${thoat_ky_tu_html(dinh_dang_tien_vnd(bl.LuongCoBan))}</td>
+                    <td>${thoat_ky_tu_html(dinh_dang_tien_vnd(bl.Thuong))}</td>
+                    <td>${thoat_ky_tu_html(dinh_dang_tien_vnd(bl.KhauTru))}</td>
+                    <td><span class="chu_so_tien">${thoat_ky_tu_html(dinh_dang_tien_vnd(bl.TongLinh))}</span></td>
                     <td>
                         <div class="hanh_dong_hang">
-                            ${payBtn}
-                            <button type="button" class="nut_bieu_tuong_tron" title="Sửa phiếu lương" onclick="sua_bang_luong('${thoat_ky_tu_html(bl.maBL)}')">
+                            <button type="button" class="nut_bieu_tuong_tron" title="Sửa phiếu lương" onclick="sua_bang_luong('${thoat_ky_tu_html(bl.MaLuong)}')">
                                 <i class="fas fa-pen"></i>
                             </button>
-                            <button type="button" class="nut_bieu_tuong_tron xoa_muc" title="Xóa phiếu lương" onclick="xoa_bang_luong('${thoat_ky_tu_html(bl.maBL)}')">
+                            <button type="button" class="nut_bieu_tuong_tron xoa_muc" title="Xóa phiếu lương" onclick="xoa_bang_luong('${thoat_ky_tu_html(bl.MaLuong)}')">
                                 <i class="fas fa-trash"></i>
                             </button>
                         </div>
@@ -406,326 +381,262 @@ function hien_thi_bang_luong(keyword) {
         .join("");
 }
 
-/* =========================================
-   MODALS NHÂN SỰ & BẢNG LƯƠNG
-========================================= */
-function mo_hop_thoai_nhan_vien(staff = null) {
-    const todayIso = new Date().toISOString().split("T")[0];
-    document.getElementById("tieu_de_hop_thoai_nhan_vien").textContent = staff
-        ? `Cập nhật nhân viên ${staff.maNV}`
+
+
+
+function mo_hop_thoai_nhan_vien(nhan_su_hien_tai = null) {
+    document.getElementById("tieu_de_hop_thoai_nhan_vien").textContent = nhan_su_hien_tai
+        ? `Cập nhật nhân viên ${nhan_su_hien_tai.MaNS}`
         : "Thêm nhân viên mới";
-    document.getElementById("dang_sua_ma_nv").value = staff ? staff.maNV : "";
+    document.getElementById("dang_sua_ma_nv").value = nhan_su_hien_tai ? nhan_su_hien_tai.MaNS : "";
 
-    const codeInput = document.getElementById("nv_ma_nv");
-    codeInput.value = staff ? staff.maNV : tao_ma_tiep_theo("NV", DS_NhanVien, "maNV", 2);
-    codeInput.readOnly = Boolean(staff);
+    const o_nhap_ma = document.getElementById("nv_ma_nv");
+    o_nhap_ma.value = nhan_su_hien_tai ? nhan_su_hien_tai.MaNS : tao_ma_tiep_theo("NS", danh_sach_nhan_vien, "MaNS", 2);
+    o_nhap_ma.readOnly = Boolean(nhan_su_hien_tai);
 
-    document.getElementById("nv_trang_thai").value = staff ? staff.trangThai : "Đang làm việc";
-    document.getElementById("nv_ho_ten").value = staff ? staff.hoTen : "";
-    document.getElementById("nv_so_dien_thoai").value = staff ? staff.sdt : "";
-    document.getElementById("nv_chuc_vu").value = staff ? staff.chucVu : "Kỹ thuật viên";
-    document.getElementById("nv_chuyen_mon").value = staff ? staff.chuyenMon || "" : "";
-    document.getElementById("nv_email").value = staff ? staff.email || "" : "";
-    document.getElementById("nv_ngay_vao_lam").value = staff ? staff.ngayVaoLam : todayIso;
-    document.getElementById("nv_luong_co_ban").value = staff ? staff.luongCoBan : 10000000;
-    document.getElementById("nv_phu_cap").value = staff ? staff.phuCap : 800000;
+    document.getElementById("nv_trang_thai").value = nhan_su_hien_tai ? nhan_su_hien_tai.TrangThai : "Đang làm việc";
+    document.getElementById("nv_ho_ten").value = nhan_su_hien_tai ? nhan_su_hien_tai.HoTen : "";
+    document.getElementById("nv_so_dien_thoai").value = nhan_su_hien_tai ? nhan_su_hien_tai.SDT : "";
+    document.getElementById("nv_chuc_vu").value = nhan_su_hien_tai ? nhan_su_hien_tai.ChucVu : "Kỹ thuật viên";
+    document.getElementById("nv_tai_khoan").value = nhan_su_hien_tai ? nhan_su_hien_tai.TaiKhoan || "" : "";
+    document.getElementById("nv_email").value = nhan_su_hien_tai ? nhan_su_hien_tai.Email || "" : "";
 
-    document.getElementById("hop_thoai_nhan_vien")?.classList.add("dang_mo");
+    if (document.getElementById("hop_thoai_nhan_vien")) document.getElementById("hop_thoai_nhan_vien").classList.add("dang_mo");
 }
 
 function dong_hop_thoai_nhan_vien() {
-    document.getElementById("hop_thoai_nhan_vien")?.classList.remove("dang_mo");
+    if (document.getElementById("hop_thoai_nhan_vien")) document.getElementById("hop_thoai_nhan_vien").classList.remove("dang_mo");
 }
 
-function do_danh_sach_nhan_vien(selectedMaNV = "") {
+function do_danh_sach_nhan_vien(ma_ns_duoc_chon = "") {
     const select = document.getElementById("bl_ma_nv");
     if (!select) return;
 
-    select.innerHTML = DS_NhanVien
-        .map(nv => `<option value="${thoat_ky_tu_html(nv.maNV)}">${thoat_ky_tu_html(nv.maNV)} - ${thoat_ky_tu_html(nv.hoTen)} (${thoat_ky_tu_html(nv.chucVu)})</option>`)
+    select.innerHTML = danh_sach_nhan_vien
+        .map(nv => `<option value="${thoat_ky_tu_html(nv.MaNS)}">${thoat_ky_tu_html(nv.MaNS)} - ${thoat_ky_tu_html(nv.HoTen)} (${thoat_ky_tu_html(nv.ChucVu)})</option>`)
         .join("");
 
-    if (selectedMaNV) select.value = selectedMaNV;
+    if (ma_ns_duoc_chon) select.value = ma_ns_duoc_chon;
 }
 
 function cap_nhat_xem_truoc_luong() {
-    const draft = {
-        ngayCong: document.getElementById("bl_ngay_cong")?.value,
-        luongCoBan: document.getElementById("bl_luong_co_ban")?.value,
-        phuCap: document.getElementById("bl_phu_cap")?.value,
-        thuong: document.getElementById("bl_thuong")?.value,
-        khauTru: document.getElementById("bl_khau_tru")?.value
+    const o_luong_co_ban = document.getElementById("bl_luong_co_ban");
+    const o_tien_thuong = document.getElementById("bl_thuong");
+    const o_khau_tru = document.getElementById("bl_khau_tru");
+    const du_lieu_luong = {
+        LuongCoBan: o_luong_co_ban ? o_luong_co_ban.value : undefined,
+        Thuong: o_tien_thuong ? o_tien_thuong.value : undefined,
+        KhauTru: o_khau_tru ? o_khau_tru.value : undefined
     };
-    const { workSalary, adjustments, netSalary } = tinh_chi_tiet_luong(draft);
-    document.getElementById("luong_theo_ngay_cong").textContent = dinh_dang_tien_vnd(workSalary);
-    document.getElementById("phu_cap_thuong_khau_tru").textContent = `${adjustments >= 0 ? "+" : "-"} ${dinh_dang_tien_vnd(Math.abs(adjustments))}`;
-    document.getElementById("thuc_linh_bang_luong").textContent = dinh_dang_tien_vnd(netSalary);
+    document.getElementById("thuc_linh_bang_luong").textContent = dinh_dang_tien_vnd(tinh_tong_linh(du_lieu_luong));
 }
 
-function dien_mac_dinh_nhan_vien_vao_luong(maNV) {
-    const staff = lay_thong_tin_nhan_vien(maNV);
-    if (!staff) return;
-    document.getElementById("bl_luong_co_ban").value = staff.luongCoBan;
-    document.getElementById("bl_phu_cap").value = staff.phuCap || 0;
-    cap_nhat_xem_truoc_luong();
-}
-
-function mo_hop_thoai_bang_luong(payroll = null, preselectedMaNV = "") {
-    if (DS_NhanVien.length === 0) {
-        alert("Vui lòng thêm nhân viên trước khi lập phiếu lương.");
+function mo_hop_thoai_bang_luong(bang_luong = null, ma_ns_duoc_chon = "") {
+    if (danh_sach_nhan_vien.length === 0) {
+        alert("Vui lòng thêm nhân sự trước khi lập bảng lương.");
         return;
     }
 
-    const defaultMonth = lay_thang_da_chon();
-    const targetMaNV = payroll ? payroll.maNV : (preselectedMaNV || DS_NhanVien[0].maNV);
+    const thang_mac_dinh = lay_thang_da_chon().split("-");
+    document.getElementById("tieu_de_hop_thoai_bang_luong").textContent = bang_luong
+        ? `Cập nhật bảng lương ${bang_luong.MaLuong}`
+        : "Tạo bảng lương";
+    document.getElementById("dang_sua_ma_bl").value = bang_luong ? bang_luong.MaLuong : "";
 
-    document.getElementById("tieu_de_hop_thoai_bang_luong").textContent = payroll
-        ? `Cập nhật phiếu lương ${payroll.maBL}`
-        : "Chấm công & Tính lương";
-    document.getElementById("dang_sua_ma_bl").value = payroll ? payroll.maBL : "";
-
-    const codeInput = document.getElementById("bl_ma_bl");
-    codeInput.value = payroll ? payroll.maBL : tao_ma_tiep_theo("BL", DS_BangLuong, "maBL", 3);
-    codeInput.readOnly = Boolean(payroll);
-
-    document.getElementById("bl_thang").value = payroll ? payroll.thang : defaultMonth;
-    do_danh_sach_nhan_vien(targetMaNV);
-
-    if (payroll) {
-        document.getElementById("bl_ngay_cong").value = payroll.ngayCong;
-        document.getElementById("bl_luong_co_ban").value = payroll.luongCoBan;
-        document.getElementById("bl_phu_cap").value = payroll.phuCap;
-        document.getElementById("bl_thuong").value = payroll.thuong;
-        document.getElementById("bl_khau_tru").value = payroll.khauTru;
-        document.getElementById("bl_trang_thai").value = payroll.trangThai;
-    } else {
-        document.getElementById("bl_ngay_cong").value = 26;
-        document.getElementById("bl_thuong").value = 0;
-        document.getElementById("bl_khau_tru").value = 0;
-        document.getElementById("bl_trang_thai").value = "Chờ chi trả";
-        dien_mac_dinh_nhan_vien_vao_luong(targetMaNV);
-    }
-
+    const o_nhap_ma_luong = document.getElementById("bl_ma_bl");
+    o_nhap_ma_luong.value = bang_luong ? bang_luong.MaLuong : tao_ma_tiep_theo("LUONG", danh_sach_bang_luong, "MaLuong", 3);
+    o_nhap_ma_luong.readOnly = Boolean(bang_luong);
+    const ma_ns = bang_luong ? bang_luong.MaNS : (ma_ns_duoc_chon || danh_sach_nhan_vien[0].MaNS);
+    do_danh_sach_nhan_vien(ma_ns);
+    document.getElementById("bl_thang_so").value = bang_luong ? bang_luong.Thang : Number(thang_mac_dinh[1]);
+    document.getElementById("bl_nam").value = bang_luong ? bang_luong.Nam : Number(thang_mac_dinh[0]);
+    document.getElementById("bl_luong_co_ban").value = bang_luong ? bang_luong.LuongCoBan : 0;
+    document.getElementById("bl_thuong").value = bang_luong ? bang_luong.Thuong : 0;
+    document.getElementById("bl_khau_tru").value = bang_luong ? bang_luong.KhauTru : 0;
     cap_nhat_xem_truoc_luong();
-    document.getElementById("hop_thoai_bang_luong")?.classList.add("dang_mo");
+    if (document.getElementById("hop_thoai_bang_luong")) document.getElementById("hop_thoai_bang_luong").classList.add("dang_mo");
 }
 
 function dong_hop_thoai_bang_luong() {
-    document.getElementById("hop_thoai_bang_luong")?.classList.remove("dang_mo");
+    if (document.getElementById("hop_thoai_bang_luong")) document.getElementById("hop_thoai_bang_luong").classList.remove("dang_mo");
 }
 
-window.mo_bang_luong_cho_nhan_vien = function (maNV) {
-    mo_hop_thoai_bang_luong(null, maNV);
+window.mo_bang_luong_cho_nhan_vien = function (MaNS) {
+    mo_hop_thoai_bang_luong(null, MaNS);
 };
 
-window.sua_nhan_vien = function (maNV) {
-    const found = lay_thong_tin_nhan_vien(maNV);
-    if (found) mo_hop_thoai_nhan_vien(found);
+window.sua_nhan_vien = function (MaNS) {
+    const ban_ghi_tim_thay = lay_thong_tin_nhan_vien(MaNS);
+    if (ban_ghi_tim_thay) mo_hop_thoai_nhan_vien(ban_ghi_tim_thay);
 };
 
-window.xoa_nhan_vien = function (maNV) {
-    const hasPayrolls = DS_BangLuong.some(bl => bl.maNV === maNV);
-    const msg = hasPayrolls
-        ? `Nhân viên ${maNV} đang có phiếu lương liên kết. Xác nhận xóa nhân viên và các phiếu lương của họ?`
-        : `Xóa nhân viên ${maNV}?`;
+window.xoa_nhan_vien = function (MaNS) {
+    const co_bang_luong = danh_sach_bang_luong.some(bl => bl.MaNS === MaNS);
+    const msg = co_bang_luong
+        ? `Nhân viên ${MaNS} đang có phiếu lương liên kết. Xác nhận xóa nhân viên và các phiếu lương của họ?`
+        : `Xóa nhân viên ${MaNS}?`;
     if (!confirm(msg)) return;
 
-    DS_NhanVien = DS_NhanVien.filter(nv => nv.maNV !== maNV);
-    DS_BangLuong = DS_BangLuong.filter(bl => bl.maNV !== maNV);
+    danh_sach_nhan_vien = danh_sach_nhan_vien.filter(nv => nv.MaNS !== MaNS);
+    danh_sach_bang_luong = danh_sach_bang_luong.filter(bl => bl.MaNS !== MaNS);
     luu_du_lieu_bo_nho();
     hien_thi_cac_bang();
 };
 
-window.danh_dau_da_tra_luong = function (maBL) {
-    const found = DS_BangLuong.find(bl => bl.maBL === maBL);
-    if (!found) return;
-    found.trangThai = "Đã chi trả";
+window.sua_bang_luong = function (MaLuong) {
+    const ban_ghi_tim_thay = danh_sach_bang_luong.find(bl => bl.MaLuong === MaLuong);
+    if (ban_ghi_tim_thay) mo_hop_thoai_bang_luong(ban_ghi_tim_thay);
+};
+
+window.xoa_bang_luong = function (MaLuong) {
+    if (!confirm(`Xóa phiếu lương ${MaLuong}?`)) return;
+    danh_sach_bang_luong = danh_sach_bang_luong.filter(bl => bl.MaLuong !== MaLuong);
     luu_du_lieu_bo_nho();
     hien_thi_cac_bang();
 };
 
-window.sua_bang_luong = function (maBL) {
-    const found = DS_BangLuong.find(bl => bl.maBL === maBL);
-    if (found) mo_hop_thoai_bang_luong(found);
-};
 
-window.xoa_bang_luong = function (maBL) {
-    if (!confirm(`Xóa phiếu lương ${maBL}?`)) return;
-    DS_BangLuong = DS_BangLuong.filter(bl => bl.maBL !== maBL);
-    luu_du_lieu_bo_nho();
-    hien_thi_cac_bang();
-};
 
-/* =========================================
-   HEADER QUẢN TRỊ & KHỞI TẠO
-========================================= */
-// =========================================
-// ADMIN LAYOUT (SIDEBAR & TOPBAR)
-// =========================================
+
+
+
+
 function khoi_tao_dau_trang_qt() {
-    const placeholder = document.getElementById("vung_dau_trang");
-    const adminMain = document.getElementById("khung_chinh_qt");
-    const sidebar = document.getElementById("thanh_ben_qt");
-    const topbar = placeholder?.querySelector(".thanh_tren_qt");
+    const vung_tai_noi_dung = document.getElementById("vung_dau_trang");
+    const khung_noi_dung_chinh = document.getElementById("khung_chinh_qt");
+    const thanh_ben = document.getElementById("thanh_ben_qt");
+    const thanh_tren = vung_tai_noi_dung ? vung_tai_noi_dung.querySelector(".thanh_tren_qt") : null;
 
-    if (placeholder && adminMain && topbar) {
-        adminMain.insertBefore(topbar, adminMain.firstChild);
-        placeholder.replaceWith(sidebar);
+    if (vung_tai_noi_dung && khung_noi_dung_chinh && thanh_tren) {
+        khung_noi_dung_chinh.insertBefore(thanh_tren, khung_noi_dung_chinh.firstChild);
+        vung_tai_noi_dung.replaceWith(thanh_ben);
     }
 
-    const currentPage = window.location.pathname.split("/").pop() || "QL_NhanVien.html";
-    document.querySelectorAll(".dieu_huong_thanh_ben .muc_dieu_huong[data-page]").forEach(link => {
-        link.classList.toggle("dang_chon", link.dataset.page === currentPage);
+    const trang_hien_tai = window.location.pathname.split("/").pop() || "QL_NhanVien.html";
+    document.querySelectorAll(".dieu_huong_thanh_ben .muc_dieu_huong[data-page]").forEach(function (lien_ket_tai_tep) {
+        lien_ket_tai_tep.classList.toggle("dang_chon", lien_ket_tai_tep.dataset.page === trang_hien_tai);
     });
 
-    const openSidebarBtn = document.getElementById("nut_mo_thanh_ben");
-    const closeSidebarBtn = document.getElementById("nut_dong_thanh_ben");
-    const logoutBtn = document.getElementById("nut_dang_xuat");
-    const searchInput = document.getElementById("o_tim_kiem_tong_quan");
-    const adminNameDisplay = document.getElementById("ten_hien_thi_qt");
+    const nut_mo_thanh_ben = document.getElementById("nut_mo_thanh_ben");
+    const nut_dong_thanh_ben = document.getElementById("nut_dong_thanh_ben");
+    const nut_dang_xuat = document.getElementById("nut_dang_xuat");
+    const o_tim_kiem = document.getElementById("o_tim_kiem_tong_quan");
+    const vung_ten_quan_tri = document.getElementById("ten_hien_thi_qt");
 
-    if (searchInput) {
-        searchInput.placeholder = "Tìm mã NV, họ tên, SĐT, chức vụ, mã phiếu lương...";
-        searchInput.addEventListener("input", hien_thi_cac_bang);
+    if (o_tim_kiem) {
+        o_tim_kiem.placeholder = "Tìm mã NV, họ tên, SĐT, chức vụ, mã phiếu lương...";
+        o_tim_kiem.addEventListener("input", hien_thi_cac_bang);
     }
 
-    const savedAdmin = localStorage.getItem("adminUsername");
-    if (adminNameDisplay && savedAdmin) {
-        adminNameDisplay.textContent = savedAdmin;
+    const ten_quan_tri_da_luu = localStorage.getItem("adminUsername");
+    if (vung_ten_quan_tri && ten_quan_tri_da_luu) {
+        vung_ten_quan_tri.textContent = ten_quan_tri_da_luu;
     }
 
-    openSidebarBtn?.addEventListener("click", (e) => {
-        e.stopPropagation();
-        document.getElementById("thanh_ben_qt")?.classList.add("dang_mo");
+    if (nut_mo_thanh_ben) nut_mo_thanh_ben.addEventListener("click", function (su_kien_ngan) {
+        su_kien_ngan.stopPropagation();
+        const thanh_ben_hien_tai = document.getElementById("thanh_ben_qt");
+        if (thanh_ben_hien_tai) thanh_ben_hien_tai.classList.add("dang_mo");
     });
 
-    closeSidebarBtn?.addEventListener("click", () => {
-        document.getElementById("thanh_ben_qt")?.classList.remove("dang_mo");
+    if (nut_dong_thanh_ben) nut_dong_thanh_ben.addEventListener("click", function () {
+        const thanh_ben_hien_tai = document.getElementById("thanh_ben_qt");
+        if (thanh_ben_hien_tai) thanh_ben_hien_tai.classList.remove("dang_mo");
     });
 
-    logoutBtn?.addEventListener("click", () => {
+    if (nut_dang_xuat) nut_dang_xuat.addEventListener("click", function () {
         localStorage.removeItem("isAdminLoggedIn");
         localStorage.removeItem("adminUsername");
         window.location.href = "DangNhap.html";
     });
 }
 
-function tai_dau_trang_qt() {
-    const placeholder = document.getElementById("vung_dau_trang");
-    if (!placeholder) {
-        khoi_tao_dau_trang_qt();
-        return Promise.resolve();
-    }
 
-    return fetch("../includes/header_adm.html")
-        .then(res => {
-            if (!res.ok) throw new Error("Không thể tải ../includes/header_adm.html");
-            return res.text();
-        })
-        .then(html => {
-            placeholder.innerHTML = html;
-            khoi_tao_dau_trang_qt();
-        })
-        .catch(err => {
-            console.error("Lỗi tải header quản trị:", err);
-            khoi_tao_dau_trang_qt();
-        });
-}
 
-// =========================================
-// INITIALIZATION
-// =========================================
-document.addEventListener("DOMContentLoaded", () => {
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
     kiem_tra_dang_nhap_qt();
     tai_du_lieu_bo_nho();
 
-    const monthFilter = document.getElementById("loc_thang_bang_luong");
-    if (monthFilter) {
-        monthFilter.value = CURRENT_MONTH;
-        monthFilter.addEventListener("change", hien_thi_cac_bang);
+    const bo_loc_thang = document.getElementById("loc_thang_bang_luong");
+    if (bo_loc_thang) {
+        bo_loc_thang.value = THANG_HIEN_TAI;
+        bo_loc_thang.addEventListener("change", hien_thi_cac_bang);
     }
 
     hien_thi_cac_bang();
-    tai_dau_trang_qt();
 
-    document.getElementById("nut_mo_them_nhan_vien")?.addEventListener("click", () => mo_hop_thoai_nhan_vien());
-    document.getElementById("nut_dong_hop_thoai_nhan_vien")?.addEventListener("click", dong_hop_thoai_nhan_vien);
-    document.getElementById("nut_huy_hop_thoai_nhan_vien")?.addEventListener("click", dong_hop_thoai_nhan_vien);
+    if (document.getElementById("nut_mo_them_nhan_vien")) document.getElementById("nut_mo_them_nhan_vien").addEventListener("click", function () { mo_hop_thoai_nhan_vien(); });
+    if (document.getElementById("nut_dong_hop_thoai_nhan_vien")) document.getElementById("nut_dong_hop_thoai_nhan_vien").addEventListener("click", dong_hop_thoai_nhan_vien);
+    if (document.getElementById("nut_huy_hop_thoai_nhan_vien")) document.getElementById("nut_huy_hop_thoai_nhan_vien").addEventListener("click", dong_hop_thoai_nhan_vien);
 
-    document.getElementById("nut_mo_tao_bang_luong")?.addEventListener("click", () => mo_hop_thoai_bang_luong());
-    document.getElementById("nut_dong_hop_thoai_bang_luong")?.addEventListener("click", dong_hop_thoai_bang_luong);
-    document.getElementById("nut_huy_hop_thoai_bang_luong")?.addEventListener("click", dong_hop_thoai_bang_luong);
+    if (document.getElementById("nut_mo_tao_bang_luong")) document.getElementById("nut_mo_tao_bang_luong").addEventListener("click", function () { mo_hop_thoai_bang_luong(); });
+    if (document.getElementById("nut_dong_hop_thoai_bang_luong")) document.getElementById("nut_dong_hop_thoai_bang_luong").addEventListener("click", dong_hop_thoai_bang_luong);
+    if (document.getElementById("nut_huy_hop_thoai_bang_luong")) document.getElementById("nut_huy_hop_thoai_bang_luong").addEventListener("click", dong_hop_thoai_bang_luong);
 
-    document.getElementById("hop_thoai_nhan_vien")?.addEventListener("click", (e) => {
-        if (e.target.id === "hop_thoai_nhan_vien") dong_hop_thoai_nhan_vien();
+    if (document.getElementById("hop_thoai_nhan_vien")) document.getElementById("hop_thoai_nhan_vien").addEventListener("click", function (su_kien_ngan) {
+        if (su_kien_ngan.target.id === "hop_thoai_nhan_vien") dong_hop_thoai_nhan_vien();
     });
-    document.getElementById("hop_thoai_bang_luong")?.addEventListener("click", (e) => {
-        if (e.target.id === "hop_thoai_bang_luong") dong_hop_thoai_bang_luong();
-    });
-
-    document.getElementById("nv_so_dien_thoai")?.addEventListener("input", (e) => {
-        e.target.value = e.target.value.replace(/\D/g, "");
+    if (document.getElementById("hop_thoai_bang_luong")) document.getElementById("hop_thoai_bang_luong").addEventListener("click", function (su_kien_ngan) {
+        if (su_kien_ngan.target.id === "hop_thoai_bang_luong") dong_hop_thoai_bang_luong();
     });
 
-    document.getElementById("bl_ma_nv")?.addEventListener("change", (e) => {
-        dien_mac_dinh_nhan_vien_vao_luong(e.target.value);
+    if (document.getElementById("nv_so_dien_thoai")) document.getElementById("nv_so_dien_thoai").addEventListener("input", function (su_kien_ngan) {
+        su_kien_ngan.target.value = su_kien_ngan.target.value.replace(/\D/g, "");
     });
 
-    ["blNgayCong", "blLuongCoBan", "blPhuCap", "blThuong", "blKhauTru"].forEach(id => {
-        document.getElementById(id)?.addEventListener("input", cap_nhat_xem_truoc_luong);
+    ["bl_luong_co_ban", "bl_thuong", "bl_khau_tru"].forEach(function (ma_id) {
+        const o_nhap = document.getElementById(ma_id);
+        if (o_nhap) o_nhap.addEventListener("input", cap_nhat_xem_truoc_luong);
     });
 
-    document.querySelectorAll("#loc_chuc_vu_nhan_vien .nut_loc").forEach(btn => {
-        btn.addEventListener("click", () => {
-            document.querySelectorAll("#loc_chuc_vu_nhan_vien .nut_loc").forEach(b => b.classList.remove("dang_chon"));
+    document.querySelectorAll("#loc_chuc_vu_nhan_vien .nut_loc").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            document.querySelectorAll("#loc_chuc_vu_nhan_vien .nut_loc").forEach(function (b) { b.classList.remove("dang_chon"); });
             btn.classList.add("dang_chon");
-            currentRoleFilter = btn.dataset.role || "all";
+            bo_loc_chuc_vu = btn.dataset.role || "all";
             hien_thi_cac_bang();
         });
     });
 
-    document.querySelectorAll("#loc_trang_thai_bang_luong .nut_loc").forEach(btn => {
-        btn.addEventListener("click", () => {
-            document.querySelectorAll("#loc_trang_thai_bang_luong .nut_loc").forEach(b => b.classList.remove("dang_chon"));
-            btn.classList.add("dang_chon");
-            currentPayrollStatus = btn.dataset.status || "all";
-            hien_thi_cac_bang();
-        });
-    });
-
-    document.getElementById("bieu_mau_nhan_vien")?.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const sdt = document.getElementById("nv_so_dien_thoai").value.trim();
-        if (!/^0\d{9,10}$/.test(sdt)) {
+    if (document.getElementById("bieu_mau_nhan_vien")) document.getElementById("bieu_mau_nhan_vien").addEventListener("submit", function (su_kien_ngan) {
+        su_kien_ngan.preventDefault();
+        const SDT = document.getElementById("nv_so_dien_thoai").value.trim();
+        if (!/^0\d{9,10}$/.test(SDT)) {
             alert("Số điện thoại cần bắt đầu bằng 0 và gồm 10 - 11 chữ số.");
             document.getElementById("nv_so_dien_thoai").focus();
             return;
         }
 
-        const editingMaNV = document.getElementById("dang_sua_ma_nv").value;
-        const maNV = document.getElementById("nv_ma_nv").value.trim().toUpperCase();
-        if (!editingMaNV && DS_NhanVien.some(nv => nv.maNV === maNV)) {
-            alert(`Mã nhân viên ${maNV} đã tồn tại.`);
+        const ma_ns_dang_sua = document.getElementById("dang_sua_ma_nv").value;
+        const ma_ns = document.getElementById("nv_ma_nv").value.trim().toUpperCase();
+        const tai_khoan = document.getElementById("nv_tai_khoan").value.trim();
+        if (!ma_ns_dang_sua && danh_sach_nhan_vien.some(nhan_su => nhan_su.MaNS === ma_ns)) {
+            alert(`Mã nhân sự ${ma_ns} đã tồn tại.`);
             return;
         }
 
-        const payload = {
-            maNV,
-            hoTen: document.getElementById("nv_ho_ten").value.trim(),
-            sdt,
-            email: document.getElementById("nv_email").value.trim(),
-            chucVu: document.getElementById("nv_chuc_vu").value,
-            chuyenMon: document.getElementById("nv_chuyen_mon").value.trim(),
-            ngayVaoLam: document.getElementById("nv_ngay_vao_lam").value,
-            luongCoBan: Math.max(0, Number(document.getElementById("nv_luong_co_ban").value) || 0),
-            phuCap: Math.max(0, Number(document.getElementById("nv_phu_cap").value) || 0),
-            trangThai: document.getElementById("nv_trang_thai").value
+        if (tai_khoan && danh_sach_nhan_vien.some(nhan_su => nhan_su.TaiKhoan === tai_khoan && nhan_su.MaNS !== ma_ns_dang_sua)) {
+            alert(`Tài khoản ${tai_khoan} đã được sử dụng.`);
+            return;
+        }
+
+        const du_lieu_nhan_su = {
+            MaNS: ma_ns,
+            HoTen: document.getElementById("nv_ho_ten").value.trim(),
+            SDT: SDT,
+            Email: document.getElementById("nv_email").value.trim(),
+            ChucVu: document.getElementById("nv_chuc_vu").value,
+            TrangThai: document.getElementById("nv_trang_thai").value,
+            TaiKhoan: tai_khoan || null
         };
 
-        if (editingMaNV) {
-            DS_NhanVien = DS_NhanVien.map(nv => (nv.maNV === editingMaNV ? payload : nv));
+        if (ma_ns_dang_sua) {
+            danh_sach_nhan_vien = danh_sach_nhan_vien.map(nhan_su => (nhan_su.MaNS === ma_ns_dang_sua ? du_lieu_nhan_su : nhan_su));
         } else {
-            DS_NhanVien.unshift(payload);
+            danh_sach_nhan_vien.unshift(du_lieu_nhan_su);
         }
 
         luu_du_lieu_bo_nho();
@@ -733,37 +644,36 @@ document.addEventListener("DOMContentLoaded", () => {
         dong_hop_thoai_nhan_vien();
     });
 
-    document.getElementById("bieu_mau_bang_luong")?.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const editingMaBL = document.getElementById("dang_sua_ma_bl").value;
-        const maBL = document.getElementById("bl_ma_bl").value.trim().toUpperCase();
+    if (document.getElementById("bieu_mau_bang_luong")) document.getElementById("bieu_mau_bang_luong").addEventListener("submit", function (su_kien_ngan) {
+        su_kien_ngan.preventDefault();
+        const ma_luong_dang_sua = document.getElementById("dang_sua_ma_bl").value;
+        const ma_luong = document.getElementById("bl_ma_bl").value.trim().toUpperCase();
 
-        if (!editingMaBL && DS_BangLuong.some(bl => bl.maBL === maBL)) {
-            alert(`Mã phiếu lương ${maBL} đã tồn tại.`);
+        if (!ma_luong_dang_sua && danh_sach_bang_luong.some(bang_luong => bang_luong.MaLuong === ma_luong)) {
+            alert(`Mã lương ${ma_luong} đã tồn tại.`);
             return;
         }
 
-        const payload = {
-            maBL,
-            thang: document.getElementById("bl_thang").value,
-            maNV: document.getElementById("bl_ma_nv").value,
-            ngayCong: Math.max(0, Number(document.getElementById("bl_ngay_cong").value) || 0),
-            luongCoBan: Math.max(0, Number(document.getElementById("bl_luong_co_ban").value) || 0),
-            phuCap: Math.max(0, Number(document.getElementById("bl_phu_cap").value) || 0),
-            thuong: Math.max(0, Number(document.getElementById("bl_thuong").value) || 0),
-            khauTru: Math.max(0, Number(document.getElementById("bl_khau_tru").value) || 0),
-            trangThai: document.getElementById("bl_trang_thai").value
+        const du_lieu_luong = {
+            MaLuong: ma_luong,
+            MaNS: document.getElementById("bl_ma_nv").value,
+            Thang: Number(document.getElementById("bl_thang_so").value),
+            Nam: Number(document.getElementById("bl_nam").value),
+            LuongCoBan: Math.max(0, Number(document.getElementById("bl_luong_co_ban").value) || 0),
+            Thuong: Math.max(0, Number(document.getElementById("bl_thuong").value) || 0),
+            KhauTru: Math.max(0, Number(document.getElementById("bl_khau_tru").value) || 0)
         };
+        du_lieu_luong.TongLinh = tinh_tong_linh(du_lieu_luong);
 
-        if (editingMaBL) {
-            DS_BangLuong = DS_BangLuong.map(bl => (bl.maBL === editingMaBL ? payload : bl));
+        if (ma_luong_dang_sua) {
+            danh_sach_bang_luong = danh_sach_bang_luong.map(bang_luong => (bang_luong.MaLuong === ma_luong_dang_sua ? du_lieu_luong : bang_luong));
         } else {
-            DS_BangLuong.unshift(payload);
+            danh_sach_bang_luong.unshift(du_lieu_luong);
         }
 
-        const monthFilterEl = document.getElementById("loc_thang_bang_luong");
-        if (monthFilterEl && payload.thang) {
-            monthFilterEl.value = payload.thang;
+        const bo_loc_thang = document.getElementById("loc_thang_bang_luong");
+        if (bo_loc_thang && du_lieu_luong.Thang && du_lieu_luong.Nam) {
+            bo_loc_thang.value = `${du_lieu_luong.Nam}-${String(du_lieu_luong.Thang).padStart(2, "0")}`;
         }
 
         luu_du_lieu_bo_nho();
@@ -771,11 +681,35 @@ document.addEventListener("DOMContentLoaded", () => {
         dong_hop_thoai_bang_luong();
     });
 
-    document.addEventListener("click", (e) => {
-        const sidebar = document.getElementById("thanh_ben_qt");
-        const openBtn = document.getElementById("nut_mo_thanh_ben");
-        if (sidebar?.classList.contains("dang_mo") && !sidebar.contains(e.target) && !openBtn?.contains(e.target)) {
-            sidebar.classList.remove("dang_mo");
+    document.addEventListener("click", function (su_kien_ngan) {
+        const thanh_ben = document.getElementById("thanh_ben_qt");
+        const nut_mo = document.getElementById("nut_mo_thanh_ben");
+        if (thanh_ben && thanh_ben.classList.contains("dang_mo") && !thanh_ben.contains(su_kien_ngan.target) && (!nut_mo || !nut_mo.contains(su_kien_ngan.target))) {
+            thanh_ben.classList.remove("dang_mo");
         }
     });
 });
+
+function tai_dau_trang_qt() {
+    const vung_tai_noi_dung = document.getElementById("vung_dau_trang");
+    if (!vung_tai_noi_dung) {
+        khoi_tao_dau_trang_qt();
+        return Promise.resolve();
+    }
+
+    return fetch("../includes/header_adm.html")
+        .then(function (ket_qua_http) {
+            if (!ket_qua_http.ok) throw new Error("Không thể tải ../includes/header_adm.html");
+            return ket_qua_http.text();
+        })
+        .then(function (html) {
+            vung_tai_noi_dung.innerHTML = html;
+            khoi_tao_dau_trang_qt();
+        })
+        .catch(function (loi_phat_sinh) {
+            console.error("Lỗi tải header quản trị:", loi_phat_sinh);
+            khoi_tao_dau_trang_qt();
+        });
+}
+
+document.addEventListener("DOMContentLoaded", tai_dau_trang_qt);

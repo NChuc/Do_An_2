@@ -1,7 +1,7 @@
 
-/* =========================================
-   VARIABLES & BASE
-========================================= */
+
+
+
 :root {
     --primary-color: #A31C1B;
     --hover-color: #821515;
@@ -61,9 +61,9 @@ body {
     color: #A31C1B;
 }
 
-/* =========================================
-   BANNER
-========================================= */
+
+
+
 .khu_vuc_banner {
     background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../../images/do-nang-ha-gam-o-to-1.jpg') center/cover;
     height: 500px;
@@ -79,9 +79,9 @@ body {
 
 
 
-/* =========================================
-   ABOUT SECTION
-========================================= */
+
+
+
 .luoi_gioi_thieu {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -91,9 +91,9 @@ body {
 .noi_dung_gioi_thieu p { font-size: 16px; color: #555; text-align: justify; }
 
 
-/* =========================================
-   SERVICE STANDARDS
-========================================= */
+
+
+
 .khu_vuc_tieu_chuan {
     background-color: #fff;
     padding: 60px 20px;
@@ -159,10 +159,10 @@ body {
 }
 
 
-/* =========================================
-   RESPONSIVE
-========================================= */
-/* iPad / Tablet */
+
+
+
+ 
 @media (max-width: 1024px) {
     .khung_chua {
         padding: 44px 20px;
@@ -185,9 +185,9 @@ body {
         margin-bottom: 24px;
     }
 
-    /* =========================================
-   ABOUT SECTION
-========================================= */
+    
+
+
 .luoi_gioi_thieu {
         gap: 28px;
     }
@@ -197,7 +197,7 @@ body {
     }
 }
 
-/* Điện thoại & iPad dọc nhỏ */
+ 
 @media (max-width: 768px) {
     .khung_chua {
         padding: 36px 16px;
@@ -226,9 +226,9 @@ body {
         grid-template-columns: 1fr;
     }
 
-    /* =========================================
-   SERVICE STANDARDS
-========================================= */
+    
+
+
 .khu_vuc_tieu_chuan {
         padding: 36px 16px;
     }
@@ -248,7 +248,7 @@ body {
     }
 }
 
-/* Điện thoại nhỏ */
+ 
 @media (max-width: 480px) {
     .khu_vuc_banner {
         height: 300px;

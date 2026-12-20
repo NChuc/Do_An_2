@@ -1,6 +1,6 @@
-/* =========================================
-   HEADER ACTIONS, SERVICE TABLE & BADGES
-========================================= */
+
+
+
 .nhom_hanh_dong_dau_trang {
     display: flex;
     align-items: center;
@@ -121,19 +121,19 @@
     color: #ffffff;
 }
 
-.nut_bieu_tuong_tron.toggle:hover {
+.nut_bieu_tuong_tron.chuyen_trang_thai:hover {
     background-color: #b25e09;
     border-color: #b25e09;
 }
 
-.nut_bieu_tuong_tron.delete:hover {
+.nut_bieu_tuong_tron.xoa_muc:hover {
     background-color: #7a1010;
     border-color: #7a1010;
 }
 
-/* =========================================
-   MODAL & FORM
-========================================= */
+
+
+
 .nen_hop_thoai {
     display: none;
     position: fixed;
@@ -145,7 +145,7 @@
     padding: 16px;
 }
 
-.nen_hop_thoai.open {
+.nen_hop_thoai.dang_mo {
     display: flex;
 }
 
@@ -261,9 +261,9 @@
     flex-wrap: wrap;
 }
 
-/* =========================================
-   DETAIL VIEW
-========================================= */
+
+
+
 .noi_dung_chi_tiet {
     display: flex;
     flex-direction: column;
@@ -298,7 +298,7 @@
     padding: 12px 16px;
 }
 
-.muc_chi_tiet.full {
+.muc_chi_tiet.rong_toan_bo {
     grid-column: 1 / -1;
 }
 
@@ -316,9 +316,9 @@
     color: var(--text-dark, #222222);
 }
 
-/* =========================================
-   RESPONSIVE
-========================================= */
+
+
+
 @media (max-width: 640px) {
     .hang_bieu_mau,
     .luoi_chi_tiet,

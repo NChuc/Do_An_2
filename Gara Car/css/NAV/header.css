@@ -1,7 +1,7 @@
 
-/* =========================================
-   RESET & BASE
-========================================= */
+
+
+
 * {
     margin: 0;
     padding: 0;
@@ -9,9 +9,9 @@
     font-family: 'Be Vietnam Pro', sans-serif;
 }
 
-/* =========================================
-   HEADER CONTAINER & LOGO
-========================================= */
+
+
+
 .dau_trang_chinh {
     position: sticky;
     top: 0;
@@ -54,9 +54,9 @@
 }
 
 
-/* =========================================
-   NAVIGATION MENU
-========================================= */
+
+
+
 .dieu_huong_chinh {
     display: flex;
 }
@@ -75,14 +75,14 @@
     transition: color 0.3s ease;
 }
 
-.lien_ket_dieu_huong:hover, .lien_ket_dieu_huong.active {
+.lien_ket_dieu_huong:hover, .lien_ket_dieu_huong.dang_chon {
     color: #A31C1B; 
 }
 
 
-/* =========================================
-   HEADER ACTIONS & BUTTONS
-========================================= */
+
+
+
 .hanh_dong_dau_trang {
     display: flex;
     align-items: center;
@@ -172,10 +172,10 @@
     display: none;
 }
 
-/* =========================================
-   RESPONSIVE HEADER
-========================================= */
-/* iPad / Tablet ngang */
+
+
+
+ 
 @media (max-width: 1080px) {
     .khung_dau_trang {
         padding: 14px 16px;
@@ -203,7 +203,7 @@
     }
 }
 
-/* iPad dọc & Điện thoại */
+ 
 @media (max-width: 900px) {
     .khung_dau_trang {
         position: relative;
@@ -213,9 +213,9 @@
         display: inline-flex;
     }
 
-    /* =========================================
-   NAVIGATION MENU
-========================================= */
+    
+
+
 .dieu_huong_chinh {
         display: none;
         position: absolute;
@@ -230,9 +230,9 @@
         z-index: 999;
     }
 
-    .o_kiem_menu_di_dong:checked ~ /* =========================================
-   NAVIGATION MENU
-========================================= */
+    .o_kiem_menu_di_dong:checked ~ 
+
+
 .dieu_huong_chinh {
         display: block;
     }
@@ -255,7 +255,7 @@
     }
 }
 
-/* Điện thoại nhỏ */
+ 
 @media (max-width: 576px) {
     .nut_keu_goi_may_tinh {
         display: none;

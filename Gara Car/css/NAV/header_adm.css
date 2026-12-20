@@ -1,11 +1,11 @@
-/* =========================================
-   SIDEBAR & TOPBAR QUẢN TRỊ (includes/header_adm.html)
-========================================= */
+
+
+
 #vung_dau_trang {
     display: contents;
 }
 
-/* SIDEBAR */
+ 
 .thanh_ben_qt {
     width: 260px;
     background-color: var(--bg-white, #ffffff);
@@ -108,11 +108,11 @@
 }
 
 .muc_dieu_huong:hover i,
-.muc_dieu_huong.active i {
+.muc_dieu_huong.dang_chon i {
     color: #ffffff;
 }
 
-.muc_dieu_huong.active {
+.muc_dieu_huong.dang_chon {
     background-color: var(--primary-color, #A31C1B);
     color: #ffffff;
     box-shadow: 0 6px 16px rgba(163, 28, 27, 0.25);
@@ -148,7 +148,7 @@
     color: #ffffff;
 }
 
-/* TOPBAR */
+ 
 .thanh_tren_qt {
     background-color: var(--bg-white, #ffffff);
     border-bottom: 1px solid var(--border-light, #e9e9ee);
@@ -242,7 +242,7 @@
     color: var(--text-muted, #666666);
 }
 
-/* RESPONSIVE SIDEBAR & TOPBAR */
+ 
 @media (max-width: 860px) {
     .thanh_ben_qt {
         position: fixed;
@@ -250,7 +250,7 @@
         transform: translateX(-100%);
     }
 
-    .thanh_ben_qt.open {
+    .thanh_ben_qt.dang_mo {
         transform: translateX(0);
         box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
     }

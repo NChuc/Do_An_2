@@ -16,7 +16,7 @@
     <div class="bo_cuc_qt" id="khung_bo_cuc_qt">
         <div id="vung_dau_trang"></div>
 
-        <!-- NỘI DUNG CHÍNH -->
+         
         <div class="khung_chinh_qt" id="khung_chinh_qt">
             <main class="noi_dung_qt">
                 <div class="dau_trang">
@@ -36,7 +36,7 @@
                     </div>
                 </div>
 
-                <!-- 4 THẺ KPI -->
+                 
                 <section class="luoi_chi_so">
                     <div class="the_chi_so">
                         <div class="bieu_tuong_chi_so">
@@ -83,7 +83,7 @@
                     </div>
                 </section>
 
-                <!-- BẢNG DANH SÁCH LỊCH HẸN -->
+                 
                 <section class="the_bang">
                     <div class="dau_bang">
                         <div>
@@ -105,15 +105,15 @@
                                 <tr>
                                     <th>Mã lịch</th>
                                     <th>Khách hàng</th>
-                                    <th>Biển số xe</th>
-                                    <th>Dịch vụ đăng ký</th>
-                                    <th>Ngày &amp; giờ hẹn</th>
+                                    <th>Biển số</th>
+                                    <th>Dịch vụ</th>
+                                    <th>Ngày &amp; giờ</th>
                                     <th>Trạng thái</th>
                                     <th>Thao tác</th>
                                 </tr>
                             </thead>
                             <tbody id="than_bang_lich_hen">
-                                <!-- JS đổ dữ liệu vào đây -->
+                                 
                             </tbody>
                         </table>
                     </div>
@@ -122,7 +122,7 @@
         </div>
     </div>
 
-    <!-- MODAL TẠO / SỬA LỊCH HẸN -->
+     
     <div class="nen_hop_thoai" id="hop_thoai_lich_hen">
         <div class="khung_hop_thoai">
             <div class="dau_hop_thoai">
@@ -146,7 +146,7 @@
 
                 <div class="hang_bieu_mau">
                     <div class="nhom_truong_nhap">
-                        <label for="lh_email">Email</label>
+                        <label for="lh_email">Gmail</label>
                         <input type="email" id="lh_email" placeholder="khachhang@gmail.com">
                     </div>
                     <div class="nhom_truong_nhap">
@@ -201,7 +201,7 @@
         </div>
     </div>
 
-    <!-- MODAL XEM CHI TIẾT LỊCH HẸN -->
+     
     <div class="nen_hop_thoai" id="hop_thoai_chi_tiet">
         <div class="khung_hop_thoai">
             <div class="dau_hop_thoai">
@@ -211,8 +211,33 @@
                 </button>
             </div>
             <div id="noi_dung_chi_tiet_lich_hen" class="noi_dung_chi_tiet"></div>
-            <div class="chan_hop_thoai">
-                <button type="button" class="nut_vien_tron" id="nut_dong_chan_chi_tiet">Đóng</button>
+            <div class="chan_hop_thoai khong_in">
+                <button type="button" class="nut_vien_tron" id="nut_in_phieu_tu_chi_tiet">
+                    <i class="fas fa-print"></i>
+                    <span>In phiếu bàn giao</span>
+                </button>
+                <button type="button" class="nut_chinh_qt" id="nut_dong_chan_chi_tiet">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+     
+    <div class="nen_hop_thoai" id="hop_thoai_phieu_ban_giao">
+        <div class="khung_hop_thoai">
+            <div class="dau_hop_thoai khong_in">
+                <h3 id="tieu_de_phieu_ban_giao">Phiếu bàn giao xe</h3>
+                <button type="button" class="nut_dong_hop_thoai" id="nut_dong_phieu_ban_giao" title="Đóng">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="thong_bao_xac_nhan_lich" class="thong_bao_xac_nhan khong_in" style="display: none;"></div>
+            <div id="noi_dung_phieu_ban_giao" class="phieu_ban_giao"></div>
+            <div class="chan_hop_thoai khong_in">
+                <button type="button" class="nut_vien_tron" id="nut_dong_chan_phieu_ban_giao">Đóng</button>
+                <button type="button" class="nut_chinh_qt" id="nut_in_phieu_ban_giao">
+                    <i class="fas fa-print"></i>
+                    <span>In phiếu bàn giao</span>
+                </button>
             </div>
         </div>
     </div>

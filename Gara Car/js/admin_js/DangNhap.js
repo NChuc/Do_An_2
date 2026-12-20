@@ -1,41 +1,42 @@
-// =========================================
-// INITIALIZATION & LOGIN HANDLER
-// =========================================
+
+
+
 document.addEventListener('DOMContentLoaded', () => {
-    const loginForm = document.getElementById('bieu_mau_dang_nhap');
-    const usernameInput = document.getElementById('ten_dang_nhap');
-    const passwordInput = document.getElementById('mat_khau');
-    const togglePassword = document.getElementById('nut_hien_mat_khau');
-    const errorMessage = document.getElementById('thong_bao_loi_dang_nhap');
+    const bieu_mau_dang_nhap = document.getElementById('bieu_mau_dang_nhap');
+    const o_nhap_ten_dang_nhap = document.getElementById('ten_dang_nhap');
+    const o_nhap_mat_khau = document.getElementById('mat_khau');
+    const nut_hien_an_mat_khau = document.getElementById('nut_hien_mat_khau');
+    const thong_bao_loi = document.getElementById('thong_bao_loi_dang_nhap');
 
-    togglePassword.addEventListener('click', () => {
-        const isPassword = passwordInput.getAttribute('type') === 'password';
-        passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
-        togglePassword.classList.toggle('fa-eye');
-        togglePassword.classList.toggle('fa-eye-slash');
+    nut_hien_an_mat_khau.addEventListener('click', function() {
+        const dang_hien_mat_khau = o_nhap_mat_khau.getAttribute('type') === 'password';
+        o_nhap_mat_khau.setAttribute('type', dang_hien_mat_khau ? 'text' : 'password');
+        nut_hien_an_mat_khau.classList.toggle('fa-eye');
+        nut_hien_an_mat_khau.classList.toggle('fa-eye-slash');
     });
 
-    [usernameInput, passwordInput].forEach(input => {
-        input.addEventListener('input', () => {
-            errorMessage.style.display = 'none';
-        });
+    o_nhap_ten_dang_nhap.addEventListener('input', function() {
+        thong_bao_loi.style.display = 'none';
+    });
+    o_nhap_mat_khau.addEventListener('input', function() {
+        thong_bao_loi.style.display = 'none';
     });
 
-    loginForm.addEventListener('submit', (e) => {
-        e.preventDefault();
+    bieu_mau_dang_nhap.addEventListener('submit', function(su_kien_ngan) {
+        su_kien_ngan.preventDefault();
 
-        const username = usernameInput.value.trim();
-        const password = passwordInput.value.trim();
+        const ten_dang_nhap_nhap = o_nhap_ten_dang_nhap.value.trim();
+        const mat_khau_nhap = o_nhap_mat_khau.value.trim();
 
-        if (username === 'admin' && password === '123456') {
+        if (ten_dang_nhap_nhap === 'admin' && mat_khau_nhap === '123456') {
             localStorage.setItem('isAdminLoggedIn', 'true');
-            localStorage.setItem('adminUsername', username);
+            localStorage.setItem('adminUsername', ten_dang_nhap_nhap);
 
             window.location.href = 'dashboard.html';
         } else {
-            errorMessage.style.display = 'flex';
-            passwordInput.value = '';
-            passwordInput.focus();
+            thong_bao_loi.style.display = 'flex';
+            o_nhap_mat_khau.value = '';
+            o_nhap_mat_khau.focus();
         }
     });
 });

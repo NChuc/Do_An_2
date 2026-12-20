@@ -1,6 +1,6 @@
-/* =========================================
-   HEADER ACTIONS, TABLE & BADGES
-========================================= */
+
+
+
 .nhom_hanh_dong_dau_trang {
     display: flex;
     align-items: center;
@@ -89,14 +89,14 @@
     color: #ffffff;
 }
 
-.nut_bieu_tuong_tron.delete:hover {
+.nut_bieu_tuong_tron.xoa_muc:hover {
     background-color: #7a1010;
     border-color: #7a1010;
 }
 
-/* =========================================
-   MODAL & FORM
-========================================= */
+
+
+
 .nen_hop_thoai {
     display: none;
     position: fixed;
@@ -108,7 +108,7 @@
     padding: 16px;
 }
 
-.nen_hop_thoai.open {
+.nen_hop_thoai.dang_mo {
     display: flex;
 }
 
@@ -204,9 +204,9 @@
     margin-top: 8px;
 }
 
-/* =========================================
-   RESPONSIVE
-========================================= */
+
+
+
 @media (max-width: 640px) {
     .hang_bieu_mau {
         grid-template-columns: 1fr;

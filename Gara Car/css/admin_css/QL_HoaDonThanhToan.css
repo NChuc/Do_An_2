@@ -1,6 +1,6 @@
-/* =========================================
-   HEADER ACTIONS, TABLE & BADGES
-========================================= */
+
+
+
 .nhom_hanh_dong_dau_trang {
     display: flex;
     align-items: center;
@@ -79,19 +79,19 @@
     color: #ffffff;
 }
 
-.nut_bieu_tuong_tron.confirm:hover {
+.nut_bieu_tuong_tron.xac_nhan:hover {
     background-color: #1e7e46;
     border-color: #1e7e46;
 }
 
-.nut_bieu_tuong_tron.delete:hover {
+.nut_bieu_tuong_tron.xoa_muc:hover {
     background-color: #7a1010;
     border-color: #7a1010;
 }
 
-/* =========================================
-   MODAL & FORM
-========================================= */
+
+
+
 .nen_hop_thoai {
     display: none;
     position: fixed;
@@ -103,7 +103,7 @@
     padding: 16px;
 }
 
-.nen_hop_thoai.open {
+.nen_hop_thoai.dang_mo {
     display: flex;
 }
 
@@ -221,7 +221,7 @@
     flex: 1;
 }
 
-/* BẢNG CHI TIẾT DỊCH VỤ TRONG MODAL */
+ 
 .khung_bang_chi_tiet {
     border: 1px solid var(--border-light, #e9e9ee);
     border-radius: 20px;
@@ -289,7 +289,7 @@
     color: var(--text-dark, #222222);
 }
 
-.dong_tong_ket.total {
+.dong_tong_ket.tong_cong {
     padding-top: 8px;
     border-top: 1px dashed var(--border-light, #e9e9ee);
     font-size: 16px;
@@ -297,7 +297,7 @@
     color: var(--text-dark, #222222);
 }
 
-.dong_tong_ket.total strong {
+.dong_tong_ket.tong_cong strong {
     font-size: 18px;
     color: var(--primary-color, #A31C1B);
 }
@@ -310,9 +310,9 @@
     flex-wrap: wrap;
 }
 
-/* =========================================
-   DETAIL VIEW
-========================================= */
+
+
+
 .noi_dung_chi_tiet {
     display: flex;
     flex-direction: column;
@@ -332,7 +332,7 @@
     padding: 12px 16px;
 }
 
-.muc_chi_tiet.full {
+.muc_chi_tiet.rong_toan_bo {
     grid-column: 1 / -1;
 }
 
@@ -350,9 +350,9 @@
     color: var(--text-dark, #222222);
 }
 
-/* =========================================
-   RESPONSIVE & PRINT
-========================================= */
+
+
+
 @media (max-width: 640px) {
     .hang_bieu_mau,
     .luoi_chi_tiet,

@@ -1,6 +1,6 @@
-/* =========================================
-   HEADER ACTIONS, TABLE & BADGES
-========================================= */
+
+
+
 .nhom_hanh_dong_dau_trang {
     display: flex;
     align-items: center;
@@ -102,19 +102,19 @@
     color: #ffffff;
 }
 
-.nut_bieu_tuong_tron.confirm:hover {
+.nut_bieu_tuong_tron.xac_nhan:hover {
     background-color: #1e7e46;
     border-color: #1e7e46;
 }
 
-.nut_bieu_tuong_tron.delete:hover {
+.nut_bieu_tuong_tron.xoa_muc:hover {
     background-color: #7a1010;
     border-color: #7a1010;
 }
 
-/* =========================================
-   MODAL & FORM
-========================================= */
+
+
+
 .nen_hop_thoai {
     display: none;
     position: fixed;
@@ -126,7 +126,7 @@
     padding: 16px;
 }
 
-.nen_hop_thoai.open {
+.nen_hop_thoai.dang_mo {
     display: flex;
 }
 
@@ -244,7 +244,7 @@
     color: var(--text-dark, #222222);
 }
 
-.dong_tong_ket.total {
+.dong_tong_ket.tong_cong {
     padding-top: 8px;
     border-top: 1px dashed var(--border-light, #e9e9ee);
     font-size: 16px;
@@ -252,7 +252,7 @@
     color: var(--text-dark, #222222);
 }
 
-.dong_tong_ket.total strong {
+.dong_tong_ket.tong_cong strong {
     font-size: 18px;
     color: var(--primary-color, #A31C1B);
 }
@@ -265,9 +265,9 @@
     flex-wrap: wrap;
 }
 
-/* =========================================
-   RESPONSIVE
-========================================= */
+
+
+
 @media (max-width: 640px) {
     .hang_bieu_mau {
         grid-template-columns: 1fr;

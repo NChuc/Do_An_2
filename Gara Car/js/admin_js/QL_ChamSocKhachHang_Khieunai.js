@@ -1,29 +1,24 @@
-// =========================================
-// CONSTANTS & STATE
-// =========================================
-const STORAGE_WARRANTIES_KEY = "autogara_baohanh";
-const STORAGE_COMPLAINTS_KEY = "autogara_khieunai";
+﻿const khoa_luu_bao_hanh = "autogara_baohanh";
+const khoa_luu_chi_tiet_bao_hanh = "autogara_chitietbaohanh";
+const khoa_luu_khieu_nai = "autogara_khieunai";
 
-const DS_BaoHanh_MacDinh = [
-    {
+const danh_sach_bao_hanh_mac_dinh = [{
         MaBH: "BH-3M-9021",
         MaHD_DV: "HD045",
-        TenKH: "Trần Thu Hà",
+        TenKH: "Trần Thu",
         Sdt: "0987654321",
         LoaiBH: "Điện tử 10 năm",
         NgayKichHoat: "2025-05-10T09:30:00",
         NgayHetHan: "2035-05-10T09:30:00",
-        TrangThai: "Đang hiệu lực",
-        ChiTietBaoHanh: [
-            {
-                MaCTBH: "CT-9021-1",
-                MaBH: "BH-3M-9021",
-                MaCTDV: "DV02",
-                NgaySuDung: "2026-02-15T14:00:00",
-                LanSuDung: 1,
-                ChiTietLoi: "Bong tróc mép phim cách nhiệt cửa phụ, đã tiến hành dán bảo hành lại."
-            }
-        ]
+        TrangThai: "Đang kích hoạt",
+        ChiTietBaoHanh: [{
+            MaCTBH: "CT-9021-1",
+            MaBH: "BH-3M-9021",
+            MaCTDV: "DV02",
+            NgaySuDung: "2026-02-15T14:00:00",
+            LanSuDung: 1,
+            ChiTietLoi: "Bong tróc mép phim cách nhiệt cửa phụ, đã tiến hành dán bảo hành lại."
+        }]
     },
     {
         MaBH: "BH-CERAMIC-8812",
@@ -33,7 +28,7 @@ const DS_BaoHanh_MacDinh = [
         LoaiBH: "Bảo dưỡng định kỳ 2 năm",
         NgayKichHoat: "2026-10-15T15:45:00",
         NgayHetHan: "2028-10-15T15:45:00",
-        TrangThai: "Đang hiệu lực",
+        TrangThai: "Đang kích hoạt",
         ChiTietBaoHanh: []
     },
     {
@@ -45,8 +40,7 @@ const DS_BaoHanh_MacDinh = [
         NgayKichHoat: "2023-01-20T10:00:00",
         NgayHetHan: "2024-01-20T10:00:00",
         TrangThai: "Hết hạn",
-        ChiTietBaoHanh: [
-            {
+        ChiTietBaoHanh: [{
                 MaCTBH: "CT-4453-1",
                 MaBH: "BH-ZES-4453",
                 MaCTDV: "DV06",
@@ -66,8 +60,7 @@ const DS_BaoHanh_MacDinh = [
     }
 ];
 
-const DS_KhieuNai_MacDinh = [
-    {
+const danh_sach_khieu_nai_mac_dinh = [{
         maKN: "KN001",
         hoTen: "Nguyễn Minh Tuấn",
         sdt: "0912345678",
@@ -108,61 +101,51 @@ const DS_KhieuNai_MacDinh = [
     }
 ];
 
-const DS_DichVu_MacDinh = [
-    { maDV: "DV01", tenDV: "Rửa xe chi tiết (Detailing)" },
-    { maDV: "DV02", tenDV: "Dán phim cách nhiệt 3M Crystalline" },
-    { maDV: "DV03", tenDV: "Vệ sinh nội thất toàn diện" },
-    { maDV: "DV04", tenDV: "Phủ Ceramic Pro 9H" },
-    { maDV: "DV05", tenDV: "Vệ sinh khoang máy hơi nước nóng" },
-    { maDV: "DV06", tenDV: "Độ màn hình Android & Camera 360" }
+const danh_sach_dich_vu_mac_dinh = [
+    { maCTDV: "CTDV01", maDV: "DV01", tenDV: "Rửa xe chi tiết (Detailing)" },
+    { maCTDV: "CTDV02", maDV: "DV02", tenDV: "Dán phim cách nhiệt 3M Crystalline" },
+    { maCTDV: "CTDV03", maDV: "DV03", tenDV: "Vệ sinh nội thất toàn diện" },
+    { maCTDV: "CTDV04", maDV: "DV04", tenDV: "Phủ Ceramic Pro 9H" },
+    { maCTDV: "CTDV05", maDV: "DV05", tenDV: "Vệ sinh khoang máy hơi nước nóng" },
+    { maCTDV: "CTDV06", maDV: "DV06", tenDV: "Độ màn hình Android & Camera 360" }
 ];
 
-const WARRANTY_STATUS_CLASS = {
-    "Đang hiệu lực": "trang_thai_hoan_tat",
+const lop_trang_thai_bao_hanh = {
+    "Đang kích hoạt": "trang_thai_hoan_tat",
     "Hết hạn": "trang_thai_het_han"
 };
 
-const COMPLAINT_STATUS_CLASS = {
-    "Chờ xử lý": "trang_thai_cho",
+const lop_trang_thai_khieu_nai = {
+    "Chờ tiếp nhận": "trang_thai_cho",
     "Đang xử lý": "trang_thai_dang_lam",
     "Đã giải quyết": "trang_thai_hoan_tat"
 };
 
-const PRIORITY_CLASS = {
-    "Cao": "muc_do_cao",
-    "Trung bình": "muc_do_trung_binh",
-    "Thấp": "muc_do_thap"
-};
-
-const NEXT_COMPLAINT_STATUS = {
-    "Chờ xử lý": "Đang xử lý",
+const trang_thai_ke_tiep_khieu_nai = {
+    "Chờ tiếp nhận": "Đang xử lý",
     "Đang xử lý": "Đã giải quyết"
 };
 
-let DS_BaoHanh = [];
-let DS_KhieuNai = [];
-let DS_DichVu = [...DS_DichVu_MacDinh];
-let currentWarrantyStatus = "all";
-let currentComplaintStatus = "all";
-let currentDetailMaBH = "";
+let danh_sach_bao_hanh = [];
+let danh_sach_khieu_nai = [];
+let danh_sach_dich_vu = danh_sach_dich_vu_mac_dinh.slice();
+let trang_thai_bao_hanh_dang_loc = "all";
+let trang_thai_khieu_nai_dang_loc = "all";
+let ma_bao_hanh_dang_xem = "";
 
-// =========================================
-// AUTH, HELPERS & STORAGE
-// =========================================
-/**
- * Kiểm tra trạng thái đăng nhập quản trị; chuyển về DangNhap.html nếu chưa đăng nhập.
- */
+
+
 function kiem_tra_dang_nhap_qt() {
     if (localStorage.getItem("isAdminLoggedIn") !== "true") {
         window.location.href = "DangNhap.html";
     }
 }
 
-/**
- * Chống XSS khi render dữ liệu vào DOM.
- */
-function thoat_ky_tu_html(value) {
-    return String(value ?? "")
+
+
+
+function thoat_ky_tu_html(gia_tri) {
+    return String(gia_tri ? gia_tri : "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
@@ -170,214 +153,344 @@ function thoat_ky_tu_html(value) {
         .replace(/'/g, "&#39;");
 }
 
-/**
- * Chuyển chuỗi ngày ISO sang định dạng dd/mm/yyyy.
- */
-function dinh_dang_ngay_vn(dateStr) {
-    if (!dateStr) return "-";
-    const datePart = String(dateStr).split("T")[0];
-    if (!datePart.includes("-")) return dateStr;
-    const [year, month, day] = datePart.split("-");
-    return `${day}/${month}/${year}`;
+
+
+
+function dinh_dang_ngay_vn(chuoi_ngay) {
+    if (!chuoi_ngay) return "-";
+    const phan_ngay = String(chuoi_ngay).split("T")[0];
+    if (!phan_ngay.includes("-")) return chuoi_ngay;
+    const [nam, thang, ngay] = phan_ngay.split("-");
+    return `${ngay}/${thang}/${nam}`;
 }
 
-/**
- * Chuyển chuỗi ngày ISO sang yyyy-mm-dd để gán cho input[type="date"].
- */
-function chuyen_ngay_iso(dateStr) {
-    if (!dateStr) return "";
-    return String(dateStr).split("T")[0];
+
+
+
+function chuyen_ngay_iso(chuoi_ngay) {
+    if (!chuoi_ngay) return "";
+    return String(chuoi_ngay).split("T")[0];
+}
+
+function tim_ma_ctdv(ma_dich_vu) {
+    for (var i = 0; i < danh_sach_dich_vu.length; i++) {
+        if (danh_sach_dich_vu[i].maDV === ma_dich_vu || danh_sach_dich_vu[i].maCTDV === ma_dich_vu) {
+            return danh_sach_dich_vu[i].maCTDV;
+        }
+    }
+
+    return ma_dich_vu || "";
+}
+
+function tim_ma_hoa_don_bao_hanh(ma_bao_hanh) {
+    for (var i = 0; i < danh_sach_bao_hanh.length; i++) {
+        if (danh_sach_bao_hanh[i].MaBH === ma_bao_hanh) {
+            return danh_sach_bao_hanh[i].MaHD_DV || "";
+        }
+    }
+
+    return "";
+}
+
+
+function chuan_hoa_chi_tiet_bao_hanh(chi_tiet, vi_tri) {
+    var chi_tiet_moi = {};
+
+    for (var ten_thuoc_tinh in chi_tiet) {
+        if (Object.prototype.hasOwnProperty.call(chi_tiet, ten_thuoc_tinh)) {
+            chi_tiet_moi[ten_thuoc_tinh] = chi_tiet[ten_thuoc_tinh];
+        }
+    }
+
+    chi_tiet_moi.MaCTDV = tim_ma_ctdv(chi_tiet.MaCTDV);
+    chi_tiet_moi.LanSuDung = chi_tiet.LanSuDung || vi_tri + 1;
+    return chi_tiet_moi;
+}
+
+function them_lop_mo(ma_id) {
+    var hop_thoai = document.getElementById(ma_id);
+    if (hop_thoai) {
+        hop_thoai.classList.add("dang_mo");
+    }
+}
+
+function bo_lop_mo(ma_id) {
+    var hop_thoai = document.getElementById(ma_id);
+    if (hop_thoai) {
+        hop_thoai.classList.remove("dang_mo");
+    }
+}
+
+function gan_su_kien_theo_id(ma_id, loai_su_kien, ham_xu_ly) {
+    var phan_tu = document.getElementById(ma_id);
+    if (phan_tu) {
+        phan_tu.addEventListener(loai_su_kien, ham_xu_ly);
+    }
 }
 
 function luu_du_lieu_bao_hanh() {
-    localStorage.setItem(STORAGE_WARRANTIES_KEY, JSON.stringify(DS_BaoHanh));
+    var du_lieu_bao_hanh = [];
+    var du_lieu_chi_tiet = [];
+
+    for (var i = 0; i < danh_sach_bao_hanh.length; i++) {
+        var bao_hanh = danh_sach_bao_hanh[i];
+        du_lieu_bao_hanh.push({
+            MaBH: bao_hanh.MaBH,
+            MaHD_DV: bao_hanh.MaHD_DV,
+            LoaiBH: bao_hanh.LoaiBH || null,
+            NgayKichHoat: bao_hanh.NgayKichHoat,
+            NgayHetHan: bao_hanh.NgayHetHan,
+            TrangThai: bao_hanh.TrangThai
+        });
+
+        if (Array.isArray(bao_hanh.ChiTietBaoHanh)) {
+            for (var j = 0; j < bao_hanh.ChiTietBaoHanh.length; j++) {
+                du_lieu_chi_tiet.push(bao_hanh.ChiTietBaoHanh[j]);
+            }
+        }
+    }
+
+    localStorage.setItem(khoa_luu_bao_hanh, JSON.stringify(du_lieu_bao_hanh));
+    localStorage.setItem(khoa_luu_chi_tiet_bao_hanh, JSON.stringify(du_lieu_chi_tiet));
 }
 
 function luu_du_lieu_khieu_nai() {
-    localStorage.setItem(STORAGE_COMPLAINTS_KEY, JSON.stringify(DS_KhieuNai));
+    var du_lieu = [];
+
+    for (var i = 0; i < danh_sach_khieu_nai.length; i++) {
+        var khieu_nai = danh_sach_khieu_nai[i];
+        du_lieu.push({
+            MaKN: khieu_nai.maKN,
+            MaHD_DV: khieu_nai.maHD_DV,
+            NoiDung: khieu_nai.noiDung,
+            NgayGui: khieu_nai.ngayGui,
+            TrangThai: khieu_nai.trangThai,
+            MaNS_XuLy: khieu_nai.maNS_XuLy || null
+        });
+    }
+
+    localStorage.setItem(khoa_luu_khieu_nai, JSON.stringify(du_lieu));
 }
 
-/**
- * Nạp dữ liệu bảo hành từ localStorage hoặc khởi tạo từ ../data/BaoHanh.json.
- */
+
+
+
 function khoi_tao_du_lieu_bao_hanh() {
-    const saved = localStorage.getItem(STORAGE_WARRANTIES_KEY);
-    if (saved !== null) {
+    const du_lieu_da_luu = localStorage.getItem(khoa_luu_bao_hanh);
+    if (du_lieu_da_luu !== null) {
         try {
-            const parsed = JSON.parse(saved);
-            if (Array.isArray(parsed)) {
-                DS_BaoHanh = parsed;
+            const du_lieu_da_doc = JSON.parse(du_lieu_da_luu);
+            if (Array.isArray(du_lieu_da_doc)) {
+                const chi_tiet_da_luu = JSON.parse(localStorage.getItem(khoa_luu_chi_tiet_bao_hanh) || "null");
+                danh_sach_bao_hanh = du_lieu_da_doc.map(bao_hanh => ({
+                    MaBH: bao_hanh.MaBH || "",
+                    MaHD_DV: bao_hanh.MaHD_DV || "",
+                    LoaiBH: bao_hanh.LoaiBH || null,
+                    NgayKichHoat: bao_hanh.NgayKichHoat || "",
+                    NgayHetHan: bao_hanh.NgayHetHan || "",
+                    TrangThai: bao_hanh.TrangThai === "Đang hiệu lực" ? "Đang kích hoạt" : (bao_hanh.TrangThai || "Đang kích hoạt"),
+                    ChiTietBaoHanh: Array.isArray(bao_hanh.ChiTietBaoHanh) ? bao_hanh.ChiTietBaoHanh : []
+                }));
+                if (Array.isArray(chi_tiet_da_luu)) {
+                    danh_sach_bao_hanh.forEach(bao_hanh => {
+                        bao_hanh.ChiTietBaoHanh = chi_tiet_da_luu.filter(chi_tiet => chi_tiet.MaBH === bao_hanh.MaBH);
+                    });
+                }
+                luu_du_lieu_bao_hanh();
                 return Promise.resolve();
             }
-        } catch {
-            // Tiếp tục nạp lại dữ liệu mặc định nếu JSON lỗi
+        } catch (loi) {
+            console.error("Không đọc được dữ liệu bảo hành đã lưu:", loi);
         }
     }
 
     return fetch("../data/BaoHanh.json")
-        .then(res => {
-            if (!res.ok) throw new Error("Không tải được ../data/BaoHanh.json");
-            return res.json();
+        .then(phan_hoi => {
+            if (!phan_hoi.ok) throw new Error("Không tải được ../data/BaoHanh.json");
+            return phan_hoi.json();
         })
-        .then(data => {
-            DS_BaoHanh = Array.isArray(data)
-                ? data.map(item => ({
-                    ...item,
-                    TenKH: item.TenKH || (item.Sdt === "0987654321" ? "Trần Thu Hà" : "Khách hàng AutoGara"),
-                    ChiTietBaoHanh: Array.isArray(item.ChiTietBaoHanh) ? item.ChiTietBaoHanh : []
-                }))
-                : [...DS_BaoHanh_MacDinh];
+        .then(du_lieu => {
+            danh_sach_bao_hanh = Array.isArray(du_lieu) ?
+                du_lieu.map(bao_hanh => ({
+                    MaBH: bao_hanh.MaBH || "",
+                    MaHD_DV: bao_hanh.MaHD_DV || "",
+                    LoaiBH: bao_hanh.LoaiBH || null,
+                    NgayKichHoat: bao_hanh.NgayKichHoat || "",
+                    NgayHetHan: bao_hanh.NgayHetHan || "",
+                    TrangThai: bao_hanh.TrangThai === "Đang hiệu lực" ? "Đang kích hoạt" : (bao_hanh.TrangThai || "Đang kích hoạt"),
+                    ChiTietBaoHanh: (Array.isArray(bao_hanh.ChiTietBaoHanh) ? bao_hanh.ChiTietBaoHanh : []).map(chuan_hoa_chi_tiet_bao_hanh)
+                })) : danh_sach_bao_hanh_mac_dinh.slice();
             luu_du_lieu_bao_hanh();
         })
-        .catch(() => {
-            DS_BaoHanh = [...DS_BaoHanh_MacDinh];
+        .catch(function(loi) {
+            console.error("Không tải được dữ liệu bảo hành, dùng dữ liệu mẫu:", loi);
+            danh_sach_bao_hanh = danh_sach_bao_hanh_mac_dinh.map(bao_hanh => ({
+                MaBH: bao_hanh.MaBH,
+                MaHD_DV: bao_hanh.MaHD_DV,
+                LoaiBH: bao_hanh.LoaiBH,
+                NgayKichHoat: bao_hanh.NgayKichHoat,
+                NgayHetHan: bao_hanh.NgayHetHan,
+                TrangThai: bao_hanh.TrangThai,
+                ChiTietBaoHanh: bao_hanh.ChiTietBaoHanh
+            }));
             luu_du_lieu_bao_hanh();
         });
 }
 
-/**
- * Nạp dữ liệu khiếu nại từ localStorage hoặc khởi tạo dữ liệu mẫu.
- */
+
+
+
 function khoi_tao_du_lieu_khieu_nai() {
-    const saved = localStorage.getItem(STORAGE_COMPLAINTS_KEY);
-    if (saved === null) {
-        DS_KhieuNai = [...DS_KhieuNai_MacDinh];
+    const du_lieu_da_luu = localStorage.getItem(khoa_luu_khieu_nai);
+    if (du_lieu_da_luu === null) {
+        danh_sach_khieu_nai = danh_sach_khieu_nai_mac_dinh.map(khieu_nai => ({
+            maKN: khieu_nai.maKN,
+            maHD_DV: tim_ma_hoa_don_bao_hanh(khieu_nai.maBH),
+            noiDung: khieu_nai.noiDung,
+            ngayGui: khieu_nai.ngayTiepNhan,
+            trangThai: khieu_nai.trangThai === "Chờ xử lý" ? "Chờ tiếp nhận" : khieu_nai.trangThai,
+            maNS_XuLy: ""
+        }));
         luu_du_lieu_khieu_nai();
         return;
     }
 
     try {
-        const parsed = JSON.parse(saved);
-        DS_KhieuNai = Array.isArray(parsed) ? parsed : [...DS_KhieuNai_MacDinh];
-    } catch {
-        DS_KhieuNai = [...DS_KhieuNai_MacDinh];
+        const du_lieu_da_doc = JSON.parse(du_lieu_da_luu);
+        danh_sach_khieu_nai = Array.isArray(du_lieu_da_doc) ? du_lieu_da_doc.map(khieu_nai => ({
+            maKN: khieu_nai.MaKN || khieu_nai.maKN || "",
+            maHD_DV: khieu_nai.MaHD_DV || khieu_nai.maHD_DV ||
+                tim_ma_hoa_don_bao_hanh(khieu_nai.maBH),
+            noiDung: khieu_nai.NoiDung || khieu_nai.noiDung || "",
+            ngayGui: khieu_nai.NgayGui || khieu_nai.ngayGui || khieu_nai.ngayTiepNhan || "",
+            trangThai: khieu_nai.TrangThai || (khieu_nai.trangThai === "Chờ xử lý" ? "Chờ tiếp nhận" : khieu_nai.trangThai) || "Chờ tiếp nhận",
+            maNS_XuLy: khieu_nai.MaNS_XuLy || khieu_nai.maNS_XuLy || ""
+        })) : danh_sach_khieu_nai_mac_dinh.slice();
+    } catch (loi) {
+        console.error("Không đọc được dữ liệu khiếu nại đã lưu:", loi);
+        danh_sach_khieu_nai = danh_sach_khieu_nai_mac_dinh.map(khieu_nai => ({
+            maKN: khieu_nai.maKN,
+            maHD_DV: tim_ma_hoa_don_bao_hanh(khieu_nai.maBH),
+            noiDung: khieu_nai.noiDung,
+            ngayGui: khieu_nai.ngayTiepNhan,
+            trangThai: khieu_nai.trangThai === "Chờ xử lý" ? "Chờ tiếp nhận" : khieu_nai.trangThai,
+            maNS_XuLy: ""
+        }));
         luu_du_lieu_khieu_nai();
     }
 }
 
-/**
- * Tải danh sách dịch vụ từ ../data/dichvu.json cho form ghi nhận lượt bảo hành.
- */
+
+
+
 function tai_danh_muc_dich_vu() {
     return fetch("../data/dichvu.json")
-        .then(res => {
-            if (!res.ok) throw new Error("Không tải được ../data/dichvu.json");
-            return res.json();
+        .then(phan_hoi => {
+            if (!phan_hoi.ok) throw new Error("Không tải được ../data/dichvu.json");
+            return phan_hoi.json();
         })
-        .then(data => {
-            if (Array.isArray(data) && data.length > 0) {
-                DS_DichVu = data.map(item => ({
-                    maDV: item.maDV || "",
-                    tenDV: item.tenDV || ""
-                })).filter(item => item.maDV);
+        .then(du_lieu => {
+            if (Array.isArray(du_lieu) && du_lieu.length > 0) {
+                danh_sach_dich_vu = du_lieu.map(dich_vu => ({
+                    maCTDV: dich_vu.maCTDV || "",
+                    maDV: dich_vu.maDV || "",
+                    tenDV: dich_vu.tenDV || ""
+                })).filter(dich_vu => dich_vu.maCTDV);
             }
         })
-        .catch(() => {
-            DS_DichVu = [...DS_DichVu_MacDinh];
+        .catch(function(loi) {
+            console.error("Không tải được danh mục dịch vụ, dùng danh mục mẫu:", loi);
+            danh_sach_dich_vu = danh_sach_dich_vu_mac_dinh.slice();
         });
 }
 
 function tao_ma_khieu_nai_moi() {
-    let maxNum = 0;
-    DS_KhieuNai.forEach(item => {
-        const num = parseInt(String(item.maKN || "").replace(/\D/g, ""), 10);
-        if (!Number.isNaN(num) && num > maxNum) maxNum = num;
+    let so_lon_nhat = 0;
+    danh_sach_khieu_nai.forEach(khieu_nai => {
+        const so_hien_tai = parseInt(String(khieu_nai.maKN || "").replace(/\D/g, ""), 10);
+        if (!Number.isNaN(so_hien_tai) && so_hien_tai > so_lon_nhat) so_lon_nhat = so_hien_tai;
     });
-    return `KN${String(maxNum + 1).padStart(3, "0")}`;
+    return `KN${String(so_lon_nhat + 1).padStart(3, "0")}`;
 }
 
-function lay_ten_dich_vu_theo_ma(maDV) {
-    const found = DS_DichVu.find(s => s.maDV === maDV);
-    return found ? `${found.maDV} - ${found.tenDV}` : (maDV || "-");
+function lay_ten_dich_vu_theo_ma(ma_ctdv) {
+    const dich_vu = danh_sach_dich_vu.find(muc => muc.maCTDV === ma_ctdv);
+    return dich_vu ? `${dich_vu.maCTDV} - ${dich_vu.tenDV}` : (ma_ctdv || "-");
 }
 
-// =========================================
-// RENDER, MODALS & ACTIONS
-// =========================================
+
+
+
 function cap_nhat_chi_so() {
-    const activeWarranties = DS_BaoHanh.filter(w => w.TrangThai === "Đang hiệu lực").length;
-    const totalWarrantyUses = DS_BaoHanh.reduce(
-        (sum, w) => sum + (Array.isArray(w.ChiTietBaoHanh) ? w.ChiTietBaoHanh.length : 0),
+    const so_bao_hanh_con_han = danh_sach_bao_hanh.filter(bao_hanh => bao_hanh.TrangThai === "Đang kích hoạt").length;
+    const so_luot_bao_hanh = danh_sach_bao_hanh.reduce(
+        (tong, bao_hanh) => tong + (Array.isArray(bao_hanh.ChiTietBaoHanh) ? bao_hanh.ChiTietBaoHanh.length : 0),
         0
     );
-    const pendingComplaints = DS_KhieuNai.filter(
-        c => c.trangThai === "Chờ xử lý" || c.trangThai === "Đang xử lý"
+    const so_khieu_nai_can_xu_ly = danh_sach_khieu_nai.filter(
+        khieu_nai => khieu_nai.trangThai === "Chờ tiếp nhận" || khieu_nai.trangThai === "Đang xử lý"
     ).length;
-    const resolvedComplaints = DS_KhieuNai.filter(c => c.trangThai === "Đã giải quyết").length;
+    const so_khieu_nai_da_giai_quyet = danh_sach_khieu_nai.filter(khieu_nai => khieu_nai.trangThai === "Đã giải quyết").length;
 
-    document.getElementById("chi_so_bao_hanh_hieu_luc").textContent = String(activeWarranties);
-    document.getElementById("chi_so_luot_bao_hanh").textContent = String(totalWarrantyUses);
-    document.getElementById("chi_so_khieu_nai_cho_xu_ly").textContent = String(pendingComplaints);
-    document.getElementById("chi_so_khieu_nai_da_xu_ly").textContent = String(resolvedComplaints);
+    document.getElementById("chi_so_bao_hanh_hieu_luc").textContent = String(so_bao_hanh_con_han);
+    document.getElementById("chi_so_luot_bao_hanh").textContent = String(so_luot_bao_hanh);
+    document.getElementById("chi_so_khieu_nai_cho_xu_ly").textContent = String(so_khieu_nai_can_xu_ly);
+    document.getElementById("chi_so_khieu_nai_da_xu_ly").textContent = String(so_khieu_nai_da_giai_quyet);
 }
 
-/**
- * Render bảng phiếu bảo hành và bảng khiếu nại theo bộ lọc + từ khóa trên topbar.
- */
+
+
+
 function hien_thi_tat_ca_bang() {
-    const keyword = (document.getElementById("o_tim_kiem_tong_quan")?.value || "").trim().toLowerCase();
-    hien_thi_bang_bao_hanh(keyword);
-    hien_thi_bang_khieu_nai(keyword);
+    const o_tim_kiem = document.getElementById("o_tim_kiem_tong_quan");
+    const tu_khoa = o_tim_kiem ? o_tim_kiem.value.trim().toLowerCase() : "";
+    hien_thi_bang_bao_hanh(tu_khoa);
+    hien_thi_bang_khieu_nai(tu_khoa);
     cap_nhat_chi_so();
 }
 
-function hien_thi_bang_bao_hanh(keyword) {
-    const tbody = document.getElementById("than_bang_bao_hanh");
-    if (!tbody) return;
+function hien_thi_bang_bao_hanh(tu_khoa) {
+    const than_bang = document.getElementById("than_bang_bao_hanh");
+    if (!than_bang) return;
 
-    const filtered = DS_BaoHanh.filter(w => {
-        const matchStatus = currentWarrantyStatus === "all" || w.TrangThai === currentWarrantyStatus;
-        const matchKeyword =
-            !keyword ||
-            (w.MaBH || "").toLowerCase().includes(keyword) ||
-            (w.MaHD_DV || "").toLowerCase().includes(keyword) ||
-            (w.TenKH || "").toLowerCase().includes(keyword) ||
-            (w.Sdt || "").toLowerCase().includes(keyword) ||
-            (w.LoaiBH || "").toLowerCase().includes(keyword);
-        return matchStatus && matchKeyword;
+    const danh_sach_da_loc = danh_sach_bao_hanh.filter(bao_hanh => {
+        const dung_trang_thai = trang_thai_bao_hanh_dang_loc === "all" || bao_hanh.TrangThai === trang_thai_bao_hanh_dang_loc;
+        const dung_tu_khoa = !tu_khoa ||
+            (bao_hanh.MaBH || "").toLowerCase().includes(tu_khoa) ||
+            (bao_hanh.MaHD_DV || "").toLowerCase().includes(tu_khoa) ||
+            (bao_hanh.LoaiBH || "").toLowerCase().includes(tu_khoa);
+        return dung_trang_thai && dung_tu_khoa;
     });
 
-    if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:24px;color:#666;">Không có phiếu bảo hành phù hợp.</td></tr>`;
+    if (danh_sach_da_loc.length === 0) {
+        than_bang.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:24px;color:#666;">Không có phiếu bảo hành phù hợp.</td></tr>`;
         return;
     }
 
-    tbody.innerHTML = filtered
-        .map(w => {
-            const historyCount = Array.isArray(w.ChiTietBaoHanh) ? w.ChiTietBaoHanh.length : 0;
-            const statusClass = WARRANTY_STATUS_CLASS[w.TrangThai] || "trang_thai_het_han";
+    than_bang.innerHTML = danh_sach_da_loc
+        .map(bao_hanh => {
+            const lop_trang_thai = lop_trang_thai_bao_hanh[bao_hanh.TrangThai] || "trang_thai_het_han";
 
             return `
                 <tr>
-                    <td><strong>${thoat_ky_tu_html(w.MaBH)}</strong></td>
-                    <td>
-                        <div class="o_xep_chong">
-                            <strong>${thoat_ky_tu_html(w.TenKH || "Khách hàng")}</strong>
-                            <span class="thong_tin_phu">${thoat_ky_tu_html(w.Sdt)}</span>
-                        </div>
-                    </td>
-                    <td><strong>${thoat_ky_tu_html(w.MaHD_DV)}</strong></td>
-                    <td>${thoat_ky_tu_html(w.LoaiBH)}</td>
-                    <td>
-                        <div class="o_xep_chong">
-                            <span>${thoat_ky_tu_html(dinh_dang_ngay_vn(w.NgayKichHoat))}</span>
-                            <span class="thong_tin_phu">đến ${thoat_ky_tu_html(dinh_dang_ngay_vn(w.NgayHetHan))}</span>
-                        </div>
-                    </td>
-                    <td><span class="the_so_lan_dung">${historyCount} lần</span></td>
-                    <td><span class="nhan_trang_thai ${statusClass}">${thoat_ky_tu_html(w.TrangThai)}</span></td>
+                    <td><strong>${thoat_ky_tu_html(bao_hanh.MaBH)}</strong></td>
+                    <td><strong>${thoat_ky_tu_html(bao_hanh.MaHD_DV)}</strong></td>
+                    <td>${thoat_ky_tu_html(bao_hanh.LoaiBH)}</td>
+                    <td>${thoat_ky_tu_html(dinh_dang_ngay_vn(bao_hanh.NgayKichHoat))}</td>
+                    <td>${thoat_ky_tu_html(dinh_dang_ngay_vn(bao_hanh.NgayHetHan))}</td>
+                    <td><span class="nhan_trang_thai ${lop_trang_thai}">${thoat_ky_tu_html(bao_hanh.TrangThai)}</span></td>
                     <td>
                         <div class="hanh_dong_hang">
-                            <button type="button" class="nut_bieu_tuong_tron" title="Xem chi tiết & lịch sử bảo hành" onclick="xem_chi_tiet_bao_hanh('${thoat_ky_tu_html(w.MaBH)}')">
+                            <button type="button" class="nut_bieu_tuong_tron" title="Xem chi tiết & lịch sử bảo hành" onclick="xem_chi_tiet_bao_hanh('${thoat_ky_tu_html(bao_hanh.MaBH)}')">
                                 <i class="fas fa-eye"></i>
                             </button>
-                            <button type="button" class="nut_bieu_tuong_tron chuyen_buoc" title="Ghi nhận lượt bảo hành" onclick="mo_hop_thoai_nhat_ky_bao_hanh('${thoat_ky_tu_html(w.MaBH)}')">
+                            <button type="button" class="nut_bieu_tuong_tron chuyen_buoc" title="Ghi nhận lượt bảo hành" onclick="mo_hop_thoai_nhat_ky_bao_hanh('${thoat_ky_tu_html(bao_hanh.MaBH)}')">
                                 <i class="fas fa-wrench"></i>
                             </button>
-                            <button type="button" class="nut_bieu_tuong_tron" title="Sửa phiếu bảo hành" onclick="sua_bao_hanh('${thoat_ky_tu_html(w.MaBH)}')">
+                            <button type="button" class="nut_bieu_tuong_tron" title="Sửa phiếu bảo hành" onclick="sua_bao_hanh('${thoat_ky_tu_html(bao_hanh.MaBH)}')">
                                 <i class="fas fa-pen"></i>
                             </button>
-                            <button type="button" class="nut_bieu_tuong_tron xoa_muc" title="Xóa phiếu" onclick="xoa_bao_hanh('${thoat_ky_tu_html(w.MaBH)}')">
+                            <button type="button" class="nut_bieu_tuong_tron xoa_muc" title="Xóa phiếu" onclick="xoa_bao_hanh('${thoat_ky_tu_html(bao_hanh.MaBH)}')">
                                 <i class="fas fa-trash"></i>
                             </button>
                         </div>
@@ -388,73 +501,53 @@ function hien_thi_bang_bao_hanh(keyword) {
         .join("");
 }
 
-function hien_thi_bang_khieu_nai(keyword) {
-    const tbody = document.getElementById("than_bang_khieu_nai");
-    if (!tbody) return;
+function hien_thi_bang_khieu_nai(tu_khoa) {
+    const than_bang = document.getElementById("than_bang_khieu_nai");
+    if (!than_bang) return;
 
-    const filtered = DS_KhieuNai.filter(c => {
-        const matchStatus = currentComplaintStatus === "all" || c.trangThai === currentComplaintStatus;
-        const matchKeyword =
-            !keyword ||
-            (c.maKN || "").toLowerCase().includes(keyword) ||
-            (c.hoTen || "").toLowerCase().includes(keyword) ||
-            (c.sdt || "").toLowerCase().includes(keyword) ||
-            (c.maBH || "").toLowerCase().includes(keyword) ||
-            (c.bienSo || "").toLowerCase().includes(keyword) ||
-            (c.tieuDe || "").toLowerCase().includes(keyword);
-        return matchStatus && matchKeyword;
+    const danh_sach_da_loc = danh_sach_khieu_nai.filter(khieu_nai => {
+        const dung_trang_thai = trang_thai_khieu_nai_dang_loc === "all" || khieu_nai.trangThai === trang_thai_khieu_nai_dang_loc;
+        const dung_tu_khoa = !tu_khoa ||
+            (khieu_nai.maKN || "").toLowerCase().includes(tu_khoa) ||
+            (khieu_nai.maHD_DV || "").toLowerCase().includes(tu_khoa) ||
+            (khieu_nai.noiDung || "").toLowerCase().includes(tu_khoa) ||
+            (khieu_nai.maNS_XuLy || "").toLowerCase().includes(tu_khoa);
+        return dung_trang_thai && dung_tu_khoa;
     });
 
-    if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:24px;color:#666;">Không có khiếu nại phù hợp.</td></tr>`;
+    if (danh_sach_da_loc.length === 0) {
+        than_bang.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:24px;color:#666;">Không có khiếu nại phù hợp.</td></tr>`;
         return;
     }
 
-    tbody.innerHTML = filtered
-        .map(c => {
-            const statusClass = COMPLAINT_STATUS_CLASS[c.trangThai] || "trang_thai_cho";
-            const priorityClass = PRIORITY_CLASS[c.mucDo] || "muc_do_trung_binh";
-            const nextStatus = NEXT_COMPLAINT_STATUS[c.trangThai];
-            const advanceBtn = nextStatus
-                ? `<button type="button" class="nut_bieu_tuong_tron chuyen_buoc" title="Chuyển sang: ${thoat_ky_tu_html(nextStatus)}" onclick="chuyen_buoc_khieu_nai('${thoat_ky_tu_html(c.maKN)}')">
+    than_bang.innerHTML = danh_sach_da_loc
+        .map(khieu_nai => {
+            const lop_trang_thai = lop_trang_thai_khieu_nai[khieu_nai.trangThai] || "trang_thai_cho";
+            const trang_thai_ke_tiep = trang_thai_ke_tiep_khieu_nai[khieu_nai.trangThai];
+            const nut_chuyen_trang_thai = trang_thai_ke_tiep ?
+                `<button type="button" class="nut_bieu_tuong_tron chuyen_buoc" title="Chuyển sang: ${thoat_ky_tu_html(trang_thai_ke_tiep)}" onclick="chuyen_buoc_khieu_nai('${thoat_ky_tu_html(khieu_nai.maKN)}')">
                         <i class="fas fa-arrow-right"></i>
-                   </button>`
-                : "";
+                   </button>` :
+                "";
 
             return `
                 <tr>
-                    <td><strong>${thoat_ky_tu_html(c.maKN)}</strong></td>
-                    <td>
-                        <div class="o_xep_chong">
-                            <strong>${thoat_ky_tu_html(c.hoTen)}</strong>
-                            <span class="thong_tin_phu">${thoat_ky_tu_html(c.sdt)}</span>
-                        </div>
-                    </td>
-                    <td>
-                        <div class="o_xep_chong">
-                            <strong>${thoat_ky_tu_html(c.maBH || "Không gắn BH")}</strong>
-                            <span class="thong_tin_phu">${thoat_ky_tu_html(c.bienSo || "-")}</span>
-                        </div>
-                    </td>
-                    <td>
-                        <div class="o_xep_chong">
-                            <strong>${thoat_ky_tu_html(c.tieuDe)}</strong>
-                            <span class="thong_tin_phu tom_tat_khieu_nai">${thoat_ky_tu_html(c.noiDung)}</span>
-                        </div>
-                    </td>
-                    <td><span class="nhan_muc_do ${priorityClass}">${thoat_ky_tu_html(c.mucDo)}</span></td>
-                    <td>${thoat_ky_tu_html(dinh_dang_ngay_vn(c.ngayTiepNhan))}</td>
-                    <td><span class="nhan_trang_thai ${statusClass}">${thoat_ky_tu_html(c.trangThai)}</span></td>
+                    <td><strong>${thoat_ky_tu_html(khieu_nai.maKN)}</strong></td>
+                    <td><strong>${thoat_ky_tu_html(khieu_nai.maHD_DV || "-")}</strong></td>
+                    <td>${thoat_ky_tu_html(khieu_nai.noiDung)}</td>
+                    <td>${thoat_ky_tu_html(dinh_dang_ngay_vn(khieu_nai.ngayGui))}</td>
+                    <td><span class="nhan_trang_thai ${lop_trang_thai}">${thoat_ky_tu_html(khieu_nai.trangThai)}</span></td>
+                    <td>${thoat_ky_tu_html(khieu_nai.maNS_XuLy || "-")}</td>
                     <td>
                         <div class="hanh_dong_hang">
-                            <button type="button" class="nut_bieu_tuong_tron" title="Xem & phản hồi" onclick="xem_chi_tiet_khieu_nai('${thoat_ky_tu_html(c.maKN)}')">
+                            <button type="button" class="nut_bieu_tuong_tron" title="Xem & phản hồi" onclick="xem_chi_tiet_khieu_nai('${thoat_ky_tu_html(khieu_nai.maKN)}')">
                                 <i class="fas fa-eye"></i>
                             </button>
-                            ${advanceBtn}
-                            <button type="button" class="nut_bieu_tuong_tron" title="Sửa khiếu nại" onclick="sua_khieu_nai('${thoat_ky_tu_html(c.maKN)}')">
+                            ${nut_chuyen_trang_thai}
+                            <button type="button" class="nut_bieu_tuong_tron" title="Sửa khiếu nại" onclick="sua_khieu_nai('${thoat_ky_tu_html(khieu_nai.maKN)}')">
                                 <i class="fas fa-pen"></i>
                             </button>
-                            <button type="button" class="nut_bieu_tuong_tron xoa_muc" title="Xóa khiếu nại" onclick="xoa_khieu_nai('${thoat_ky_tu_html(c.maKN)}')">
+                            <button type="button" class="nut_bieu_tuong_tron xoa_muc" title="Xóa khiếu nại" onclick="xoa_khieu_nai('${thoat_ky_tu_html(khieu_nai.maKN)}')">
                                 <i class="fas fa-trash"></i>
                             </button>
                         </div>
@@ -465,68 +558,66 @@ function hien_thi_bang_khieu_nai(keyword) {
         .join("");
 }
 
-/* =========================================
-   MODALS BẢO HÀNH
-========================================= */
-function mo_hop_thoai_bao_hanh(warranty = null) {
-    const todayIso = new Date().toISOString().split("T")[0];
-    document.getElementById("tieu_de_hop_thoai_bao_hanh").textContent = warranty
-        ? `Cập nhật phiếu ${warranty.MaBH}`
-        : "Cấp phiếu bảo hành mới";
-    document.getElementById("dang_sua_ma_bh").value = warranty ? warranty.MaBH : "";
-    const maInput = document.getElementById("bh_ma_bh");
-    maInput.value = warranty ? warranty.MaBH : `BH-${Math.floor(1000 + Math.random() * 9000)}`;
-    maInput.readOnly = Boolean(warranty);
 
-    document.getElementById("bh_ma_hoa_don").value = warranty ? warranty.MaHD_DV : "";
-    document.getElementById("bh_ten_khach_hang").value = warranty ? warranty.TenKH || "" : "";
-    document.getElementById("bh_so_dien_thoai").value = warranty ? warranty.Sdt : "";
-    document.getElementById("bh_loai_bao_hanh").value = warranty ? warranty.LoaiBH : "";
-    document.getElementById("bh_ngay_kich_hoat").value = warranty ? chuyen_ngay_iso(warranty.NgayKichHoat) : todayIso;
-    document.getElementById("bh_ngay_het_han").value = warranty ? chuyen_ngay_iso(warranty.NgayHetHan) : "";
-    document.getElementById("bh_trang_thai").value = warranty ? warranty.TrangThai : "Đang hiệu lực";
 
-    document.getElementById("hop_thoai_bao_hanh")?.classList.add("dang_mo");
+
+function mo_hop_thoai_bao_hanh(bao_hanh = null) {
+    const ngay_hom_nay = new Date().toISOString().split("T")[0];
+    document.getElementById("tieu_de_hop_thoai_bao_hanh").textContent = bao_hanh ?
+        `Cập nhật phiếu ${bao_hanh.MaBH}` :
+        "Cấp phiếu bảo hành mới";
+    document.getElementById("dang_sua_ma_bh").value = bao_hanh ? bao_hanh.MaBH : "";
+    const o_nhap_ma_bao_hanh = document.getElementById("bh_ma_bh");
+    o_nhap_ma_bao_hanh.value = bao_hanh ? bao_hanh.MaBH : `BH-${Math.floor(1000 + Math.random() * 9000)}`;
+    o_nhap_ma_bao_hanh.readOnly = Boolean(bao_hanh);
+
+    document.getElementById("bh_ma_hoa_don").value = bao_hanh ? bao_hanh.MaHD_DV : "";
+    document.getElementById("bh_loai_bao_hanh").value = bao_hanh ? bao_hanh.LoaiBH : "";
+    document.getElementById("bh_ngay_kich_hoat").value = bao_hanh ? chuyen_ngay_iso(bao_hanh.NgayKichHoat) : ngay_hom_nay;
+    document.getElementById("bh_ngay_het_han").value = bao_hanh ? chuyen_ngay_iso(bao_hanh.NgayHetHan) : "";
+    document.getElementById("bh_trang_thai").value = bao_hanh ? bao_hanh.TrangThai : "Đang kích hoạt";
+
+    them_lop_mo("hop_thoai_bao_hanh");
 }
 
 function dong_hop_thoai_bao_hanh() {
-    document.getElementById("hop_thoai_bao_hanh")?.classList.remove("dang_mo");
+    bo_lop_mo("hop_thoai_bao_hanh");
 }
 
-window.mo_hop_thoai_nhat_ky_bao_hanh = function (maBH) {
-    const warranty = DS_BaoHanh.find(w => w.MaBH === maBH);
-    if (!warranty) return;
+window.mo_hop_thoai_nhat_ky_bao_hanh = function(ma_bh) {
+    const bao_hanh = danh_sach_bao_hanh.find(muc => muc.MaBH === ma_bh);
+    if (!bao_hanh) return;
 
-    const todayIso = new Date().toISOString().split("T")[0];
-    document.getElementById("nhat_ky_ma_bh_muc_tieu").value = warranty.MaBH;
-    document.getElementById("nhat_ky_ma_bh_hien_thi").value = `${warranty.MaBH} (${warranty.Sdt})`;
-    document.getElementById("nhat_ky_ngay_su_dung").value = todayIso;
+    const ngay_hom_nay = new Date().toISOString().split("T")[0];
+    document.getElementById("nhat_ky_ma_bh_muc_tieu").value = bao_hanh.MaBH;
+    document.getElementById("nhat_ky_ma_bh_hien_thi").value = bao_hanh.MaBH;
+    document.getElementById("nhat_ky_ngay_su_dung").value = ngay_hom_nay;
     document.getElementById("nhat_ky_chi_tiet_loi").value = "";
 
-    const select = document.getElementById("nhat_ky_ma_dich_vu");
-    if (select) {
-        select.innerHTML = DS_DichVu
-            .map(s => `<option value="${thoat_ky_tu_html(s.maDV)}">${thoat_ky_tu_html(s.maDV)} - ${thoat_ky_tu_html(s.tenDV)}</option>`)
+    const o_chon_dich_vu = document.getElementById("nhat_ky_ma_dich_vu");
+    if (o_chon_dich_vu) {
+        o_chon_dich_vu.innerHTML = danh_sach_dich_vu
+            .map(dich_vu => `<option value="${thoat_ky_tu_html(dich_vu.maCTDV)}">${thoat_ky_tu_html(dich_vu.maCTDV)} - ${thoat_ky_tu_html(dich_vu.tenDV)}</option>`)
             .join("");
     }
 
-    document.getElementById("hop_thoai_nhat_ky_bao_hanh")?.classList.add("dang_mo");
+    them_lop_mo("hop_thoai_nhat_ky_bao_hanh");
 };
 
 function dong_hop_thoai_nhat_ky_bao_hanh() {
-    document.getElementById("hop_thoai_nhat_ky_bao_hanh")?.classList.remove("dang_mo");
+    bo_lop_mo("hop_thoai_nhat_ky_bao_hanh");
 }
 
-window.xem_chi_tiet_bao_hanh = function (maBH) {
-    const w = DS_BaoHanh.find(item => item.MaBH === maBH);
-    if (!w) return;
+window.xem_chi_tiet_bao_hanh = function(ma_bh) {
+        const bao_hanh = danh_sach_bao_hanh.find(muc => muc.MaBH === ma_bh);
+        if (!bao_hanh) return;
 
-    currentDetailMaBH = w.MaBH;
-    const statusClass = WARRANTY_STATUS_CLASS[w.TrangThai] || "trang_thai_het_han";
-    const historyList = Array.isArray(w.ChiTietBaoHanh) ? w.ChiTietBaoHanh : [];
+        ma_bao_hanh_dang_xem = bao_hanh.MaBH;
+        const lop_trang_thai = lop_trang_thai_bao_hanh[bao_hanh.TrangThai] || "trang_thai_het_han";
+        const danh_sach_lich_su = Array.isArray(bao_hanh.ChiTietBaoHanh) ? bao_hanh.ChiTietBaoHanh : [];
 
-    const historyHtml = historyList.length > 0
-        ? `
+        const noi_dung_lich_su = danh_sach_lich_su.length > 0 ?
+            `
             <div class="khung_bang_cuon">
                 <table class="bang_qt">
                     <thead>
@@ -539,7 +630,7 @@ window.xem_chi_tiet_bao_hanh = function (maBH) {
                         </tr>
                     </thead>
                     <tbody>
-                        ${historyList.map(ct => `
+                        ${danh_sach_lich_su.map(ct => `
                             <tr>
                                 <td><strong>Lần ${thoat_ky_tu_html(ct.LanSuDung)}</strong></td>
                                 <td>${thoat_ky_tu_html(ct.MaCTBH)}</td>
@@ -554,131 +645,110 @@ window.xem_chi_tiet_bao_hanh = function (maBH) {
         `
         : `<p style="color:#666;font-style:italic;padding:12px 16px;background:#fafafa;border-radius:16px;">Chưa phát sinh lượt bảo hành nào cho phiếu này.</p>`;
 
-    document.getElementById("tieu_de_chi_tiet_bao_hanh").textContent = `Chi tiết bảo hành ${w.MaBH}`;
+    document.getElementById("tieu_de_chi_tiet_bao_hanh").textContent = `Chi tiết bảo hành ${bao_hanh.MaBH}`;
     document.getElementById("noi_dung_chi_tiet_bao_hanh").innerHTML = `
         <div class="luoi_chi_tiet">
             <div class="muc_chi_tiet">
-                <span class="nhan_chi_tiet">Khách hàng &amp; SĐT</span>
-                <span class="gia_tri_chi_tiet">${thoat_ky_tu_html(w.TenKH || "Khách hàng")} - ${thoat_ky_tu_html(w.Sdt)}</span>
-            </div>
-            <div class="muc_chi_tiet">
                 <span class="nhan_chi_tiet">Mã hóa đơn gốc</span>
-                <span class="gia_tri_chi_tiet">${thoat_ky_tu_html(w.MaHD_DV)}</span>
+                <span class="gia_tri_chi_tiet">${thoat_ky_tu_html(bao_hanh.MaHD_DV)}</span>
             </div>
             <div class="muc_chi_tiet">
                 <span class="nhan_chi_tiet">Gói bảo hành</span>
-                <span class="gia_tri_chi_tiet">${thoat_ky_tu_html(w.LoaiBH)}</span>
+                <span class="gia_tri_chi_tiet">${thoat_ky_tu_html(bao_hanh.LoaiBH)}</span>
             </div>
             <div class="muc_chi_tiet">
                 <span class="nhan_chi_tiet">Thời hạn &amp; Trạng thái</span>
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                    <span class="gia_tri_chi_tiet">${thoat_ky_tu_html(dinh_dang_ngay_vn(w.NgayKichHoat))} - ${thoat_ky_tu_html(dinh_dang_ngay_vn(w.NgayHetHan))}</span>
-                    <span class="nhan_trang_thai ${statusClass}">${thoat_ky_tu_html(w.TrangThai)}</span>
+                    <span class="gia_tri_chi_tiet">${thoat_ky_tu_html(dinh_dang_ngay_vn(bao_hanh.NgayKichHoat))} - ${thoat_ky_tu_html(dinh_dang_ngay_vn(bao_hanh.NgayHetHan))}</span>
+                    <span class="nhan_trang_thai ${lop_trang_thai}">${thoat_ky_tu_html(bao_hanh.TrangThai)}</span>
                 </div>
             </div>
         </div>
         <div class="hop_lich_su">
-            <h4>Lịch sử chăm sóc &amp; xử lý bảo hành (${historyList.length} lần)</h4>
-            ${historyHtml}
+            <h4>Lịch sử chăm sóc &amp; xử lý bảo hành (${danh_sach_lich_su.length} lần)</h4>
+            ${noi_dung_lich_su}
         </div>
     `;
 
-    document.getElementById("hop_thoai_chi_tiet_bao_hanh")?.classList.add("dang_mo");
+    them_lop_mo("hop_thoai_chi_tiet_bao_hanh");
 };
 
 function dong_hop_thoai_chi_tiet_bao_hanh() {
-    document.getElementById("hop_thoai_chi_tiet_bao_hanh")?.classList.remove("dang_mo");
+    bo_lop_mo("hop_thoai_chi_tiet_bao_hanh");
 }
 
-window.sua_bao_hanh = function (maBH) {
-    const found = DS_BaoHanh.find(w => w.MaBH === maBH);
-    if (found) mo_hop_thoai_bao_hanh(found);
+window.sua_bao_hanh = function (ma_bh) {
+    const bao_hanh = danh_sach_bao_hanh.find(muc => muc.MaBH === ma_bh);
+    if (bao_hanh) mo_hop_thoai_bao_hanh(bao_hanh);
 };
 
-window.xoa_bao_hanh = function (maBH) {
-    if (!confirm(`Xóa phiếu bảo hành ${maBH}?`)) return;
-    DS_BaoHanh = DS_BaoHanh.filter(w => w.MaBH !== maBH);
+window.xoa_bao_hanh = function (ma_bh) {
+    if (!confirm(`Xóa phiếu bảo hành ${ma_bh}?`)) return;
+    danh_sach_bao_hanh = danh_sach_bao_hanh.filter(muc => muc.MaBH !== ma_bh);
     luu_du_lieu_bao_hanh();
     hien_thi_tat_ca_bang();
 };
 
-/* =========================================
-   MODALS KHIẾU NẠI
-========================================= */
-function mo_hop_thoai_khieu_nai(complaint = null) {
-    document.getElementById("tieu_de_hop_thoai_khieu_nai").textContent = complaint
-        ? `Cập nhật khiếu nại ${complaint.maKN}`
-        : "Tiếp nhận khiếu nại mới";
-    document.getElementById("dang_sua_ma_kn").value = complaint ? complaint.maKN : "";
-    document.getElementById("kn_ho_ten").value = complaint ? complaint.hoTen : "";
-    document.getElementById("kn_so_dien_thoai").value = complaint ? complaint.sdt : "";
-    document.getElementById("kn_ma_bao_hanh").value = complaint ? complaint.maBH || "" : "";
-    document.getElementById("kn_bien_so_xe").value = complaint ? complaint.bienSo || "" : "";
-    document.getElementById("kn_tieu_de").value = complaint ? complaint.tieuDe : "";
-    document.getElementById("kn_muc_do").value = complaint ? complaint.mucDo : "Trung bình";
-    document.getElementById("kn_trang_thai").value = complaint ? complaint.trangThai : "Chờ xử lý";
-    document.getElementById("kn_noi_dung").value = complaint ? complaint.noiDung : "";
-    document.getElementById("kn_huong_xu_ly").value = complaint ? complaint.huongXuLy || "" : "";
 
-    document.getElementById("hop_thoai_khieu_nai")?.classList.add("dang_mo");
+
+
+function mo_hop_thoai_khieu_nai(khieu_nai = null) {
+    document.getElementById("tieu_de_hop_thoai_khieu_nai").textContent = khieu_nai
+        ? `Cập nhật khiếu nại ${khieu_nai.maKN}`
+        : "Tiếp nhận khiếu nại mới";
+    document.getElementById("dang_sua_ma_kn").value = khieu_nai ? khieu_nai.maKN : "";
+    document.getElementById("kn_ma_hoa_don").value = khieu_nai ? khieu_nai.maHD_DV || "" : "";
+    document.getElementById("kn_trang_thai").value = khieu_nai ? khieu_nai.trangThai : "Chờ tiếp nhận";
+    document.getElementById("kn_noi_dung").value = khieu_nai ? khieu_nai.noiDung : "";
+    document.getElementById("kn_ma_ns_xu_ly").value = khieu_nai ? khieu_nai.maNS_XuLy || "" : "";
+
+    them_lop_mo("hop_thoai_khieu_nai");
 }
 
 function dong_hop_thoai_khieu_nai() {
-    document.getElementById("hop_thoai_khieu_nai")?.classList.remove("dang_mo");
+    bo_lop_mo("hop_thoai_khieu_nai");
 }
 
 function dong_hop_thoai_chi_tiet_khieu_nai() {
-    document.getElementById("hop_thoai_chi_tiet_khieu_nai")?.classList.remove("dang_mo");
+    bo_lop_mo("hop_thoai_chi_tiet_khieu_nai");
 }
 
-window.xem_chi_tiet_khieu_nai = function (maKN) {
-    const item = DS_KhieuNai.find(c => c.maKN === maKN);
-    if (!item) return;
+window.xem_chi_tiet_khieu_nai = function (ma_kn) {
+    const khieu_nai = danh_sach_khieu_nai.find(muc => muc.maKN === ma_kn);
+    if (!khieu_nai) return;
 
-    const statusClass = COMPLAINT_STATUS_CLASS[item.trangThai] || "trang_thai_cho";
-    const priorityClass = PRIORITY_CLASS[item.mucDo] || "muc_do_trung_binh";
-    const statuses = ["Chờ xử lý", "Đang xử lý", "Đã giải quyết"];
+    const lop_trang_thai = lop_trang_thai_khieu_nai[khieu_nai.trangThai] || "trang_thai_cho";
+    const cac_trang_thai = ["Chờ tiếp nhận", "Đang xử lý", "Đã giải quyết"];
 
-    document.getElementById("tieu_de_chi_tiet_khieu_nai").textContent = `Chi tiết khiếu nại ${item.maKN}`;
+    document.getElementById("tieu_de_chi_tiet_khieu_nai").textContent = `Chi tiết khiếu nại ${khieu_nai.maKN}`;
     document.getElementById("noi_dung_chi_tiet_khieu_nai").innerHTML = `
         <div class="luoi_chi_tiet">
             <div class="muc_chi_tiet">
-                <span class="nhan_chi_tiet">Khách hàng &amp; SĐT</span>
-                <span class="gia_tri_chi_tiet">${thoat_ky_tu_html(item.hoTen)} - ${thoat_ky_tu_html(item.sdt)}</span>
+                <span class="nhan_chi_tiet">Mã hóa đơn dịch vụ</span>
+                <span class="gia_tri_chi_tiet">${thoat_ky_tu_html(khieu_nai.maHD_DV || "-")}</span>
             </div>
             <div class="muc_chi_tiet">
-                <span class="nhan_chi_tiet">Mã BH / Biển số xe</span>
-                <span class="gia_tri_chi_tiet">${thoat_ky_tu_html(item.maBH || "Không gắn BH")} / ${thoat_ky_tu_html(item.bienSo || "-")}</span>
-            </div>
-            <div class="muc_chi_tiet">
-                <span class="nhan_chi_tiet">Mức độ &amp; Ngày tiếp nhận</span>
-                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                    <span class="nhan_muc_do ${priorityClass}">${thoat_ky_tu_html(item.mucDo)}</span>
-                    <span class="gia_tri_chi_tiet">${thoat_ky_tu_html(dinh_dang_ngay_vn(item.ngayTiepNhan))}</span>
-                </div>
+                <span class="nhan_chi_tiet">Ngày gửi</span>
+                <span class="gia_tri_chi_tiet">${thoat_ky_tu_html(dinh_dang_ngay_vn(khieu_nai.ngayGui))}</span>
             </div>
             <div class="muc_chi_tiet">
                 <span class="nhan_chi_tiet">Trạng thái hiện tại</span>
-                <div><span class="nhan_trang_thai ${statusClass}">${thoat_ky_tu_html(item.trangThai)}</span></div>
+                <div><span class="nhan_trang_thai ${lop_trang_thai}">${thoat_ky_tu_html(khieu_nai.trangThai)}</span></div>
             </div>
             <div class="muc_chi_tiet rong_toan_bo">
-                <span class="nhan_chi_tiet">Tiêu đề &amp; Nội dung phản ánh</span>
-                <span class="gia_tri_chi_tiet" style="display:block;margin-bottom:4px;">${thoat_ky_tu_html(item.tieuDe)}</span>
-                <span style="font-size:14px;color:#444;">${thoat_ky_tu_html(item.noiDung)}</span>
+                <span class="nhan_chi_tiet">Nội dung</span>
+                <span class="gia_tri_chi_tiet">${thoat_ky_tu_html(khieu_nai.noiDung)}</span>
             </div>
-            <div class="muc_chi_tiet rong_toan_bo">
-                <span class="nhan_chi_tiet">Phương án xử lý / Phản hồi CSKH</span>
-                <div class="hang_huong_xu_ly">
-                    <input type="text" id="o_nhap_huong_xu_ly_nhanh" value="${thoat_ky_tu_html(item.huongXuLy || "")}" placeholder="Nhập phương án xử lý hoặc kết quả phản hồi...">
-                    <button type="button" class="nut_chinh_qt" onclick="luu_huong_xu_ly_khieu_nai('${thoat_ky_tu_html(item.maKN)}')">Lưu phản hồi</button>
-                </div>
+            <div class="muc_chi_tiet">
+                <span class="nhan_chi_tiet">Nhân sự xử lý</span>
+                <span class="gia_tri_chi_tiet">${thoat_ky_tu_html(khieu_nai.maNS_XuLy || "-")}</span>
             </div>
             <div class="muc_chi_tiet rong_toan_bo">
                 <span class="nhan_chi_tiet">Cập nhật nhanh trạng thái</span>
                 <div class="nut_doi_trang_thai_nhanh">
-                    ${statuses.map(st => `
-                        <button type="button" class="nut_loc ${item.trangThai === st ? "dang_chon" : ""}" onclick="dat_trang_thai_khieu_nai('${thoat_ky_tu_html(item.maKN)}', '${thoat_ky_tu_html(st)}')">
-                            ${thoat_ky_tu_html(st)}
+                    ${cac_trang_thai.map(trang_thai => `
+                        <button type="button" class="nut_loc ${khieu_nai.trangThai === trang_thai ? "dang_chon" : ""}" onclick="dat_trang_thai_khieu_nai('${thoat_ky_tu_html(khieu_nai.maKN)}', '${thoat_ky_tu_html(trang_thai)}')">
+                            ${thoat_ky_tu_html(trang_thai)}
                         </button>
                     `).join("")}
                 </div>
@@ -686,101 +756,329 @@ window.xem_chi_tiet_khieu_nai = function (maKN) {
         </div>
     `;
 
-    document.getElementById("hop_thoai_chi_tiet_khieu_nai")?.classList.add("dang_mo");
+    them_lop_mo("hop_thoai_chi_tiet_khieu_nai");
 };
 
-window.luu_huong_xu_ly_khieu_nai = function (maKN) {
-    const found = DS_KhieuNai.find(c => c.maKN === maKN);
-    if (!found) return;
+window.dat_trang_thai_khieu_nai = function (ma_kn, trang_thai_moi) {
+    const khieu_nai = danh_sach_khieu_nai.find(muc => muc.maKN === ma_kn);
+    if (!khieu_nai) return;
 
-    const input = document.getElementById("o_nhap_huong_xu_ly_nhanh");
-    found.huongXuLy = (input?.value || "").trim();
+    khieu_nai.trangThai = trang_thai_moi;
     luu_du_lieu_khieu_nai();
     hien_thi_tat_ca_bang();
-    window.xem_chi_tiet_khieu_nai(maKN);
+    window.xem_chi_tiet_khieu_nai(ma_kn);
 };
 
-window.dat_trang_thai_khieu_nai = function (maKN, newStatus) {
-    const found = DS_KhieuNai.find(c => c.maKN === maKN);
-    if (!found) return;
+window.chuyen_buoc_khieu_nai = function (ma_kn) {
+    const khieu_nai = danh_sach_khieu_nai.find(muc => muc.maKN === ma_kn);
+    if (!khieu_nai) return;
+    const trang_thai_ke_tiep = trang_thai_ke_tiep_khieu_nai[khieu_nai.trangThai];
+    if (!trang_thai_ke_tiep) return;
 
-    found.trangThai = newStatus;
-    luu_du_lieu_khieu_nai();
-    hien_thi_tat_ca_bang();
-    window.xem_chi_tiet_khieu_nai(maKN);
-};
-
-window.chuyen_buoc_khieu_nai = function (maKN) {
-    const found = DS_KhieuNai.find(c => c.maKN === maKN);
-    if (!found) return;
-    const nextStatus = NEXT_COMPLAINT_STATUS[found.trangThai];
-    if (!nextStatus) return;
-
-    found.trangThai = nextStatus;
+    khieu_nai.trangThai = trang_thai_ke_tiep;
     luu_du_lieu_khieu_nai();
     hien_thi_tat_ca_bang();
 };
 
-window.sua_khieu_nai = function (maKN) {
-    const found = DS_KhieuNai.find(c => c.maKN === maKN);
-    if (found) mo_hop_thoai_khieu_nai(found);
+window.sua_khieu_nai = function (ma_kn) {
+    const khieu_nai = danh_sach_khieu_nai.find(muc => muc.maKN === ma_kn);
+    if (khieu_nai) mo_hop_thoai_khieu_nai(khieu_nai);
 };
 
-window.xoa_khieu_nai = function (maKN) {
-    if (!confirm(`Xóa khiếu nại ${maKN}?`)) return;
-    DS_KhieuNai = DS_KhieuNai.filter(c => c.maKN !== maKN);
+window.xoa_khieu_nai = function (ma_kn) {
+    if (!confirm(`Xóa khiếu nại ${ma_kn}?`)) return;
+    danh_sach_khieu_nai = danh_sach_khieu_nai.filter(muc => muc.maKN !== ma_kn);
     luu_du_lieu_khieu_nai();
     hien_thi_tat_ca_bang();
 };
 
-/* =========================================
-   HEADER QUẢN TRỊ & KHỞI TẠO
-========================================= */
-// =========================================
-// ADMIN LAYOUT (SIDEBAR & TOPBAR)
-// =========================================
+
+function khoi_tao_chi_tiet_bao_hanh() {
+    for (var i = 0; i < danh_sach_bao_hanh.length; i++) {
+        var bao_hanh = danh_sach_bao_hanh[i];
+        if (!Array.isArray(bao_hanh.ChiTietBaoHanh)) {
+            bao_hanh.ChiTietBaoHanh = [];
+        }
+
+        for (var j = 0; j < bao_hanh.ChiTietBaoHanh.length; j++) {
+            var chi_tiet = bao_hanh.ChiTietBaoHanh[j];
+            chi_tiet.MaCTDV = tim_ma_ctdv(chi_tiet.MaCTDV);
+        }
+    }
+
+    khoi_tao_du_lieu_khieu_nai();
+    luu_du_lieu_bao_hanh();
+    hien_thi_tat_ca_bang();
+}
+
+function gan_su_kien_loc(selector, callback) {
+    var cac_nut_loc = document.querySelectorAll(selector);
+    for (var i = 0; i < cac_nut_loc.length; i++) {
+        cac_nut_loc[i].addEventListener("click", function () {
+            var cac_nut_cung_nhom = document.querySelectorAll(selector);
+            for (var j = 0; j < cac_nut_cung_nhom.length; j++) {
+                cac_nut_cung_nhom[j].classList.remove("dang_chon");
+            }
+
+            this.classList.add("dang_chon");
+            callback(this.getAttribute("data-status") || "all");
+        });
+    }
+}
+
+function gan_su_kien_hop_thoai(ma_id, ham_dong) {
+    gan_su_kien_theo_id(ma_id, "click", function (su_kien) {
+        if (su_kien.target.id === ma_id) {
+            ham_dong();
+        }
+    });
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    kiem_tra_dang_nhap_qt();
+
+    khoi_tao_du_lieu_bao_hanh()
+        .then(tai_danh_muc_dich_vu)
+        .then(khoi_tao_chi_tiet_bao_hanh);
+
+    gan_su_kien_theo_id("nut_mo_them_bao_hanh", "click", function () {
+        mo_hop_thoai_bao_hanh();
+    });
+    gan_su_kien_theo_id("nut_dong_hop_thoai_bao_hanh", "click", dong_hop_thoai_bao_hanh);
+    gan_su_kien_theo_id("nut_huy_hop_thoai_bao_hanh", "click", dong_hop_thoai_bao_hanh);
+    gan_su_kien_theo_id("nut_dong_nhat_ky_bao_hanh", "click", dong_hop_thoai_nhat_ky_bao_hanh);
+    gan_su_kien_theo_id("nut_huy_nhat_ky_bao_hanh", "click", dong_hop_thoai_nhat_ky_bao_hanh);
+    gan_su_kien_theo_id("nut_dong_chi_tiet_bao_hanh", "click", dong_hop_thoai_chi_tiet_bao_hanh);
+    gan_su_kien_theo_id("nut_dong_chan_chi_tiet_bh", "click", dong_hop_thoai_chi_tiet_bao_hanh);
+
+    gan_su_kien_theo_id("nut_them_nhat_ky_tu_chi_tiet", "click", function () {
+        var ma_bao_hanh = ma_bao_hanh_dang_xem;
+        dong_hop_thoai_chi_tiet_bao_hanh();
+        if (ma_bao_hanh) {
+            window.mo_hop_thoai_nhat_ky_bao_hanh(ma_bao_hanh);
+        }
+    });
+
+    gan_su_kien_theo_id("nut_mo_them_khieu_nai", "click", function () {
+        mo_hop_thoai_khieu_nai();
+    });
+    gan_su_kien_theo_id("nut_dong_hop_thoai_khieu_nai", "click", dong_hop_thoai_khieu_nai);
+    gan_su_kien_theo_id("nut_huy_hop_thoai_khieu_nai", "click", dong_hop_thoai_khieu_nai);
+    gan_su_kien_theo_id("nut_dong_chi_tiet_khieu_nai", "click", dong_hop_thoai_chi_tiet_khieu_nai);
+    gan_su_kien_theo_id("nut_dong_chan_chi_tiet_kn", "click", dong_hop_thoai_chi_tiet_khieu_nai);
+
+    gan_su_kien_hop_thoai("hop_thoai_bao_hanh", dong_hop_thoai_bao_hanh);
+    gan_su_kien_hop_thoai("hop_thoai_nhat_ky_bao_hanh", dong_hop_thoai_nhat_ky_bao_hanh);
+    gan_su_kien_hop_thoai("hop_thoai_chi_tiet_bao_hanh", dong_hop_thoai_chi_tiet_bao_hanh);
+    gan_su_kien_hop_thoai("hop_thoai_khieu_nai", dong_hop_thoai_khieu_nai);
+    gan_su_kien_hop_thoai("hop_thoai_chi_tiet_khieu_nai", dong_hop_thoai_chi_tiet_khieu_nai);
+
+    gan_su_kien_loc("#loc_trang_thai_bao_hanh .nut_loc", function (trang_thai) {
+        trang_thai_bao_hanh_dang_loc = trang_thai;
+        hien_thi_tat_ca_bang();
+    });
+    gan_su_kien_loc("#loc_trang_thai_khieu_nai .nut_loc", function (trang_thai) {
+        trang_thai_khieu_nai_dang_loc = trang_thai;
+        hien_thi_tat_ca_bang();
+    });
+
+    var bieu_mau_bao_hanh = document.getElementById("bieu_mau_bao_hanh");
+    if (bieu_mau_bao_hanh) {
+        bieu_mau_bao_hanh.addEventListener("submit", function (su_kien) {
+            su_kien.preventDefault();
+            var ma_bh = document.getElementById("bh_ma_bh").value.trim().toUpperCase();
+            var ma_bao_hanh_dang_sua = document.getElementById("dang_sua_ma_bh").value;
+            var ma_da_ton_tai = false;
+            var ban_ghi_hien_tai = null;
+            var chi_tiet_bao_hanh = [];
+
+            for (var i = 0; i < danh_sach_bao_hanh.length; i++) {
+                if (danh_sach_bao_hanh[i].MaBH === ma_bh && !ma_bao_hanh_dang_sua) {
+                    ma_da_ton_tai = true;
+                }
+                if (danh_sach_bao_hanh[i].MaBH === ma_bao_hanh_dang_sua) {
+                    ban_ghi_hien_tai = danh_sach_bao_hanh[i];
+                }
+            }
+
+            if (ma_da_ton_tai) {
+                alert("Mã bảo hành " + ma_bh + " đã tồn tại.");
+                return;
+            }
+
+            if (ban_ghi_hien_tai && Array.isArray(ban_ghi_hien_tai.ChiTietBaoHanh)) {
+                chi_tiet_bao_hanh = ban_ghi_hien_tai.ChiTietBaoHanh;
+            }
+
+            var du_lieu_luu = {
+                MaBH: ma_bh,
+                MaHD_DV: document.getElementById("bh_ma_hoa_don").value.trim().toUpperCase(),
+                LoaiBH: document.getElementById("bh_loai_bao_hanh").value.trim(),
+                NgayKichHoat: document.getElementById("bh_ngay_kich_hoat").value + "T09:00:00",
+                NgayHetHan: document.getElementById("bh_ngay_het_han").value + "T09:00:00",
+                TrangThai: document.getElementById("bh_trang_thai").value,
+                ChiTietBaoHanh: chi_tiet_bao_hanh
+            };
+
+            if (ma_bao_hanh_dang_sua) {
+                for (var j = 0; j < danh_sach_bao_hanh.length; j++) {
+                    if (danh_sach_bao_hanh[j].MaBH === ma_bao_hanh_dang_sua) {
+                        danh_sach_bao_hanh[j] = du_lieu_luu;
+                        break;
+                    }
+                }
+            } else {
+                danh_sach_bao_hanh.unshift(du_lieu_luu);
+            }
+
+            luu_du_lieu_bao_hanh();
+            hien_thi_tat_ca_bang();
+            dong_hop_thoai_bao_hanh();
+        });
+    }
+
+    var bieu_mau_nhat_ky = document.getElementById("bieu_mau_nhat_ky_bao_hanh");
+    if (bieu_mau_nhat_ky) {
+        bieu_mau_nhat_ky.addEventListener("submit", function (su_kien) {
+            su_kien.preventDefault();
+            var ma_bh = document.getElementById("nhat_ky_ma_bh_muc_tieu").value;
+            var bao_hanh = null;
+
+            for (var i = 0; i < danh_sach_bao_hanh.length; i++) {
+                if (danh_sach_bao_hanh[i].MaBH === ma_bh) {
+                    bao_hanh = danh_sach_bao_hanh[i];
+                    break;
+                }
+            }
+            if (!bao_hanh) return;
+
+            if (!Array.isArray(bao_hanh.ChiTietBaoHanh)) {
+                bao_hanh.ChiTietBaoHanh = [];
+            }
+
+            var lan_su_dung_moi = bao_hanh.ChiTietBaoHanh.length + 1;
+            var hau_to_ma = ma_bh.replace(/[^A-Za-z0-9]/g, "").slice(-4) || "BH";
+            bao_hanh.ChiTietBaoHanh.push({
+                MaCTBH: "CT-" + hau_to_ma + "-" + lan_su_dung_moi,
+                MaBH: bao_hanh.MaBH,
+                MaCTDV: document.getElementById("nhat_ky_ma_dich_vu").value,
+                NgaySuDung: document.getElementById("nhat_ky_ngay_su_dung").value + "T10:00:00",
+                LanSuDung: lan_su_dung_moi,
+                ChiTietLoi: document.getElementById("nhat_ky_chi_tiet_loi").value.trim()
+            });
+
+            luu_du_lieu_bao_hanh();
+            hien_thi_tat_ca_bang();
+            dong_hop_thoai_nhat_ky_bao_hanh();
+        });
+    }
+
+    var bieu_mau_khieu_nai = document.getElementById("bieu_mau_khieu_nai");
+    if (bieu_mau_khieu_nai) {
+        bieu_mau_khieu_nai.addEventListener("submit", function (su_kien) {
+            su_kien.preventDefault();
+            var ma_khieu_nai_dang_sua = document.getElementById("dang_sua_ma_kn").value;
+            var ban_ghi_hien_tai = null;
+            var ngay_hom_nay = new Date().toISOString().split("T")[0];
+
+            for (var i = 0; i < danh_sach_khieu_nai.length; i++) {
+                if (danh_sach_khieu_nai[i].maKN === ma_khieu_nai_dang_sua) {
+                    ban_ghi_hien_tai = danh_sach_khieu_nai[i];
+                    break;
+                }
+            }
+
+            var ngay_gui = ngay_hom_nay;
+            if (ban_ghi_hien_tai && ban_ghi_hien_tai.ngayGui) {
+                ngay_gui = ban_ghi_hien_tai.ngayGui;
+            }
+
+            var du_lieu_luu = {
+                maKN: ma_khieu_nai_dang_sua || tao_ma_khieu_nai_moi(),
+                maHD_DV: document.getElementById("kn_ma_hoa_don").value.trim().toUpperCase(),
+                noiDung: document.getElementById("kn_noi_dung").value.trim(),
+                ngayGui: ngay_gui,
+                trangThai: document.getElementById("kn_trang_thai").value,
+                maNS_XuLy: document.getElementById("kn_ma_ns_xu_ly").value.trim().toUpperCase()
+            };
+
+            if (ma_khieu_nai_dang_sua) {
+                for (var j = 0; j < danh_sach_khieu_nai.length; j++) {
+                    if (danh_sach_khieu_nai[j].maKN === ma_khieu_nai_dang_sua) {
+                        danh_sach_khieu_nai[j] = du_lieu_luu;
+                        break;
+                    }
+                }
+            } else {
+                danh_sach_khieu_nai.unshift(du_lieu_luu);
+            }
+
+            luu_du_lieu_khieu_nai();
+            hien_thi_tat_ca_bang();
+            dong_hop_thoai_khieu_nai();
+        });
+    }
+
+    document.addEventListener("click", function (su_kien) {
+        const thanh_ben = document.getElementById("thanh_ben_qt");
+        const nut_mo_thanh_ben = document.getElementById("nut_mo_thanh_ben");
+        if (!thanh_ben || !thanh_ben.classList.contains("dang_mo")) {
+            return;
+        }
+        if (thanh_ben.contains(su_kien.target)) {
+            return;
+        }
+        if (nut_mo_thanh_ben && nut_mo_thanh_ben.contains(su_kien.target)) {
+            return;
+        }
+        thanh_ben.classList.remove("dang_mo");
+    });
+});
+
 function khoi_tao_dau_trang_qt() {
-    const placeholder = document.getElementById("vung_dau_trang");
-    const adminMain = document.getElementById("khung_chinh_qt");
-    const sidebar = document.getElementById("thanh_ben_qt");
-    const topbar = placeholder?.querySelector(".thanh_tren_qt");
-
-    if (placeholder && adminMain && topbar) {
-        adminMain.insertBefore(topbar, adminMain.firstChild);
-        placeholder.replaceWith(sidebar);
+    var vung_dau_trang = document.getElementById("vung_dau_trang");
+    var khung_noi_dung_chinh = document.getElementById("khung_chinh_qt");
+    var thanh_ben = document.getElementById("thanh_ben_qt");
+    var thanh_tren = null;
+    if (vung_dau_trang) {
+        thanh_tren = vung_dau_trang.querySelector(".thanh_tren_qt");
     }
 
-    const currentPage = window.location.pathname.split("/").pop() || "QL_ChamSocKhachHangvaKhieuNai.html";
-    document.querySelectorAll(".dieu_huong_thanh_ben .muc_dieu_huong[data-page]").forEach(link => {
-        link.classList.toggle("dang_chon", link.dataset.page === currentPage);
-    });
-
-    const openSidebarBtn = document.getElementById("nut_mo_thanh_ben");
-    const closeSidebarBtn = document.getElementById("nut_dong_thanh_ben");
-    const logoutBtn = document.getElementById("nut_dang_xuat");
-    const searchInput = document.getElementById("o_tim_kiem_tong_quan");
-    const adminNameDisplay = document.getElementById("ten_hien_thi_qt");
-
-    if (searchInput) {
-        searchInput.placeholder = "Tìm mã BH, mã KN, khách hàng, SĐT, biển số...";
-        searchInput.addEventListener("input", hien_thi_tat_ca_bang);
+    if (vung_dau_trang && khung_noi_dung_chinh && thanh_tren) {
+        khung_noi_dung_chinh.insertBefore(thanh_tren, khung_noi_dung_chinh.firstChild);
+        vung_dau_trang.replaceWith(thanh_ben);
     }
 
-    const savedAdmin = localStorage.getItem("adminUsername");
-    if (adminNameDisplay && savedAdmin) {
-        adminNameDisplay.textContent = savedAdmin;
+    var trang_dang_mo = window.location.pathname.split("/").pop() || "QL_ChamSocKhachHangvaKhieuNai.html";
+    var cac_muc_dieu_huong = document.querySelectorAll(".dieu_huong_thanh_ben .muc_dieu_huong[data-page]");
+    for (var i = 0; i < cac_muc_dieu_huong.length; i++) {
+        var muc_dieu_huong = cac_muc_dieu_huong[i];
+        muc_dieu_huong.classList.toggle("dang_chon", muc_dieu_huong.getAttribute("data-page") === trang_dang_mo);
     }
 
-    openSidebarBtn?.addEventListener("click", (e) => {
-        e.stopPropagation();
-        document.getElementById("thanh_ben_qt")?.classList.add("dang_mo");
+    var o_tim_kiem = document.getElementById("o_tim_kiem_tong_quan");
+    var ten_admin = document.getElementById("ten_hien_thi_qt");
+
+    if (o_tim_kiem) {
+        o_tim_kiem.placeholder = "Tìm mã BH, mã KN, hóa đơn, nội dung...";
+        o_tim_kiem.addEventListener("input", hien_thi_tat_ca_bang);
+    }
+
+    var ten_admin_da_luu = localStorage.getItem("adminUsername");
+    if (ten_admin && ten_admin_da_luu) {
+        ten_admin.textContent = ten_admin_da_luu;
+    }
+
+    gan_su_kien_theo_id("nut_mo_thanh_ben", "click", function (su_kien) {
+        su_kien.stopPropagation();
+        them_lop_mo("thanh_ben_qt");
     });
 
-    closeSidebarBtn?.addEventListener("click", () => {
-        document.getElementById("thanh_ben_qt")?.classList.remove("dang_mo");
+    gan_su_kien_theo_id("nut_dong_thanh_ben", "click", function () {
+        bo_lop_mo("thanh_ben_qt");
     });
 
-    logoutBtn?.addEventListener("click", () => {
+    gan_su_kien_theo_id("nut_dang_xuat", "click", function () {
         localStorage.removeItem("isAdminLoggedIn");
         localStorage.removeItem("adminUsername");
         window.location.href = "DangNhap.html";
@@ -788,215 +1086,25 @@ function khoi_tao_dau_trang_qt() {
 }
 
 function tai_dau_trang_qt() {
-    const placeholder = document.getElementById("vung_dau_trang");
-    if (!placeholder) {
+    var vung_dau_trang = document.getElementById("vung_dau_trang");
+    if (!vung_dau_trang) {
         khoi_tao_dau_trang_qt();
         return Promise.resolve();
     }
 
     return fetch("../includes/header_adm.html")
-        .then(res => {
-            if (!res.ok) throw new Error("Không thể tải ../includes/header_adm.html");
-            return res.text();
+        .then(function (phan_hoi) {
+            if (!phan_hoi.ok) throw new Error("Không thể tải ../includes/header_adm.html");
+            return phan_hoi.text();
         })
-        .then(html => {
-            placeholder.innerHTML = html;
+        .then(function (ma_html) {
+            vung_dau_trang.innerHTML = ma_html;
             khoi_tao_dau_trang_qt();
         })
-        .catch(err => {
-            console.error("Lỗi tải header quản trị:", err);
+        .catch(function (loi) {
+            console.error("Lỗi tải thanh điều hướng quản trị:", loi);
             khoi_tao_dau_trang_qt();
         });
 }
 
-// =========================================
-// INITIALIZATION
-// =========================================
-document.addEventListener("DOMContentLoaded", () => {
-    kiem_tra_dang_nhap_qt();
-    khoi_tao_du_lieu_khieu_nai();
-    Promise.all([khoi_tao_du_lieu_bao_hanh(), tai_danh_muc_dich_vu()]).then(() => {
-        hien_thi_tat_ca_bang();
-    });
-    tai_dau_trang_qt();
-
-    // Sự kiện nút mở / đóng các modal
-    document.getElementById("nut_mo_them_bao_hanh")?.addEventListener("click", () => mo_hop_thoai_bao_hanh());
-    document.getElementById("nut_dong_hop_thoai_bao_hanh")?.addEventListener("click", dong_hop_thoai_bao_hanh);
-    document.getElementById("nut_huy_hop_thoai_bao_hanh")?.addEventListener("click", dong_hop_thoai_bao_hanh);
-
-    document.getElementById("nut_dong_nhat_ky_bao_hanh")?.addEventListener("click", dong_hop_thoai_nhat_ky_bao_hanh);
-    document.getElementById("nut_huy_nhat_ky_bao_hanh")?.addEventListener("click", dong_hop_thoai_nhat_ky_bao_hanh);
-
-    document.getElementById("nut_dong_chi_tiet_bao_hanh")?.addEventListener("click", dong_hop_thoai_chi_tiet_bao_hanh);
-    document.getElementById("nut_dong_chan_chi_tiet_bh")?.addEventListener("click", dong_hop_thoai_chi_tiet_bao_hanh);
-    document.getElementById("nut_them_nhat_ky_tu_chi_tiet")?.addEventListener("click", () => {
-        const target = currentDetailMaBH;
-        dong_hop_thoai_chi_tiet_bao_hanh();
-        if (target) window.mo_hop_thoai_nhat_ky_bao_hanh(target);
-    });
-
-    document.getElementById("nut_mo_them_khieu_nai")?.addEventListener("click", () => mo_hop_thoai_khieu_nai());
-    document.getElementById("nut_dong_hop_thoai_khieu_nai")?.addEventListener("click", dong_hop_thoai_khieu_nai);
-    document.getElementById("nut_huy_hop_thoai_khieu_nai")?.addEventListener("click", dong_hop_thoai_khieu_nai);
-
-    document.getElementById("nut_dong_chi_tiet_khieu_nai")?.addEventListener("click", dong_hop_thoai_chi_tiet_khieu_nai);
-    document.getElementById("nut_dong_chan_chi_tiet_kn")?.addEventListener("click", dong_hop_thoai_chi_tiet_khieu_nai);
-
-    // Đóng modal khi bấm ra nền tối
-    [
-        ["warrantyModal", dong_hop_thoai_bao_hanh],
-        ["warrantyLogModal", dong_hop_thoai_nhat_ky_bao_hanh],
-        ["warrantyDetailModal", dong_hop_thoai_chi_tiet_bao_hanh],
-        ["complaintModal", dong_hop_thoai_khieu_nai],
-        ["complaintDetailModal", dong_hop_thoai_chi_tiet_khieu_nai]
-    ].forEach(([id, closeFn]) => {
-        document.getElementById(id)?.addEventListener("click", (e) => {
-            if (e.target.id === id) closeFn();
-        });
-    });
-
-    // Chỉ cho nhập số ở các ô SĐT
-    ["bhSdt", "knSdt"].forEach(id => {
-        document.getElementById(id)?.addEventListener("input", (e) => {
-            e.target.value = e.target.value.replace(/\D/g, "");
-        });
-    });
-
-    // Bộ lọc trạng thái bảo hành
-    document.querySelectorAll("#loc_trang_thai_bao_hanh .nut_loc").forEach(btn => {
-        btn.addEventListener("click", () => {
-            document.querySelectorAll("#loc_trang_thai_bao_hanh .nut_loc").forEach(b => b.classList.remove("dang_chon"));
-            btn.classList.add("dang_chon");
-            currentWarrantyStatus = btn.dataset.status || "all";
-            hien_thi_tat_ca_bang();
-        });
-    });
-
-    // Bộ lọc trạng thái khiếu nại
-    document.querySelectorAll("#loc_trang_thai_khieu_nai .nut_loc").forEach(btn => {
-        btn.addEventListener("click", () => {
-            document.querySelectorAll("#loc_trang_thai_khieu_nai .nut_loc").forEach(b => b.classList.remove("dang_chon"));
-            btn.classList.add("dang_chon");
-            currentComplaintStatus = btn.dataset.status || "all";
-            hien_thi_tat_ca_bang();
-        });
-    });
-
-    // Lưu phiếu bảo hành
-    document.getElementById("bieu_mau_bao_hanh")?.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const sdt = document.getElementById("bh_so_dien_thoai").value.trim();
-        if (!/^0\d{9,10}$/.test(sdt)) {
-            alert("Số điện thoại cần bắt đầu bằng 0 và gồm 10 - 11 chữ số.");
-            document.getElementById("bh_so_dien_thoai").focus();
-            return;
-        }
-
-        const maBH = document.getElementById("bh_ma_bh").value.trim().toUpperCase();
-        const editingMaBH = document.getElementById("dang_sua_ma_bh").value;
-
-        if (!editingMaBH && DS_BaoHanh.some(w => w.MaBH === maBH)) {
-            alert(`Mã bảo hành ${maBH} đã tồn tại.`);
-            return;
-        }
-
-        const existing = DS_BaoHanh.find(w => w.MaBH === editingMaBH);
-        const payload = {
-            MaBH: maBH,
-            MaHD_DV: document.getElementById("bh_ma_hoa_don").value.trim().toUpperCase(),
-            TenKH: document.getElementById("bh_ten_khach_hang").value.trim() || "Khách hàng AutoGara",
-            Sdt: sdt,
-            LoaiBH: document.getElementById("bh_loai_bao_hanh").value.trim(),
-            NgayKichHoat: `${document.getElementById("bh_ngay_kich_hoat").value}T09:00:00`,
-            NgayHetHan: `${document.getElementById("bh_ngay_het_han").value}T09:00:00`,
-            TrangThai: document.getElementById("bh_trang_thai").value,
-            ChiTietBaoHanh: existing?.ChiTietBaoHanh || []
-        };
-
-        if (editingMaBH) {
-            DS_BaoHanh = DS_BaoHanh.map(w => (w.MaBH === editingMaBH ? payload : w));
-        } else {
-            DS_BaoHanh.unshift(payload);
-        }
-
-        luu_du_lieu_bao_hanh();
-        hien_thi_tat_ca_bang();
-        dong_hop_thoai_bao_hanh();
-    });
-
-    // Ghi nhận lượt bảo hành mới
-    document.getElementById("bieu_mau_nhat_ky_bao_hanh")?.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const maBH = document.getElementById("nhat_ky_ma_bh_muc_tieu").value;
-        const warranty = DS_BaoHanh.find(w => w.MaBH === maBH);
-        if (!warranty) return;
-
-        if (!Array.isArray(warranty.ChiTietBaoHanh)) {
-            warranty.ChiTietBaoHanh = [];
-        }
-
-        const nextUse = warranty.ChiTietBaoHanh.length + 1;
-        const suffix = maBH.replace(/[^A-Za-z0-9]/g, "").slice(-4) || "BH";
-        warranty.ChiTietBaoHanh.push({
-            MaCTBH: `CT-${suffix}-${nextUse}`,
-            MaBH: warranty.MaBH,
-            MaCTDV: document.getElementById("nhat_ky_ma_dich_vu").value,
-            NgaySuDung: `${document.getElementById("nhat_ky_ngay_su_dung").value}T10:00:00`,
-            LanSuDung: nextUse,
-            ChiTietLoi: document.getElementById("nhat_ky_chi_tiet_loi").value.trim()
-        });
-
-        luu_du_lieu_bao_hanh();
-        hien_thi_tat_ca_bang();
-        dong_hop_thoai_nhat_ky_bao_hanh();
-    });
-
-    // Lưu khiếu nại
-    document.getElementById("bieu_mau_khieu_nai")?.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const sdt = document.getElementById("kn_so_dien_thoai").value.trim();
-        if (!/^0\d{9,10}$/.test(sdt)) {
-            alert("Số điện thoại cần bắt đầu bằng 0 và gồm 10 - 11 chữ số.");
-            document.getElementById("kn_so_dien_thoai").focus();
-            return;
-        }
-
-        const editingMaKN = document.getElementById("dang_sua_ma_kn").value;
-        const existing = DS_KhieuNai.find(c => c.maKN === editingMaKN);
-        const todayIso = new Date().toISOString().split("T")[0];
-
-        const payload = {
-            maKN: editingMaKN || tao_ma_khieu_nai_moi(),
-            hoTen: document.getElementById("kn_ho_ten").value.trim(),
-            sdt,
-            maBH: document.getElementById("kn_ma_bao_hanh").value.trim().toUpperCase(),
-            bienSo: document.getElementById("kn_bien_so_xe").value.trim().toUpperCase(),
-            tieuDe: document.getElementById("kn_tieu_de").value.trim(),
-            noiDung: document.getElementById("kn_noi_dung").value.trim(),
-            mucDo: document.getElementById("kn_muc_do").value,
-            ngayTiepNhan: existing?.ngayTiepNhan || todayIso,
-            trangThai: document.getElementById("kn_trang_thai").value,
-            huongXuLy: document.getElementById("kn_huong_xu_ly").value.trim()
-        };
-
-        if (editingMaKN) {
-            DS_KhieuNai = DS_KhieuNai.map(c => (c.maKN === editingMaKN ? payload : c));
-        } else {
-            DS_KhieuNai.unshift(payload);
-        }
-
-        luu_du_lieu_khieu_nai();
-        hien_thi_tat_ca_bang();
-        dong_hop_thoai_khieu_nai();
-    });
-
-    // Đóng sidebar khi bấm ra ngoài trên màn hình nhỏ
-    document.addEventListener("click", (e) => {
-        const sidebar = document.getElementById("thanh_ben_qt");
-        const openBtn = document.getElementById("nut_mo_thanh_ben");
-        if (sidebar?.classList.contains("dang_mo") && !sidebar.contains(e.target) && !openBtn?.contains(e.target)) {
-            sidebar.classList.remove("dang_mo");
-        }
-    });
-});
+document.addEventListener("DOMContentLoaded", tai_dau_trang_qt);

@@ -14,21 +14,21 @@
 </head>
 <body>
     <div class="bo_cuc_qt" id="khung_bo_cuc_qt">
-        <!-- NẠP SIDEBAR + TOPBAR TỪ includes/header_adm.html -->
+         
         <div id="vung_dau_trang"></div>
 
-        <!-- NỘI DUNG CHÍNH -->
+         
         <div class="khung_chinh_qt" id="khung_chinh_qt">
             <main class="noi_dung_qt">
                 <div class="dau_trang">
                     <div>
                         <h1 class="tieu_de">Nhân sự &amp; Lương</h1>
-                        <p class="phu_de">Quản lý hồ sơ nhân viên, phân công bộ phận, chấm công và tính lương hàng tháng</p>
+                        <p class="phu_de">Quản lý hồ sơ nhân sự và bảng lương theo tháng</p>
                     </div>
                     <div class="nhom_hanh_dong_dau_trang">
                         <button type="button" class="nut_vien_tron" id="nut_mo_tao_bang_luong">
                             <i class="fas fa-calculator"></i>
-                            <span>Chấm công &amp; Tính lương</span>
+                            <span>Tạo bảng lương</span>
                         </button>
                         <button type="button" class="nut_chinh_qt" id="nut_mo_them_nhan_vien">
                             <i class="fas fa-user-plus"></i>
@@ -37,7 +37,7 @@
                     </div>
                 </div>
 
-                <!-- 4 THẺ KPI -->
+                 
                 <section class="luoi_chi_so">
                     <div class="the_chi_so">
                         <div class="bieu_tuong_chi_so">
@@ -84,7 +84,7 @@
                     </div>
                 </section>
 
-                <!-- BẢNG 1: DANH SÁCH NHÂN SỰ -->
+                 
                 <section class="the_bang">
                     <div class="dau_bang">
                         <div>
@@ -104,12 +104,13 @@
                         <table class="bang_qt">
                             <thead>
                                 <tr>
-                                    <th>Mã NV</th>
-                                    <th>Họ tên &amp; Liên hệ</th>
-                                    <th>Chức vụ &amp; Chuyên môn</th>
-                                    <th>Ngày vào làm</th>
-                                    <th>Lương cơ bản</th>
+                                    <th>Mã nhân sự</th>
+                                    <th>Họ và tên</th>
+                                    <th>Số điện thoại</th>
+                                    <th>Email</th>
+                                    <th>Chức vụ</th>
                                     <th>Trạng thái</th>
+                                    <th>Tài khoản</th>
                                     <th>Thao tác</th>
                                 </tr>
                             </thead>
@@ -118,20 +119,15 @@
                     </div>
                 </section>
 
-                <!-- BẢNG 2: BẢNG LƯƠNG HÀNG THÁNG -->
+                 
                 <section class="the_bang">
                     <div class="dau_bang">
                         <div>
-                            <h2 class="tieu_de_bang">Bảng chấm công &amp; Lương tháng</h2>
-                            <p class="mo_ta_bang">Công thức thực lĩnh = Lương cơ bản × (Ngày công / 26) + Phụ cấp + Thưởng − Khấu trừ</p>
+                            <h2 class="tieu_de_bang">Bảng lương theo tháng</h2>
+                            <p class="mo_ta_bang">Thực lĩnh = Lương cơ bản + Thưởng − Khấu trừ</p>
                         </div>
                         <div class="dieu_khien_bang_luong">
                             <input type="month" id="loc_thang_bang_luong" class="o_chon_thang" title="Chọn tháng lương">
-                            <div class="nhom_nut_loc" id="loc_trang_thai_bang_luong">
-                                <button type="button" class="nut_loc dang_chon" data-status="all">Tất cả</button>
-                                <button type="button" class="nut_loc" data-status="Đã chi trả">Đã chi trả</button>
-                                <button type="button" class="nut_loc" data-status="Chờ chi trả">Chờ chi trả</button>
-                            </div>
                         </div>
                     </div>
 
@@ -139,13 +135,13 @@
                         <table class="bang_qt">
                             <thead>
                                 <tr>
-                                    <th>Mã phiếu</th>
-                                    <th>Nhân viên</th>
-                                    <th>Ngày công</th>
-                                    <th>Phụ cấp &amp; Thưởng</th>
+                                    <th>Mã lương</th>
+                                    <th>Mã nhân sự</th>
+                                    <th>Tháng / Năm</th>
+                                    <th>Lương cơ bản</th>
+                                    <th>Thưởng</th>
                                     <th>Khấu trừ</th>
                                     <th>Thực lĩnh</th>
-                                    <th>Trạng thái</th>
                                     <th>Thao tác</th>
                                 </tr>
                             </thead>
@@ -157,7 +153,7 @@
         </div>
     </div>
 
-    <!-- MODAL THÊM / SỬA NHÂN VIÊN -->
+     
     <div class="nen_hop_thoai" id="hop_thoai_nhan_vien">
         <div class="khung_hop_thoai">
             <div class="dau_hop_thoai">
@@ -170,8 +166,8 @@
                 <input type="hidden" id="dang_sua_ma_nv">
                 <div class="hang_bieu_mau">
                     <div class="nhom_truong_nhap">
-                        <label for="nv_ma_nv">Mã nhân viên *</label>
-                        <input type="text" id="nv_ma_nv" required placeholder="VD: NV06">
+                        <label for="nv_ma_nv">Mã nhân sự *</label>
+                        <input type="text" id="nv_ma_nv" required placeholder="VD: NS06">
                     </div>
                     <div class="nhom_truong_nhap">
                         <label for="nv_trang_thai">Trạng thái làm việc</label>
@@ -205,8 +201,8 @@
                         </select>
                     </div>
                     <div class="nhom_truong_nhap">
-                        <label for="nv_chuyen_mon">Chuyên môn / Bộ phận</label>
-                        <input type="text" id="nv_chuyen_mon" placeholder="VD: Dán phim &amp; Phủ Ceramic">
+                        <label for="nv_tai_khoan">Tài khoản</label>
+                        <input type="text" id="nv_tai_khoan" maxlength="50" placeholder="Tên đăng nhập nhân viên">
                     </div>
                 </div>
 
@@ -214,21 +210,6 @@
                     <div class="nhom_truong_nhap">
                         <label for="nv_email">Email</label>
                         <input type="email" id="nv_email" placeholder="nhanvien@autogara.vn">
-                    </div>
-                    <div class="nhom_truong_nhap">
-                        <label for="nv_ngay_vao_lam">Ngày vào làm *</label>
-                        <input type="date" id="nv_ngay_vao_lam" required>
-                    </div>
-                </div>
-
-                <div class="hang_bieu_mau">
-                    <div class="nhom_truong_nhap">
-                        <label for="nv_luong_co_ban">Lương cơ bản (VNĐ) *</label>
-                        <input type="number" id="nv_luong_co_ban" min="0" step="100000" required placeholder="VD: 10000000">
-                    </div>
-                    <div class="nhom_truong_nhap">
-                        <label for="nv_phu_cap">Phụ cấp mặc định (VNĐ)</label>
-                        <input type="number" id="nv_phu_cap" min="0" step="50000" value="800000">
                     </div>
                 </div>
 
@@ -240,11 +221,11 @@
         </div>
     </div>
 
-    <!-- MODAL CHẤM CÔNG & TÍNH LƯƠNG -->
+     
     <div class="nen_hop_thoai" id="hop_thoai_bang_luong">
         <div class="khung_hop_thoai">
             <div class="dau_hop_thoai">
-                <h3 id="tieu_de_hop_thoai_bang_luong">Chấm công &amp; Tính lương</h3>
+                <h3 id="tieu_de_hop_thoai_bang_luong">Tạo bảng lương</h3>
                 <button type="button" class="nut_dong_hop_thoai" id="nut_dong_hop_thoai_bang_luong" title="Đóng">
                     <i class="fas fa-times"></i>
                 </button>
@@ -253,24 +234,24 @@
                 <input type="hidden" id="dang_sua_ma_bl">
                 <div class="hang_bieu_mau">
                     <div class="nhom_truong_nhap">
-                        <label for="bl_ma_bl">Mã phiếu lương *</label>
-                        <input type="text" id="bl_ma_bl" required placeholder="VD: BL006">
+                        <label for="bl_ma_bl">Mã lương *</label>
+                        <input type="text" id="bl_ma_bl" required placeholder="VD: LUONG001">
                     </div>
                     <div class="nhom_truong_nhap">
-                        <label for="bl_thang">Tháng lương *</label>
-                        <input type="month" id="bl_thang" required>
+                        <label for="bl_ma_nv">Mã nhân sự *</label>
+                        <select id="bl_ma_nv" required></select>
                     </div>
                 </div>
 
                 <div class="nhom_truong_nhap">
-                    <label for="bl_ma_nv">Nhân viên *</label>
-                    <select id="bl_ma_nv" required></select>
+                    <label for="bl_thang_so">Tháng *</label>
+                    <input type="number" id="bl_thang_so" min="1" max="12" required>
                 </div>
 
                 <div class="hang_bieu_mau">
                     <div class="nhom_truong_nhap">
-                        <label for="bl_ngay_cong">Số ngày công (chuẩn 26) *</label>
-                        <input type="number" id="bl_ngay_cong" min="0" max="31" step="0.5" required value="26">
+                        <label for="bl_nam">Năm *</label>
+                        <input type="number" id="bl_nam" min="2000" max="2100" required>
                     </div>
                     <div class="nhom_truong_nhap">
                         <label for="bl_luong_co_ban">Lương cơ bản (VNĐ) *</label>
@@ -280,38 +261,17 @@
 
                 <div class="hang_bieu_mau">
                     <div class="nhom_truong_nhap">
-                        <label for="bl_phu_cap">Phụ cấp (VNĐ)</label>
-                        <input type="number" id="bl_phu_cap" min="0" step="50000" value="0">
-                    </div>
-                    <div class="nhom_truong_nhap">
-                        <label for="bl_thuong">Thưởng KPI / Doanh số (VNĐ)</label>
+                        <label for="bl_thuong">Thưởng (VNĐ)</label>
                         <input type="number" id="bl_thuong" min="0" step="50000" value="0">
                     </div>
                 </div>
 
-                <div class="hang_bieu_mau">
-                    <div class="nhom_truong_nhap">
-                        <label for="bl_khau_tru">Khấu trừ / Tạm ứng (VNĐ)</label>
-                        <input type="number" id="bl_khau_tru" min="0" step="50000" value="0">
-                    </div>
-                    <div class="nhom_truong_nhap">
-                        <label for="bl_trang_thai">Trạng thái chi trả</label>
-                        <select id="bl_trang_thai">
-                            <option value="Chờ chi trả">Chờ chi trả</option>
-                            <option value="Đã chi trả">Đã chi trả</option>
-                        </select>
-                    </div>
+                <div class="nhom_truong_nhap">
+                    <label for="bl_khau_tru">Khấu trừ (VNĐ)</label>
+                    <input type="number" id="bl_khau_tru" min="0" step="50000" value="0">
                 </div>
 
                 <div class="hop_tong_ket_luong">
-                    <div class="dong_tong_ket">
-                        <span>Lương theo ngày công:</span>
-                        <strong id="luong_theo_ngay_cong">0 đ</strong>
-                    </div>
-                    <div class="dong_tong_ket">
-                        <span>Phụ cấp + Thưởng − Khấu trừ:</span>
-                        <strong id="phu_cap_thuong_khau_tru">0 đ</strong>
-                    </div>
                     <div class="dong_tong_ket tong_cong">
                         <span>Tổng thực lĩnh:</span>
                         <strong id="thuc_linh_bang_luong">0 đ</strong>

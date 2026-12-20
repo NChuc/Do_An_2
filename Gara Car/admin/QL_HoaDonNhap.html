@@ -14,10 +14,10 @@
 </head>
 <body>
     <div class="bo_cuc_qt" id="khung_bo_cuc_qt">
-        <!-- NẠP SIDEBAR + TOPBAR TỪ includes/header_adm.html -->
+         
         <div id="vung_dau_trang"></div>
 
-        <!-- NỘI DUNG CHÍNH -->
+         
         <div class="khung_chinh_qt" id="khung_chinh_qt">
             <main class="noi_dung_qt">
                 <div class="dau_trang">
@@ -37,7 +37,7 @@
                     </div>
                 </div>
 
-                <!-- 4 THẺ KPI -->
+                 
                 <section class="luoi_chi_so">
                     <div class="the_chi_so">
                         <div class="bieu_tuong_chi_so">
@@ -84,7 +84,7 @@
                     </div>
                 </section>
 
-                <!-- BẢNG DANH SÁCH HÓA ĐƠN NHẬP -->
+                 
                 <section class="the_bang">
                     <div class="dau_bang">
                         <div>
@@ -104,9 +104,11 @@
                             <thead>
                                 <tr>
                                     <th>Mã HDN</th>
-                                    <th>Nhà phân phối</th>
+                                    <th>Mã nhà phân phối</th>
+                                    <th>Mã nhân sự kho</th>
+                                    <th>Mã thu ngân</th>
                                     <th>Vật tư nhập</th>
-                                    <th>Ngày nhập &amp; Người lập</th>
+                                    <th>Ngày nhập</th>
                                     <th>Tổng tiền</th>
                                     <th>Trạng thái</th>
                                     <th>Thao tác</th>
@@ -120,7 +122,7 @@
         </div>
     </div>
 
-    <!-- MODAL TẠO / SỬA HÓA ĐƠN NHẬP -->
+     
     <div class="nen_hop_thoai" id="hop_thoai_hoa_don_nhap">
         <div class="khung_hop_thoai khung_hop_thoai_lon">
             <div class="dau_hop_thoai">
@@ -145,38 +147,23 @@
 
                 <div class="hang_bieu_mau">
                     <div class="nhom_truong_nhap">
-                        <label for="hdn_nha_cung_cap">Nhà phân phối *</label>
-                        <input type="text" id="hdn_nha_cung_cap" list="supplierSuggestions" required placeholder="VD: 3M Việt Nam Auto">
-                        <datalist id="goi_y_nha_cung_cap">
-                            <option value="3M Việt Nam Auto"></option>
-                            <option value="Sonax Chính Hãng"></option>
-                            <option value="Zestech &amp; Vietmap Distribution"></option>
-                            <option value="Wurth Auto Care"></option>
-                            <option value="Phụ tùng Ô tô Thiên Minh"></option>
-                        </datalist>
-                    </div>
-                    <div class="nhom_truong_nhap">
-                        <label for="hdn_sdt_ncc">SĐT nhà phân phối</label>
-                        <input type="text" id="hdn_sdt_ncc" maxlength="11" inputmode="numeric" placeholder="09xxxxxxxx">
+                        <label for="hdn_ma_npp">Mã nhà phân phối *</label>
+                        <input type="text" id="hdn_ma_npp" required placeholder="VD: NPP01">
                     </div>
                 </div>
 
                 <div class="hang_bieu_mau">
                     <div class="nhom_truong_nhap">
-                        <label for="hdn_nguoi_lap">Người lập phiếu</label>
-                        <input type="text" id="hdn_nguoi_lap" placeholder="admin">
+                        <label for="hdn_ma_ns_kho">Mã nhân sự kho *</label>
+                        <input type="text" id="hdn_ma_ns_kho" required placeholder="VD: NS02">
                     </div>
                     <div class="nhom_truong_nhap">
-                        <label for="hdn_phuong_thuc">Hình thức thanh toán</label>
-                        <select id="hdn_phuong_thuc">
-                            <option value="Chuyển khoản">Chuyển khoản</option>
-                            <option value="Tiền mặt">Tiền mặt</option>
-                            <option value="Công nợ NCC">Công nợ NCC</option>
-                        </select>
+                        <label for="hdn_ma_ns_thu_ngan">Mã nhân sự thu ngân</label>
+                        <input type="text" id="hdn_ma_ns_thu_ngan" placeholder="VD: NS03">
                     </div>
                 </div>
 
-                <!-- CHỌN VẬT TƯ NHẬP KHO -->
+                 
                 <div class="nhom_truong_nhap">
                     <label for="chon_vat_tu_nhap">Thêm vật tư / phụ tùng nhập kho *</label>
                     <div class="hang_chon_vat_tu">
@@ -192,8 +179,7 @@
                     <table class="bang_chi_tiet_dong">
                         <thead>
                             <tr>
-                                <th>Tên vật tư / phụ tùng</th>
-                                <th style="width: 82px;">ĐVT</th>
+                                <th>Mã vật tư / Tên vật tư</th>
                                 <th style="width: 82px;">SL</th>
                                 <th style="width: 145px;">Đơn giá nhập (đ)</th>
                                 <th style="width: 135px;">Thành tiền</th>
@@ -215,18 +201,13 @@
 
                 <div class="hop_tong_ket_nhap_hang">
                     <div class="dong_tong_ket">
-                        <span>Tổng số lượng mặt hàng:</span>
+                        <span>Tổng số dòng vật tư:</span>
                         <strong id="tong_so_mat_hang">0</strong>
                     </div>
                     <div class="dong_tong_ket tong_cong">
                         <span>Tổng tiền phiếu nhập:</span>
                         <strong id="tong_tien_phieu_nhap">0 đ</strong>
                     </div>
-                </div>
-
-                <div class="nhom_truong_nhap">
-                    <label for="hdn_ghi_chu">Ghi chú phiếu nhập</label>
-                    <textarea id="hdn_ghi_chu" rows="2" placeholder="VD: Hàng nguyên seal, đã kiểm đếm đủ số lượng..."></textarea>
                 </div>
 
                 <div class="chan_hop_thoai">
@@ -237,7 +218,7 @@
         </div>
     </div>
 
-    <!-- MODAL XEM CHI TIẾT & IN PHIẾU NHẬP -->
+     
     <div class="nen_hop_thoai" id="hop_thoai_chi_tiet_nhap">
         <div class="khung_hop_thoai khung_hop_thoai_lon">
             <div class="dau_hop_thoai">
@@ -254,8 +235,8 @@
                     <span>Duyệt nhập kho</span>
                 </button>
                 <button type="button" class="nut_chinh_qt" id="nut_in_phieu_nhap">
-                    <i class="fas fa-print"></i>
-                    <span>In phiếu nhập</span>
+                    <i class="fas fa-circle-info"></i>
+                    <span>In phiếu nhập (mô phỏng)</span>
                 </button>
             </div>
         </div>

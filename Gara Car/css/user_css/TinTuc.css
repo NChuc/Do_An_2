@@ -1,6 +1,6 @@
-/* =========================================
-   BANNER
-========================================= */
+
+
+
 .banner_tin_tuc {
     background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('../../images/banner.jpg') center/cover;
     height: 350px;
@@ -18,9 +18,9 @@
     margin-bottom: 15px;
 }
 
-/* =========================================
-   NEWS GRID & CARDS
-========================================= */
+
+
+
 .luoi_tin_tuc {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
@@ -28,7 +28,7 @@
     margin-bottom: 60px;
 }
 
-/* Thẻ Tin tức */
+ 
 .the_tin_tuc {
     background: #fff;
     border-radius: 50px; 
@@ -121,10 +121,10 @@
     color: #fff;
 }
 
-/* =========================================
-   RESPONSIVE
-========================================= */
-/* iPad / Tablet */
+
+
+
+ 
 @media (max-width: 1024px) {
     .banner_tin_tuc {
         height: 260px;
@@ -141,7 +141,7 @@
     }
 }
 
-/* Điện thoại */
+ 
 @media (max-width: 768px) {
     .banner_tin_tuc {
         height: 210px;

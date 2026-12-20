@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,18 +13,19 @@
     <link rel="stylesheet" href="../css/NAV/header_adm.css">
     <link rel="stylesheet" href="../css/admin_css/QL_DichVu.css">
 </head>
+
 <body>
     <div class="bo_cuc_qt" id="khung_bo_cuc_qt">
-        <!-- NẠP SIDEBAR + TOPBAR TỪ includes/header_adm.html -->
+         
         <div id="vung_dau_trang"></div>
 
-        <!-- NỘI DUNG CHÍNH -->
+         
         <div class="khung_chinh_qt" id="khung_chinh_qt">
             <main class="noi_dung_qt">
                 <div class="dau_trang">
                     <div>
                         <h1 class="tieu_de">Quản lý dịch vụ</h1>
-                        <p class="phu_de">Quản lý danh mục dịch vụ nội ngoại thất, bảng giá niêm yết và vật tư đi kèm</p>
+                        <p class="phu_de">Quản lý danh mục dịch vụ</p>
                     </div>
                     <div class="nhom_hanh_dong_dau_trang">
                         <a href="../DichVu.html" class="nut_vien_tron" target="_blank" rel="noopener">
@@ -37,7 +39,7 @@
                     </div>
                 </div>
 
-                <!-- 4 THẺ KPI -->
+                 
                 <section class="luoi_chi_so">
                     <div class="the_chi_so">
                         <div class="bieu_tuong_chi_so">
@@ -55,7 +57,7 @@
                             <i class="fas fa-circle-check"></i>
                         </div>
                         <div class="thong_tin_chi_so">
-                            <span class="nhan_chi_so">Đang cung cấp</span>
+                            <span class="nhan_chi_so">Đang hoạt động</span>
                             <strong class="gia_tri_chi_so" id="chi_so_dich_vu_dang_cung_cap">0</strong>
                             <span class="ghi_chu_chi_so">Sẵn sàng tiếp nhận khách</span>
                         </div>
@@ -63,40 +65,26 @@
 
                     <div class="the_chi_so">
                         <div class="bieu_tuong_chi_so">
-                            <i class="fas fa-tags"></i>
+                            <i class="fas fa-pause-circle"></i>
                         </div>
                         <div class="thong_tin_chi_so">
-                            <span class="nhan_chi_so">Đơn giá trung bình</span>
-                            <strong class="gia_tri_chi_so" id="chi_so_gia_trung_binh">0 đ</strong>
-                            <span class="ghi_chu_chi_so">Mức giá bình quân / dịch vụ</span>
-                        </div>
-                    </div>
-
-                    <div class="the_chi_so">
-                        <div class="bieu_tuong_chi_so">
-                            <i class="fas fa-gem"></i>
-                        </div>
-                        <div class="thong_tin_chi_so">
-                            <span class="nhan_chi_so">Gói nâng cấp (&gt; 5 triệu)</span>
-                            <strong class="gia_tri_chi_so" id="chi_so_dich_vu_cao_cap">0</strong>
-                            <span class="ghi_chu_chi_so">Dịch vụ chuyên sâu cao cấp</span>
+                            <span class="nhan_chi_so">Tạm ngưng</span>
+                            <strong class="gia_tri_chi_so" id="chi_so_dich_vu_tam_ngung">0</strong>
+                            <span class="ghi_chu_chi_so">Dịch vụ không hoạt động</span>
                         </div>
                     </div>
                 </section>
 
-                <!-- BẢNG DANH SÁCH DỊCH VỤ -->
+                 
                 <section class="the_bang">
                     <div class="dau_bang">
                         <div>
                             <h2 class="tieu_de_bang">Danh mục dịch vụ AutoGara</h2>
-                            <p class="mo_ta_bang">Tra cứu theo mã dịch vụ, tên gói, mô tả, vật tư hoặc lọc theo khoảng giá</p>
+                            <p class="mo_ta_bang">Tra cứu theo MaDV, TenDV, MoTa hoặc lọc theo TrangThai</p>
                         </div>
                         <div class="nhom_nut_loc" id="nhom_loc_dich_vu">
                             <button type="button" class="nut_loc dang_chon" data-filter="all">Tất cả</button>
-                            <button type="button" class="nut_loc" data-filter="under-1m">Dưới 1 triệu</button>
-                            <button type="button" class="nut_loc" data-filter="1m-5m">1 - 5 triệu</button>
-                            <button type="button" class="nut_loc" data-filter="5m-10m">5 - 10 triệu</button>
-                            <button type="button" class="nut_loc" data-filter="over-10m">Trên 10 triệu</button>
+                            <button type="button" class="nut_loc" data-filter="active">Đang hoạt động</button>
                             <button type="button" class="nut_loc" data-filter="paused">Tạm ngưng</button>
                         </div>
                     </div>
@@ -106,9 +94,8 @@
                             <thead>
                                 <tr>
                                     <th>Mã DV</th>
-                                    <th>Dịch vụ</th>
-                                    <th>Vật tư đi kèm</th>
-                                    <th>Đơn giá</th>
+                                    <th>Tên dịch vụ</th>
+                                    <th>Mô tả</th>
                                     <th>Trạng thái</th>
                                     <th>Thao tác</th>
                                 </tr>
@@ -121,7 +108,7 @@
         </div>
     </div>
 
-    <!-- MODAL THÊM / SỬA DỊCH VỤ -->
+     
     <div class="nen_hop_thoai" id="hop_thoai_dich_vu">
         <div class="khung_hop_thoai khung_hop_thoai_lon">
             <div class="dau_hop_thoai">
@@ -137,10 +124,6 @@
                         <label for="dv_ma_dv">Mã dịch vụ *</label>
                         <input type="text" id="dv_ma_dv" required placeholder="VD: DV16">
                     </div>
-                    <div class="nhom_truong_nhap">
-                        <label for="dv_gia">Đơn giá (VNĐ) *</label>
-                        <input type="number" id="dv_gia" min="0" step="50000" required placeholder="VD: 1500000">
-                    </div>
                 </div>
 
                 <div class="nhom_truong_nhap">
@@ -148,43 +131,17 @@
                     <input type="text" id="dv_ten_dv" required placeholder="VD: Phủ Ceramic Pro 9H">
                 </div>
 
-                <div class="hang_bieu_mau">
-                    <div class="nhom_truong_nhap">
-                        <label for="dv_hinh_anh">Đường dẫn hình ảnh</label>
-                        <input type="text" id="dv_hinh_anh" list="imageSuggestions" placeholder="VD: images/banner.jpg">
-                        <datalist id="goi_y_hinh_anh">
-                            <option value="images/do-xe-Vinfast-VF3.jpg"></option>
-                            <option value="images/Do-den-tran-sao-cho-xe-o-to.jpg"></option>
-                            <option value="images/doi-mau-noi-that-do-noi-that-xe-oto.jpg"></option>
-                            <option value="images/IMG_20211004_224337.jpg"></option>
-                            <option value="images/Tim-hieu-ve-Do-can-so-xe-o-to-va-Boc-da-can-so.jpg"></option>
-                            <option value="images/do-nang-ha-gam-o-to-1.jpg"></option>
-                            <option value="images/gara-sua-chua-oto.jpg"></option>
-                            <option value="images/banner.jpg"></option>
-                        </datalist>
-                    </div>
-                    <div class="nhom_truong_nhap">
-                        <label for="dv_trang_thai">Trạng thái</label>
-                        <select id="dv_trang_thai">
-                            <option value="Đang cung cấp">Đang cung cấp</option>
-                            <option value="Tạm ngưng">Tạm ngưng</option>
-                        </select>
-                    </div>
+                <div class="nhom_truong_nhap">
+                    <label for="dv_trang_thai">Trạng thái</label>
+                    <select id="dv_trang_thai">
+                        <option value="Đang hoạt động">Đang hoạt động</option>
+                        <option value="Tạm ngưng">Tạm ngưng</option>
+                    </select>
                 </div>
 
                 <div class="nhom_truong_nhap">
-                    <label for="dv_mo_ta">Mô tả ngắn *</label>
-                    <input type="text" id="dv_mo_ta" required placeholder="Tóm tắt lợi ích nổi bật của dịch vụ...">
-                </div>
-
-                <div class="nhom_truong_nhap">
-                    <label for="dv_vat_tu">Vật tư đi kèm (ngăn cách bằng dấu phẩy)</label>
-                    <input type="text" id="dv_vat_tu" placeholder="VD: Dung dịch Sonax, Khăn Microfiber, Cọ mềm chuyên dụng">
-                </div>
-
-                <div class="nhom_truong_nhap">
-                    <label for="dv_chi_tiet_mo_ta">Mô tả chi tiết quy trình thi công</label>
-                    <textarea id="dv_chi_tiet_mo_ta" rows="3" placeholder="Mô tả các bước thực hiện, vật liệu và cam kết kỹ thuật..."></textarea>
+                    <label for="dv_mo_ta">Mô tả *</label>
+                    <textarea id="dv_mo_ta" rows="4" required placeholder="Mô tả dịch vụ..."></textarea>
                 </div>
 
                 <div class="chan_hop_thoai">
@@ -195,7 +152,7 @@
         </div>
     </div>
 
-    <!-- MODAL XEM CHI TIẾT DỊCH VỤ -->
+     
     <div class="nen_hop_thoai" id="hop_thoai_chi_tiet_dich_vu">
         <div class="khung_hop_thoai khung_hop_thoai_lon">
             <div class="dau_hop_thoai">
@@ -217,4 +174,5 @@
 
     <script src="../js/admin_js/QL_DichVu.js"></script>
 </body>
+
 </html>

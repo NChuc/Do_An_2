@@ -14,10 +14,10 @@
 </head>
 <body>
     <div class="bo_cuc_qt" id="khung_bo_cuc_qt">
-        <!-- NẠP SIDEBAR + TOPBAR TỪ includes/header_adm.html -->
+         
         <div id="vung_dau_trang"></div>
 
-        <!-- NỘI DUNG CHÍNH -->
+         
         <div class="khung_chinh_qt" id="khung_chinh_qt">
             <main class="noi_dung_qt">
                 <div class="dau_trang">
@@ -37,7 +37,7 @@
                     </div>
                 </div>
 
-                <!-- 4 THẺ KPI -->
+                 
                 <section class="luoi_chi_so">
                     <div class="the_chi_so">
                         <div class="bieu_tuong_chi_so">
@@ -84,7 +84,7 @@
                     </div>
                 </section>
 
-                <!-- BẢNG 1: CHĂM SÓC & QUẢN LÝ BẢO HÀNH -->
+                 
                 <section class="the_bang">
                     <div class="dau_bang">
                         <div>
@@ -93,7 +93,7 @@
                         </div>
                         <div class="nhom_nut_loc" id="loc_trang_thai_bao_hanh">
                             <button type="button" class="nut_loc dang_chon" data-status="all">Tất cả</button>
-                            <button type="button" class="nut_loc" data-status="Đang hiệu lực">Đang hiệu lực</button>
+                            <button type="button" class="nut_loc" data-status="Đang kích hoạt">Đang kích hoạt</button>
                             <button type="button" class="nut_loc" data-status="Hết hạn">Hết hạn</button>
                         </div>
                     </div>
@@ -103,11 +103,10 @@
                             <thead>
                                 <tr>
                                     <th>Mã BH</th>
-                                    <th>Khách hàng / SĐT</th>
-                                    <th>Mã HĐ gốc</th>
-                                    <th>Gói bảo hành</th>
-                                    <th>Thời hạn</th>
-                                    <th>Đã dùng</th>
+                                    <th>Hóa đơn dịch vụ</th>
+                                    <th>Loại bảo hành</th>
+                                    <th>Ngày kích hoạt</th>
+                                    <th>Ngày hết hạn</th>
                                     <th>Trạng thái</th>
                                     <th>Thao tác</th>
                                 </tr>
@@ -117,7 +116,7 @@
                     </div>
                 </section>
 
-                <!-- BẢNG 2: KHIẾU NẠI KHÁCH HÀNG -->
+                 
                 <section class="the_bang">
                     <div class="dau_bang">
                         <div>
@@ -126,7 +125,7 @@
                         </div>
                         <div class="nhom_nut_loc" id="loc_trang_thai_khieu_nai">
                             <button type="button" class="nut_loc dang_chon" data-status="all">Tất cả</button>
-                            <button type="button" class="nut_loc" data-status="Chờ xử lý">Chờ xử lý</button>
+                            <button type="button" class="nut_loc" data-status="Chờ tiếp nhận">Chờ tiếp nhận</button>
                             <button type="button" class="nut_loc" data-status="Đang xử lý">Đang xử lý</button>
                             <button type="button" class="nut_loc" data-status="Đã giải quyết">Đã giải quyết</button>
                         </div>
@@ -137,12 +136,11 @@
                             <thead>
                                 <tr>
                                     <th>Mã KN</th>
-                                    <th>Khách hàng</th>
-                                    <th>Mã BH / Biển số</th>
-                                    <th>Nội dung khiếu nại</th>
-                                    <th>Mức độ</th>
-                                    <th>Ngày tiếp nhận</th>
+                                    <th>Hóa đơn dịch vụ</th>
+                                    <th>Nội dung</th>
+                                    <th>Ngày gửi</th>
                                     <th>Trạng thái</th>
+                                    <th>Nhân sự xử lý</th>
                                     <th>Thao tác</th>
                                 </tr>
                             </thead>
@@ -154,7 +152,7 @@
         </div>
     </div>
 
-    <!-- MODAL THÊM / SỬA PHIẾU BẢO HÀNH -->
+     
     <div class="nen_hop_thoai" id="hop_thoai_bao_hanh">
         <div class="khung_hop_thoai">
             <div class="dau_hop_thoai">
@@ -176,19 +174,8 @@
                     </div>
                 </div>
 
-                <div class="hang_bieu_mau">
-                    <div class="nhom_truong_nhap">
-                        <label for="bh_ten_khach_hang">Tên khách hàng</label>
-                        <input type="text" id="bh_ten_khach_hang" placeholder="VD: Trần Thu Hà">
-                    </div>
-                    <div class="nhom_truong_nhap">
-                        <label for="bh_so_dien_thoai">Số điện thoại *</label>
-                        <input type="text" id="bh_so_dien_thoai" maxlength="11" inputmode="numeric" required placeholder="09xxxxxxxx">
-                    </div>
-                </div>
-
                 <div class="nhom_truong_nhap">
-                    <label for="bh_loai_bao_hanh">Gói bảo hành *</label>
+                    <label for="bh_loai_bao_hanh">Loại bảo hành</label>
                     <input type="text" id="bh_loai_bao_hanh" required placeholder="VD: Điện tử 10 năm / Bảo dưỡng định kỳ 2 năm">
                 </div>
 
@@ -204,9 +191,9 @@
                 </div>
 
                 <div class="nhom_truong_nhap">
-                    <label for="bh_trang_thai">Trạng thái phiếu</label>
+                    <label for="bh_trang_thai">Trạng thái</label>
                     <select id="bh_trang_thai">
-                        <option value="Đang hiệu lực">Đang hiệu lực</option>
+                        <option value="Đang kích hoạt">Đang kích hoạt</option>
                         <option value="Hết hạn">Hết hạn</option>
                     </select>
                 </div>
@@ -219,7 +206,7 @@
         </div>
     </div>
 
-    <!-- MODAL GHI NHẬN LƯỢT BẢO HÀNH -->
+     
     <div class="nen_hop_thoai" id="hop_thoai_nhat_ky_bao_hanh">
         <div class="khung_hop_thoai">
             <div class="dau_hop_thoai">
@@ -259,7 +246,7 @@
         </div>
     </div>
 
-    <!-- MODAL XEM CHI TIẾT & LỊCH SỬ BẢO HÀNH -->
+     
     <div class="nen_hop_thoai" id="hop_thoai_chi_tiet_bao_hanh">
         <div class="khung_hop_thoai khung_hop_thoai_lon">
             <div class="dau_hop_thoai">
@@ -279,7 +266,7 @@
         </div>
     </div>
 
-    <!-- MODAL TIẾP NHẬN / SỬA KHIẾU NẠI -->
+     
     <div class="nen_hop_thoai" id="hop_thoai_khieu_nai">
         <div class="khung_hop_thoai">
             <div class="dau_hop_thoai">
@@ -290,46 +277,15 @@
             </div>
             <form id="bieu_mau_khieu_nai" class="bieu_mau_hop_thoai">
                 <input type="hidden" id="dang_sua_ma_kn">
-                <div class="hang_bieu_mau">
-                    <div class="nhom_truong_nhap">
-                        <label for="kn_ho_ten">Họ và tên khách hàng *</label>
-                        <input type="text" id="kn_ho_ten" required placeholder="VD: Nguyễn Minh Tuấn">
-                    </div>
-                    <div class="nhom_truong_nhap">
-                        <label for="kn_so_dien_thoai">Số điện thoại *</label>
-                        <input type="text" id="kn_so_dien_thoai" maxlength="11" inputmode="numeric" required placeholder="09xxxxxxxx">
-                    </div>
-                </div>
-
-                <div class="hang_bieu_mau">
-                    <div class="nhom_truong_nhap">
-                        <label for="kn_ma_bao_hanh">Mã bảo hành liên quan</label>
-                        <input type="text" id="kn_ma_bao_hanh" placeholder="VD: BH-3M-9021 (nếu có)">
-                    </div>
-                    <div class="nhom_truong_nhap">
-                        <label for="kn_bien_so_xe">Biển số xe</label>
-                        <input type="text" id="kn_bien_so_xe" placeholder="VD: 30H-482.19">
-                    </div>
-                </div>
-
                 <div class="nhom_truong_nhap">
-                    <label for="kn_tieu_de">Tiêu đề khiếu nại *</label>
-                    <input type="text" id="kn_tieu_de" required placeholder="VD: Bọt khí ở mép phim kính lái sau 1 tuần">
+                    <label for="kn_ma_hoa_don">Mã hóa đơn dịch vụ *</label>
+                    <input type="text" id="kn_ma_hoa_don" required placeholder="VD: HD091">
                 </div>
-
                 <div class="hang_bieu_mau">
                     <div class="nhom_truong_nhap">
-                        <label for="kn_muc_do">Mức độ ưu tiên</label>
-                        <select id="kn_muc_do">
-                            <option value="Trung bình">Trung bình</option>
-                            <option value="Cao">Cao</option>
-                            <option value="Thấp">Thấp</option>
-                        </select>
-                    </div>
-                    <div class="nhom_truong_nhap">
-                        <label for="kn_trang_thai">Trạng thái xử lý</label>
+                        <label for="kn_trang_thai">Trạng thái</label>
                         <select id="kn_trang_thai">
-                            <option value="Chờ xử lý">Chờ xử lý</option>
+                            <option value="Chờ tiếp nhận">Chờ tiếp nhận</option>
                             <option value="Đang xử lý">Đang xử lý</option>
                             <option value="Đã giải quyết">Đã giải quyết</option>
                         </select>
@@ -342,8 +298,8 @@
                 </div>
 
                 <div class="nhom_truong_nhap">
-                    <label for="kn_huong_xu_ly">Phương án xử lý / Phản hồi CSKH</label>
-                    <textarea id="kn_huong_xu_ly" rows="2" placeholder="VD: Hẹn khách mang xe qua kiểm tra &amp; dán lại miễn phí theo bảo hành..."></textarea>
+                    <label for="kn_ma_ns_xu_ly">Nhân sự xử lý</label>
+                    <input type="text" id="kn_ma_ns_xu_ly" placeholder="VD: NS001">
                 </div>
 
                 <div class="chan_hop_thoai">
@@ -354,7 +310,7 @@
         </div>
     </div>
 
-    <!-- MODAL XEM CHI TIẾT & XỬ LÝ KHIẾU NẠI -->
+     
     <div class="nen_hop_thoai" id="hop_thoai_chi_tiet_khieu_nai">
         <div class="khung_hop_thoai">
             <div class="dau_hop_thoai">

@@ -1,7 +1,7 @@
 
-/* =========================================
-   RESET & BASE
-========================================= */
+
+
+
 * {
     margin: 0;
     padding: 0;
@@ -13,9 +13,9 @@ html {
     scroll-behavior: smooth;
 }
 
-/* =========================================
-   FOOTER LAYOUT & COLUMNS
-========================================= */
+
+
+
 .chan_trang_chinh {
     background-color: #2b303a; 
     color: #ffffff;
@@ -96,9 +96,9 @@ html {
 }
 
 
-/* =========================================
-   SOCIAL ICONS
-========================================= */
+
+
+
 .nhom_mang_xa_hoi {
     display: flex;
     gap: 10px;
@@ -123,14 +123,14 @@ html {
 }
 
 
-.lien_ket_mang_xa_hoi:nth-child(2) { background-color: #e1306c; } /* Instagram */
-.lien_ket_mang_xa_hoi:nth-child(3) { background-color: #1da1f2; } /* Twitter */
-.lien_ket_mang_xa_hoi:nth-child(4) { background-color: #0077b5; } /* LinkedIn */
+.lien_ket_mang_xa_hoi:nth-child(2) { background-color: #e1306c; }  
+.lien_ket_mang_xa_hoi:nth-child(3) { background-color: #1da1f2; }  
+.lien_ket_mang_xa_hoi:nth-child(4) { background-color: #0077b5; }  
 
 
-/* =========================================
-   FOOTER BOTTOM
-========================================= */
+
+
+
 .day_chan_trang {
     background-color: #1a1d24;
     padding: 15px 0;
@@ -144,9 +144,9 @@ html {
     color: #ffffff;
 }
 
-/* =========================================
-   SCROLL TO TOP BUTTON
-========================================= */
+
+
+
 #nut_len_dau_trang {
     display: flex; 
     position: fixed;
@@ -175,9 +175,9 @@ html {
     transform: translateY(-5px);
     box-shadow: 0 10px 20px rgba(163, 28, 27, 0.3);
 }
-/* =========================================
-   RESPONSIVE FOOTER
-========================================= */
+
+
+
 @media (max-width: 1024px) {
     .khung_chan_trang {
         display: grid;
@@ -206,9 +206,9 @@ html {
         margin-left: 0;
     }
 
-    /* =========================================
-   SOCIAL ICONS
-========================================= */
+    
+
+
 .nhom_mang_xa_hoi {
         justify-content: center;
     }

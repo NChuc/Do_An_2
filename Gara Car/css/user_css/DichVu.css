@@ -1,7 +1,7 @@
 
-/* =========================================
-   BANNER
-========================================= */
+
+
+
 .banner_trang {
 
     background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../../images/banner.jpg') center/cover;
@@ -25,9 +25,9 @@
     font-size: 18px;
 }
 
-/* =========================================
-   FILTER BAR
-========================================= */
+
+
+
 .khu_vuc_bo_loc {
     padding-top: 30px;
     padding-bottom: 10px;
@@ -109,9 +109,9 @@
     border-radius: 20px;
 }
 
-/* =========================================
-   SERVICE GRID & CARDS
-========================================= */
+
+
+
 .dich_vu_noi_bat {
     background-color: var(--bg-light);
 }
@@ -186,9 +186,9 @@
 }
 
 
-/* =========================================
-   SERVICE DETAIL MODAL
-========================================= */
+
+
+
 .lop_phu_hop_thoai {
     display: none;
     position: fixed;
@@ -343,9 +343,9 @@
 }
 
 
-/* =========================================
-   ANIMATIONS
-========================================= */
+
+
+
 @keyframes fadeIn { 
     from { opacity: 0; } 
     to { opacity: 1; } 
@@ -361,15 +361,15 @@
     } 
 }
 
-/* =========================================
-   RESPONSIVE
-========================================= */
 
-/* iPad / Tablet: 3 dịch vụ mỗi hàng */
+
+
+
+ 
 @media (max-width: 1024px) {
-    /* =========================================
-   BANNER
-========================================= */
+    
+
+
 .banner_trang {
         height: 280px;
         margin-bottom: 28px;
@@ -430,11 +430,11 @@
     }
 }
 
-/* Điện thoại: 2 dịch vụ mỗi hàng */
+ 
 @media (max-width: 768px) {
-    /* =========================================
-   BANNER
-========================================= */
+    
+
+
 .banner_trang {
         height: 230px;
         margin-bottom: 20px;
@@ -510,7 +510,7 @@
     }
 }
 
-/* Điện thoại nhỏ & Modal chi tiết dịch vụ */
+ 
 @media (max-width: 576px) {
     .luoi_dich_vu,
     .luoi_tat_ca {

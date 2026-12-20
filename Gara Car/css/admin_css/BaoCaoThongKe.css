@@ -1,6 +1,6 @@
-/* =========================================
-   HEADER ACTIONS & FILTERS
-========================================= */
+
+
+
 .nhom_hanh_dong_dau_trang {
     display: flex;
     align-items: center;
@@ -47,15 +47,15 @@
     border-color: var(--primary-color, #A31C1B);
 }
 
-/* =========================================
-   KPI & CHARTS GRID
-========================================= */
-/* KPI 2 HÀNG 2 CỘT */
+
+
+
+ 
 .luoi_chi_so {
     grid-template-columns: repeat(2, 1fr);
 }
 
-/* CHARTS GRID */
+ 
 .luoi_bieu_do {
     display: grid;
     grid-template-columns: 1.35fr 1fr;
@@ -84,11 +84,11 @@
     display: inline-block;
 }
 
-.cham_chu_thich.rev {
+.cham_chu_thich.doanh_thu {
     background-color: var(--primary-color, #A31C1B);
 }
 
-.cham_chu_thich.cost {
+.cham_chu_thich.chi_phi {
     background-color: #2b4c7e;
 }
 
@@ -139,11 +139,11 @@
     opacity: 0.85;
 }
 
-.cot_bieu_do.rev {
+.cot_bieu_do.doanh_thu {
     background: linear-gradient(180deg, #c92b2a, var(--primary-color, #A31C1B));
 }
 
-.cot_bieu_do.cost {
+.cot_bieu_do.chi_phi {
     background: linear-gradient(180deg, #4b74b5, #2b4c7e);
 }
 
@@ -160,10 +160,10 @@
     color: var(--text-dark, #222222);
 }
 
-/* =========================================
-   BREAKDOWN & SUMMARY
-========================================= */
-/* BREAKDOWN */
+
+
+
+ 
 .khung_phan_tich {
     display: flex;
     flex-direction: column;
@@ -213,19 +213,19 @@
     transition: width 0.35s ease;
 }
 
-.thanh_tien_do_day.green {
+.thanh_tien_do_day.mau_xanh_la {
     background-color: #1e7e46;
 }
 
-.thanh_tien_do_day.amber {
+.thanh_tien_do_day.mau_vang_cam {
     background-color: #d97706;
 }
 
-.thanh_tien_do_day.blue {
+.thanh_tien_do_day.mau_xanh_duong {
     background-color: #2b4c7e;
 }
 
-.thanh_tien_do_day.gray {
+.thanh_tien_do_day.mau_xam {
     background-color: #6b7280;
 }
 
@@ -316,9 +316,9 @@
     color: #b25e09;
 }
 
-/* =========================================
-   RESPONSIVE & PRINT
-========================================= */
+
+
+
 @media (max-width: 1100px) {
     .luoi_bieu_do {
         grid-template-columns: 1fr;

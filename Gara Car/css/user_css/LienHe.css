@@ -1,7 +1,7 @@
 
-/* =========================================
-   BANNER
-========================================= */
+
+
+
 .banner_lien_he {
     background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../../images/banner.jpg') center/cover;
     height: 350px;
@@ -20,9 +20,9 @@
 }
 
 
-/* =========================================
-   CONTACT LIST & CARDS
-========================================= */
+
+
+
 .danh_sach_lien_he {
     display: flex;
     flex-direction: column;
@@ -91,14 +91,14 @@
 }
 
 
-/* =========================================
-   RESPONSIVE
-========================================= */
-/* iPad / Tablet */
+
+
+
+ 
 @media (max-width: 1024px) {
-    /* =========================================
-   BANNER
-========================================= */
+    
+
+
 .banner_lien_he {
         height: 260px;
         margin-bottom: 30px;
@@ -127,11 +127,11 @@
     }
 }
 
-/* Điện thoại */
+ 
 @media (max-width: 768px) {
-    /* =========================================
-   BANNER
-========================================= */
+    
+
+
 .banner_lien_he {
         height: 210px;
         margin-bottom: 20px;
@@ -146,9 +146,9 @@
         font-size: 15px;
     }
 
-    /* =========================================
-   CONTACT LIST & CARDS
-========================================= */
+    
+
+
 .danh_sach_lien_he {
         gap: 24px;
         margin-bottom: 36px;

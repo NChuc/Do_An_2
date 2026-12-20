@@ -1,6 +1,6 @@
-/* =========================================
-   RESET & BASE
-========================================= */
+
+
+
 * {
     margin: 0;
     padding: 0;
@@ -18,9 +18,9 @@ body {
     padding: 60px 20px;
 }
 
-/* =========================================
-   BOOKING LAYOUT & FORM
-========================================= */
+
+
+
 .khung_dat_lich {
     display: flex;
     background: #ffffff;
@@ -126,14 +126,14 @@ input:focus, select:focus, textarea:focus {
     font-weight: bold;
 }
 
-/* =========================================
-   RESPONSIVE
-========================================= */
-/* iPad / Tablet */
+
+
+
+ 
 @media (max-width: 1024px) {
-    /* =========================================
-   BOOKING LAYOUT & FORM
-========================================= */
+    
+
+
 .khung_dat_lich {
         flex-direction: column;
     }
@@ -152,9 +152,9 @@ input:focus, select:focus, textarea:focus {
     }
 }
 
-/* Điện thoại */
+ 
 @media (max-width: 768px) {
-    .khu_vuc_dat_lich.container {
+    .khu_vuc_dat_lich.khung_chua {
         padding: 28px 16px;
     }
 

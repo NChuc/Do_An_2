@@ -15,7 +15,7 @@
     <div class="bo_cuc_qt" id="khung_bo_cuc_qt">
         <div id="vung_dau_trang"></div>
 
-        <!-- NỘI DUNG CHÍNH -->
+         
         <div class="khung_chinh_qt" id="khung_chinh_qt">
             <main class="noi_dung_qt">
                 <div class="dau_trang">
@@ -29,7 +29,7 @@
                     </a>
                 </div>
 
-                <!-- 4 THẺ KPI -->
+                 
                 <section class="luoi_chi_so">
                     <div class="the_chi_so">
                         <div class="bieu_tuong_chi_so">
@@ -76,18 +76,19 @@
                     </div>
                 </section>
 
-                <!-- BẢNG LỊCH HẸN & TIẾP NHẬN GẦN ĐÂY -->
+                 
                 <section class="the_bang">
                     <div class="dau_bang">
                         <div>
-                            <h2 class="tieu_de_bang">Lịch hẹn & phiếu tiếp nhận gần đây</h2>
-                            <p class="mo_ta_bang">Danh sách cập nhật trạng thái xử lý dịch vụ tại gara</p>
+                            <h2 class="tieu_de_bang">Lịch hẹn gần đây</h2>
+                            <p class="mo_ta_bang">Các thuộc tính lịch hẹn theo bảng LICHHEN</p>
                         </div>
                         <div class="nhom_nut_loc" id="nhom_loc_trang_thai">
                             <button type="button" class="nut_loc dang_chon" data-status="all">Tất cả</button>
                             <button type="button" class="nut_loc" data-status="Chờ xác nhận">Chờ xác nhận</button>
-                            <button type="button" class="nut_loc" data-status="Đang thực hiện">Đang thực hiện</button>
-                            <button type="button" class="nut_loc" data-status="Hoàn tất">Hoàn tất</button>
+                            <button type="button" class="nut_loc" data-status="Đã xác nhận">Đã xác nhận</button>
+                            <button type="button" class="nut_loc" data-status="Đã hoàn thành">Đã hoàn thành</button>
+                            <button type="button" class="nut_loc" data-status="Đã hủy">Đã hủy</button>
                         </div>
                     </div>
 
@@ -95,16 +96,19 @@
                         <table class="bang_qt">
                             <thead>
                                 <tr>
-                                    <th>Mã lịch</th>
-                                    <th>Khách hàng</th>
-                                    <th>Biển số xe</th>
-                                    <th>Dịch vụ chính</th>
-                                    <th>Thời gian</th>
+                                    <th>Mã lịch hẹn</th>
+                                    <th>Họ tên khách hàng</th>
+                                    <th>Số điện thoại</th>
+                                    <th>Gmail</th>
+                                    <th>Biển số</th>
+                                    <th>Ngày hẹn</th>
+                                    <th>Giờ hẹn</th>
                                     <th>Trạng thái</th>
+                                    <th>Ghi chú</th>
                                 </tr>
                             </thead>
                             <tbody id="than_bang_lich_hen_gan_day">
-                                <!-- JS đổ dữ liệu vào đây -->
+                                 
                             </tbody>
                         </table>
                     </div>

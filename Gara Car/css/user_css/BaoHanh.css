@@ -1,6 +1,6 @@
-/* =========================================
-   PAGE LAYOUT & SEARCH BOX
-========================================= */
+
+
+
 .trang_bao_hanh {
     padding: 60px 20px;
     min-height: 60vh;
@@ -44,9 +44,9 @@
     font-size: 16px;
 }
 
-/* =========================================
-   WARRANTY RESULT & HISTORY TABLE
-========================================= */
+
+
+
 .ket_qua_bao_hanh {
     max-width: 800px;
     margin: 0 auto;
@@ -80,7 +80,7 @@
 .trang_thai_hieu_luc { background-color: #d4edda; color: #155724; }
 .trang_thai_het_han { background-color: #f8d7da; color: #721c24; }
 
-/* Lưới thông tin chung */
+ 
 .luoi_thong_tin {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -118,14 +118,14 @@
     overflow-x: auto;
 }
 
-/* =========================================
-   RESPONSIVE
-========================================= */
-/* iPad / Tablet */
+
+
+
+ 
 @media (max-width: 1024px) {
-    /* =========================================
-   PAGE LAYOUT & SEARCH BOX
-========================================= */
+    
+
+
 .trang_bao_hanh {
         padding: 44px 20px;
     }
@@ -135,11 +135,11 @@
     }
 }
 
-/* Điện thoại */
+ 
 @media (max-width: 768px) {
-    /* =========================================
-   PAGE LAYOUT & SEARCH BOX
-========================================= */
+    
+
+
 .trang_bao_hanh {
         padding: 28px 16px;
     }

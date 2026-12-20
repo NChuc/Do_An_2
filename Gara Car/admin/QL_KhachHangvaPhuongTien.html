@@ -14,16 +14,16 @@
 </head>
 <body>
     <div class="bo_cuc_qt" id="khung_bo_cuc_qt">
-        <!-- NẠP SIDEBAR + TOPBAR TỪ includes/header_adm.html -->
+         
         <div id="vung_dau_trang"></div>
 
-        <!-- NỘI DUNG CHÍNH -->
+         
         <div class="khung_chinh_qt" id="khung_chinh_qt">
             <main class="noi_dung_qt">
                 <div class="dau_trang">
                     <div>
                         <h1 class="tieu_de">Khách hàng & Phương tiện</h1>
-                        <p class="phu_de">Quản lý hồ sơ khách hàng (KHACHHANG) và danh sách xe (PHUONGTIEN)</p>
+                        <p class="phu_de">Quản lý hồ sơ khách hàng và danh sách xe</p>
                     </div>
                     <div class="nhom_hanh_dong_dau_trang">
                         <button type="button" class="nut_vien_tron" id="nut_mo_them_phuong_tien">
@@ -37,7 +37,7 @@
                     </div>
                 </div>
 
-                <!-- 4 THẺ TỔNG QUAN -->
+                 
                 <section class="luoi_chi_so">
                     <div class="the_chi_so">
                         <div class="bieu_tuong_chi_so">
@@ -63,39 +63,33 @@
 
                     <div class="the_chi_so">
                         <div class="bieu_tuong_chi_so">
-                            <i class="fas fa-crown"></i>
+                            <i class="fas fa-envelope"></i>
                         </div>
                         <div class="thong_tin_chi_so">
-                            <span class="nhan_chi_so">Khách VIP / Thân thiết</span>
-                            <strong class="gia_tri_chi_so" id="so_khach_hang_vip">0</strong>
-                            <span class="ghi_chu_chi_so">Sử dụng nhiều dịch vụ</span>
+                            <span class="nhan_chi_so">Khách hàng có Email</span>
+                            <strong class="gia_tri_chi_so" id="so_khach_hang_co_email">0</strong>
+                            <span class="ghi_chu_chi_so">Đã cập nhật thông tin liên hệ</span>
                         </div>
                     </div>
 
                     <div class="the_chi_so">
                         <div class="bieu_tuong_chi_so">
-                            <i class="fas fa-screwdriver-wrench"></i>
+                            <i class="fas fa-calendar-check"></i>
                         </div>
                         <div class="thong_tin_chi_so">
-                            <span class="nhan_chi_so">Xe đang bảo dưỡng</span>
-                            <strong class="gia_tri_chi_so" id="so_phuong_tien_hoat_dong">0</strong>
-                            <span class="ghi_chu_chi_so">Đang làm dịch vụ tại xưởng</span>
+                            <span class="nhan_chi_so">Hãng xe đang quản lý</span>
+                            <strong class="gia_tri_chi_so" id="so_hang_xe">0</strong>
+                            <span class="ghi_chu_chi_so">Số hãng xe khác nhau</span>
                         </div>
                     </div>
                 </section>
 
-                <!-- BẢNG KHÁCH HÀNG -->
+                 
                 <section class="the_bang">
                     <div class="dau_bang">
                         <div>
                             <h2 class="tieu_de_bang">Danh sách khách hàng</h2>
-                            <p class="mo_ta_bang">Tra cứu theo mã KH, họ tên, số điện thoại hoặc lọc theo hạng khách</p>
-                        </div>
-                        <div class="nhom_nut_loc" id="loc_hang_khach_hang">
-                            <button type="button" class="nut_loc dang_chon" data-tier="all">Tất cả</button>
-                            <button type="button" class="nut_loc" data-tier="VIP">VIP</button>
-                            <button type="button" class="nut_loc" data-tier="Thân thiết">Thân thiết</button>
-                            <button type="button" class="nut_loc" data-tier="Mới">Mới</button>
+                            <p class="mo_ta_bang">Tra cứu theo số điện thoại, họ tên, email hoặc địa chỉ</p>
                         </div>
                     </div>
 
@@ -103,11 +97,11 @@
                         <table class="bang_qt">
                             <thead>
                                 <tr>
-                                    <th>Mã KH</th>
-                                    <th>Họ và tên</th>
                                     <th>Số điện thoại</th>
+                                    <th>Họ và tên</th>
                                     <th>Email</th>
-                                    <th>Hạng</th>
+                                    <th>Địa chỉ</th>
+                                    <th>Ngày tạo</th>
                                     <th>Số xe</th>
                                     <th>Thao tác</th>
                                 </tr>
@@ -117,12 +111,12 @@
                     </div>
                 </section>
 
-                <!-- BẢNG PHƯƠNG TIỆN -->
+                 
                 <section class="the_bang">
                     <div class="dau_bang">
                         <div>
                             <h2 class="tieu_de_bang">Danh sách phương tiện</h2>
-                            <p class="mo_ta_bang">Quản lý biển số, hãng xe, dòng xe, màu sơn và chủ sở hữu</p>
+                            <p class="mo_ta_bang">Quản lý mã xe, biển số, hãng xe, màu xe, năm sản xuất và chủ sở hữu</p>
                         </div>
                     </div>
 
@@ -132,10 +126,10 @@
                                 <tr>
                                     <th>Mã xe</th>
                                     <th>Biển số</th>
-                                    <th>Hãng & Dòng xe</th>
-                                    <th>Màu / Năm SX</th>
+                                    <th>Hãng xe</th>
+                                    <th>Màu xe</th>
+                                    <th>Năm sản xuất</th>
                                     <th>Chủ xe</th>
-                                    <th>Trạng thái</th>
                                     <th>Thao tác</th>
                                 </tr>
                             </thead>
@@ -147,7 +141,7 @@
         </div>
     </div>
 
-    <!-- MODAL THÊM / SỬA KHÁCH HÀNG -->
+     
     <div class="nen_hop_thoai" id="hop_thoai_khach_hang">
         <div class="khung_hop_thoai">
             <div class="dau_hop_thoai">
@@ -157,7 +151,7 @@
                 </button>
             </div>
             <form id="bieu_mau_khach_hang" class="bieu_mau_hop_thoai">
-                <input type="hidden" id="dang_sua_ma_kh">
+                <input type="hidden" id="dang_sua_sdt_kh">
                 <div class="hang_bieu_mau">
                     <div class="nhom_truong_nhap">
                         <label for="kh_ho_ten">Họ và tên *</label>
@@ -174,12 +168,8 @@
                         <input type="email" id="kh_email" placeholder="khachhang@gmail.com">
                     </div>
                     <div class="nhom_truong_nhap">
-                        <label for="kh_hang">Hạng khách hàng</label>
-                        <select id="kh_hang">
-                            <option value="Mới">Mới</option>
-                            <option value="Thân thiết">Thân thiết</option>
-                            <option value="VIP">VIP</option>
-                        </select>
+                        <label for="kh_ngay_tao">Ngày tạo</label>
+                        <input type="date" id="kh_ngay_tao">
                     </div>
                 </div>
                 <div class="nhom_truong_nhap">
@@ -194,7 +184,7 @@
         </div>
     </div>
 
-    <!-- MODAL THÊM / SỬA PHƯƠNG TIỆN -->
+     
     <div class="nen_hop_thoai" id="hop_thoai_phuong_tien">
         <div class="khung_hop_thoai">
             <div class="dau_hop_thoai">
@@ -204,43 +194,36 @@
                 </button>
             </div>
             <form id="bieu_mau_phuong_tien" class="bieu_mau_hop_thoai">
-                <input type="hidden" id="dang_sua_ma_xe">
+                <input type="hidden" id="dang_sua_ma_pt">
                 <div class="hang_bieu_mau">
+                    <div class="nhom_truong_nhap">
+                        <label for="xe_ma_pt">Mã phương tiện *</label>
+                        <input type="text" id="xe_ma_pt" required placeholder="VD: PT001">
+                    </div>
                     <div class="nhom_truong_nhap">
                         <label for="xe_bien_so">Biển số xe *</label>
                         <input type="text" id="xe_bien_so" required placeholder="VD: 30H-482.19">
                     </div>
-                    <div class="nhom_truong_nhap">
-                        <label for="xe_ma_kh">Chủ xe *</label>
-                        <select id="xe_ma_kh" required></select>
-                    </div>
                 </div>
                 <div class="hang_bieu_mau">
                     <div class="nhom_truong_nhap">
-                        <label for="xe_hang_xe">Hãng xe *</label>
+                        <label for="xe_sdt_kh">Chủ xe *</label>
+                        <select id="xe_sdt_kh" required></select>
+                    </div>
+                    <div class="nhom_truong_nhap">
+                        <label for="xe_hang_xe">Hãng xe</label>
                         <input type="text" id="xe_hang_xe" required placeholder="VD: Toyota, Mazda, VinFast...">
                     </div>
-                    <div class="nhom_truong_nhap">
-                        <label for="xe_dong_xe">Dòng xe *</label>
-                        <input type="text" id="xe_dong_xe" required placeholder="VD: Camry 2.5Q, CX-5...">
-                    </div>
                 </div>
                 <div class="hang_bieu_mau">
                     <div class="nhom_truong_nhap">
-                        <label for="xe_mau_son">Màu sơn</label>
-                        <input type="text" id="xe_mau_son" placeholder="VD: Đen ánh kim, Trắng ngọc trai...">
+                        <label for="xe_mau_xe">Màu xe</label>
+                        <input type="text" id="xe_mau_xe" placeholder="VD: Đen, Trắng, Đỏ...">
                     </div>
                     <div class="nhom_truong_nhap">
-                        <label for="xe_nam_sx">Năm sản xuất</label>
-                        <input type="number" id="xe_nam_sx" min="1990" max="2026" value="2024">
+                        <label for="xe_nam_san_xuat">Năm sản xuất</label>
+                        <input type="number" id="xe_nam_san_xuat" min="1900" max="2100">
                     </div>
-                </div>
-                <div class="nhom_truong_nhap">
-                    <label for="xe_trang_thai">Trạng thái</label>
-                    <select id="xe_trang_thai">
-                        <option value="Sẵn sàng">Sẵn sàng</option>
-                        <option value="Đang bảo dưỡng">Đang bảo dưỡng</option>
-                    </select>
                 </div>
                 <div class="chan_hop_thoai">
                     <button type="button" class="nut_vien_tron" id="nut_huy_hop_thoai_phuong_tien">Hủy</button>

@@ -1,9 +1,9 @@
-// =========================================
-// CONSTANTS & DEFAULT DATA
-// =========================================
-const STORAGE_BOOKINGS_KEY = 'autogara_lichhen';
 
-const DS_LichHen_MacDinh = [
+
+
+const KHOA_LUU_TRU_LICH_HEN = 'autogara_lichhen';
+
+const danh_sach_lich_hen_mac_dinh = [
     {
         maLich: 'LH001',
         hoTen: 'Nguyễn Minh Tuấn',
@@ -71,152 +71,215 @@ const DS_LichHen_MacDinh = [
     }
 ];
 
-// =========================================
-// HELPERS & STORAGE
-// =========================================
+
+
+
 function lay_lich_hen_da_luu() {
-    const saved = localStorage.getItem(STORAGE_BOOKINGS_KEY);
-    if (saved === null) {
-        return [...DS_LichHen_MacDinh];
+    const du_lieu_da_luu = localStorage.getItem(KHOA_LUU_TRU_LICH_HEN);
+    if (du_lieu_da_luu === null) {
+        return sao_chep_mang(danh_sach_lich_hen_mac_dinh);
     }
 
     try {
-        const parsed = JSON.parse(saved);
-        return Array.isArray(parsed) ? parsed : [...DS_LichHen_MacDinh];
+        const du_lieu_da_phan_tich = JSON.parse(du_lieu_da_luu);
+        if (Array.isArray(du_lieu_da_phan_tich)) {
+            return du_lieu_da_phan_tich;
+        }
+        return sao_chep_mang(danh_sach_lich_hen_mac_dinh);
     } catch {
-        return [...DS_LichHen_MacDinh];
+        return sao_chep_mang(danh_sach_lich_hen_mac_dinh);
     }
 }
 
-function tao_ma_lich_hen_moi(bookings) {
-    let maxNum = 0;
-    bookings.forEach(item => {
-        const num = parseInt(String(item.maLich || '').replace(/\D/g, ''), 10);
-        if (!Number.isNaN(num) && num > maxNum) {
-            maxNum = num;
+function sao_chep_mang(mang_can_sao_chep) {
+    const mang_moi = [];
+    for (let chi_so = 0; chi_so < mang_can_sao_chep.length; chi_so++) {
+        mang_moi.push(mang_can_sao_chep[chi_so]);
+    }
+    return mang_moi;
+}
+
+function tao_ma_lich_hen_moi(cac_lich_hen) {
+    let so_ma_lon_nhat = 0;
+    for (let chi_so = 0; chi_so < cac_lich_hen.length; chi_so++) {
+        const lich_hien_tai = cac_lich_hen[chi_so];
+        let ma_lich_hien_tai = '';
+        if (lich_hien_tai.maLich) {
+            ma_lich_hien_tai = lich_hien_tai.maLich;
         }
-    });
-    return `LH${String(maxNum + 1).padStart(3, '0')}`;
+        const so_hien_tai = parseInt(String(ma_lich_hien_tai).replace(/\D/g, ''), 10);
+        if (!Number.isNaN(so_hien_tai) && so_hien_tai > so_ma_lon_nhat) {
+            so_ma_lon_nhat = so_hien_tai;
+        }
+    }
+    return `LH${String(so_ma_lon_nhat + 1).padStart(3, '0')}`;
 }
 
-function lay_ten_dich_vu_da_chon(selectEl) {
-    if (!selectEl || !selectEl.value) return '';
-    const option = selectEl.options[selectEl.selectedIndex];
-    return option ? option.textContent.trim() : '';
+function lay_ten_dich_vu_da_chon(o_chon) {
+    if (!o_chon || !o_chon.value) return '';
+    const lua_chon = o_chon.options[o_chon.selectedIndex];
+    return lua_chon ? lua_chon.textContent.trim() : '';
 }
 
-// =========================================
-// LAYOUT & INITIALIZATION
-// =========================================
+function lay_gia_tri_o_nhap(ma_o_nhap) {
+    const o_nhap = document.getElementById(ma_o_nhap);
+    if (!o_nhap) return '';
+    return o_nhap.value;
+}
+
+function lay_ten_tap_tin_hien_tai() {
+    let ten_tap_tin = window.location.pathname.split('/').pop();
+    if (ten_tap_tin === '') {
+        ten_tap_tin = 'index.html';
+    }
+    return ten_tap_tin;
+}
+
+function danh_dau_lien_ket_dieu_huong() {
+    const ten_tap_tin_hien_tai = lay_ten_tap_tin_hien_tai();
+    const cac_lien_ket_dieu_huong = document.querySelectorAll('.dau_trang_chinh nav a');
+    for (let chi_so = 0; chi_so < cac_lien_ket_dieu_huong.length; chi_so++) {
+        const lien_ket_hien_tai = cac_lien_ket_dieu_huong[chi_so];
+        if (lien_ket_hien_tai.getAttribute('href') === ten_tap_tin_hien_tai) {
+            lien_ket_hien_tai.style.color = '#A31C1B';
+            lien_ket_hien_tai.style.fontWeight = 'bold';
+        }
+    }
+}
+
 function tai_bo_cuc_trang() {
     fetch('includes/header.html')
-        .then(response => response.text())
-        .then(data => {
-            document.getElementById('vung_dau_trang').innerHTML = data;
+        .then(function doc_dau_trang(phan_hoi_http) { return phan_hoi_http.text(); })
+        .then(function chen_dau_trang(du_lieu_nhan_duoc) {
+            document.getElementById('vung_dau_trang').innerHTML = du_lieu_nhan_duoc;
 
-            let currentFile = window.location.pathname.split('/').pop();
-            if (currentFile === '') currentFile = 'index.html';
-
-            const menuLinks = document.querySelectorAll('.dau_trang_chinh nav a');
-            menuLinks.forEach(link => {
-                if (link.getAttribute('href') === currentFile) {
-                    link.style.color = '#A31C1B';
-                    link.style.fontWeight = 'bold';
-                }
-            });
+            danh_dau_lien_ket_dieu_huong();
         });
 
     fetch('includes/footer.html')
-        .then(response => response.text())
-        .then(data => document.getElementById('vung_chan_trang').innerHTML = data);
+        .then(function doc_chan_trang(phan_hoi_http) { return phan_hoi_http.text(); })
+        .then(function chen_chan_trang(du_lieu_nhan_duoc) {
+            document.getElementById('vung_chan_trang').innerHTML = du_lieu_nhan_duoc;
+        });
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+function khoi_tao_trang_dat_lich() {
     tai_bo_cuc_trang();
-
-
-    // 3. Tải danh sách dịch vụ 1 lần duy nhất cho các ô .service-select
+    
     fetch('data/dichvu.json')
-        .then(response => response.json())
-        .then(data => {
-            const selectElements = document.querySelectorAll('.service-select');
-            const preselectedMaDV = sessionStorage.getItem('selectedServiceId');
+        .then(function doc_phan_hoi(phan_hoi_http) { return phan_hoi_http.json(); })
+        .then(function tao_tuy_chon_dich_vu(du_lieu_nhan_duoc) {
+            const cac_o_chon_dich_vu = document.querySelectorAll('.service-select');
+            const ma_dv_duoc_chon_truoc = sessionStorage.getItem('selectedServiceId');
 
-            selectElements.forEach(selectDichVu => {
-                data.forEach(service => {
-                    const option = document.createElement('option');
-                    option.value = service.maDV;
-                    option.textContent = service.tenDV;
-                    selectDichVu.appendChild(option);
-                });
-            });
+            for (let chi_so_o_chon = 0; chi_so_o_chon < cac_o_chon_dich_vu.length; chi_so_o_chon++) {
+                const o_chon_hien_tai = cac_o_chon_dich_vu[chi_so_o_chon];
+                for (let chi_so_dich_vu = 0; chi_so_dich_vu < du_lieu_nhan_duoc.length; chi_so_dich_vu++) {
+                    const dich_vu_hien_tai = du_lieu_nhan_duoc[chi_so_dich_vu];
+                    if (dich_vu_hien_tai.trangThai !== 'Đang hoạt động') continue;
 
-            const firstServiceSelect = document.getElementById('dich_vu_chinh');
-            if (firstServiceSelect && preselectedMaDV) {
-                firstServiceSelect.value = preselectedMaDV;
+                    const lua_chon = document.createElement('option');
+                    lua_chon.value = dich_vu_hien_tai.maCTDV;
+                    lua_chon.textContent = `${dich_vu_hien_tai.tenDV} - ${dich_vu_hien_tai.tenGoi}`;
+                    o_chon_hien_tai.appendChild(lua_chon);
+                }
+            }
+
+            const o_chon_dich_vu_chinh = document.getElementById('dich_vu_chinh');
+            if (o_chon_dich_vu_chinh && ma_dv_duoc_chon_truoc) {
+                o_chon_dich_vu_chinh.value = ma_dv_duoc_chon_truoc;
                 sessionStorage.removeItem('selectedServiceId');
             }
         })
-        .catch(error => console.error('Lỗi khi tải dịch vụ:', error));
+        .catch(function bao_loi_tai_du_lieu(loi_tai_du_lieu) {
+            console.error('Lỗi khi tải dịch vụ:', loi_tai_du_lieu);
+        });
 
-    // 4. Chặn nhập chữ ở ô Số điện thoại và kiểm tra khi gửi form
-    const sdtInput = document.getElementById('so_dien_thoai');
-    const bookingForm = document.getElementById('bieu_mau_dat_lich') || document.querySelector('form');
+    
+    const o_nhap_so_dien_thoai = document.getElementById('so_dien_thoai');
+    const bieu_mau_dat_lich = document.getElementById('bieu_mau_dat_lich') || document.querySelector('form');
 
-    if (sdtInput) {
-        sdtInput.addEventListener('input', () => {
-            sdtInput.value = sdtInput.value.replace(/\D/g, '');
+    if (o_nhap_so_dien_thoai) {
+        o_nhap_so_dien_thoai.addEventListener('input', function xu_ly_nhap_so_dien_thoai() {
+            o_nhap_so_dien_thoai.value = o_nhap_so_dien_thoai.value.replace(/\D/g, '');
         });
     }
 
-    if (bookingForm) {
-        bookingForm.addEventListener('submit', (e) => {
-            e.preventDefault();
+    if (bieu_mau_dat_lich) {
+        bieu_mau_dat_lich.addEventListener('submit', function xu_ly_dat_lich(su_kien_ngan) {
+            su_kien_ngan.preventDefault();
 
-            if (sdtInput) {
-                const phoneValue = sdtInput.value.trim();
-                const phoneRegex = /^0\d{9,10}$/;
+            if (o_nhap_so_dien_thoai) {
+                const so_dien_thoai_nhap = o_nhap_so_dien_thoai.value.trim();
+                const mau_so_dien_thoai = /^0\d{9,10}$/;
 
-                if (!phoneRegex.test(phoneValue)) {
+                if (!mau_so_dien_thoai.test(so_dien_thoai_nhap)) {
                     alert('Vui lòng nhập số điện thoại hợp lệ (10 - 11 chữ số, bắt đầu bằng số 0).');
-                    sdtInput.focus();
+                    o_nhap_so_dien_thoai.focus();
                     return;
                 }
             }
 
-            const dichVuSelect = document.getElementById('dich_vu_chinh');
-            const dichVuChinh = lay_ten_dich_vu_da_chon(dichVuSelect);
-            if (!dichVuChinh) {
+            const o_chon_dich_vu_chinh = document.getElementById('dich_vu_chinh');
+            const ten_dich_vu_chinh = lay_ten_dich_vu_da_chon(o_chon_dich_vu_chinh);
+            if (!ten_dich_vu_chinh) {
                 alert('Vui lòng chọn dịch vụ muốn đặt lịch.');
-                dichVuSelect?.focus();
+                if (o_chon_dich_vu_chinh) {
+                    o_chon_dich_vu_chinh.focus();
+                }
                 return;
             }
 
-            const dichVuPhuList = [
+            const danh_sach_dich_vu_phu = [
                 lay_ten_dich_vu_da_chon(document.getElementById('dich_vu_phu_1')),
                 lay_ten_dich_vu_da_chon(document.getElementById('dich_vu_phu_2'))
             ].filter(Boolean);
 
-            const currentBookings = lay_lich_hen_da_luu();
-            const newBooking = {
-                maLich: tao_ma_lich_hen_moi(currentBookings),
-                hoTen: (document.getElementById('ho_ten')?.value || '').trim(),
-                sdt: (sdtInput?.value || '').trim(),
-                email: (document.getElementById('hop_thu_dien_tu')?.value || '').trim(),
-                bienSo: (document.getElementById('bien_so_xe')?.value || '').trim().toUpperCase() || 'Chưa cung cấp',
-                dichVuChinh,
-                dichVuPhu: dichVuPhuList.join(', '),
-                ngayHen: document.getElementById('ngay_hen')?.value || '',
-                gioHen: document.getElementById('gio_hen')?.value || '',
+            const danh_sach_lich_hen_hien_co = lay_lich_hen_da_luu();
+            const ma_lich_hen = tao_ma_lich_hen_moi(danh_sach_lich_hen_hien_co);
+            let gia_tri_so_dien_thoai = '';
+            if (o_nhap_so_dien_thoai) {
+                gia_tri_so_dien_thoai = o_nhap_so_dien_thoai.value;
+            }
+
+            const ho_ten_kh = lay_gia_tri_o_nhap('ho_ten').trim();
+            const so_dien_thoai_nhap = gia_tri_so_dien_thoai.trim();
+            const gmail_nhap = lay_gia_tri_o_nhap('hop_thu_dien_tu').trim();
+            const bien_so_nhap = lay_gia_tri_o_nhap('bien_so_xe').trim().toUpperCase() || 'Chưa cung cấp';
+            const ngay_hen_nhap = lay_gia_tri_o_nhap('ngay_hen');
+            const gio_hen_nhap = lay_gia_tri_o_nhap('gio_hen');
+            const ghi_chu_nhap = lay_gia_tri_o_nhap('ghi_chu').trim();
+
+            const lich_hen_moi = {
+                MaLH: ma_lich_hen,
+                HoTenKH: ho_ten_kh,
+                SDT: so_dien_thoai_nhap,
+                Gmail: gmail_nhap,
+                BienSo: bien_so_nhap,
+                NgayHen: ngay_hen_nhap,
+                GioHen: gio_hen_nhap,
+                TrangThai: 'Chờ xác nhận',
+                GhiChu: ghi_chu_nhap,
+                maLich: ma_lich_hen,
+                hoTen: ho_ten_kh,
+                sdt: so_dien_thoai_nhap,
+                email: gmail_nhap,
+                bienSo: bien_so_nhap,
+                dichVuChinh: ten_dich_vu_chinh,
+                dichVuPhu: danh_sach_dich_vu_phu.join(', '),
+                ngayHen: ngay_hen_nhap,
+                gioHen: gio_hen_nhap,
                 trangThai: 'Chờ xác nhận',
-                ghiChu: (document.getElementById('ghi_chu')?.value || '').trim()
+                ghiChu: ghi_chu_nhap
             };
 
-            currentBookings.unshift(newBooking);
-            localStorage.setItem(STORAGE_BOOKINGS_KEY, JSON.stringify(currentBookings));
+            danh_sach_lich_hen_hien_co.unshift(lich_hen_moi);
+            localStorage.setItem(KHOA_LUU_TRU_LICH_HEN, JSON.stringify(danh_sach_lich_hen_hien_co));
 
-            alert(`Đặt lịch thành công! Mã lịch hẹn của bạn là ${newBooking.maLich}. Chúng tôi sẽ liên hệ lại với bạn sớm nhất.`);
-            bookingForm.reset();
+            alert(`Đặt lịch thành công! Mã lịch hẹn của bạn là ${lich_hen_moi.maLich}. Chúng tôi sẽ liên hệ lại với bạn sớm nhất.`);
+            bieu_mau_dat_lich.reset();
         });
     }
-});
+}
+
+document.addEventListener('DOMContentLoaded', khoi_tao_trang_dat_lich);
